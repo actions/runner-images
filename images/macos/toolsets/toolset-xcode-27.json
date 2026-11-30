@@ -1,36 +1,34 @@
 {
     "xcode": {
-        "default": "27_beta_4",
-        "x64": {
-            "versions": [
-                {
-                    "link": "27_beta_4",
-                    "filename": "Xcode_27_beta_4",
-                    "version": "27.0+27A5228h",
-                    "symlinks": ["27.0"],
-                    "sha256": "808582beef282213b3a5a1132338ea7f866010a819543fcc91ab12f24c15919d",
-                    "install_runtimes": "default"
-                }
-            ]
-        },
+        "default": "27.1",
         "arm64": {
             "versions": [
                 {
-                    "link": "27_beta_4",
-                    "filename": "Xcode_27_beta_4",
-                    "version": "27.0+27A5228h",
+                    "link": "27.2",
+                    "filename": "Xcode_27.2",
+                    "version": "27.2+27B52",
+                    "sha256": "c28b05526225394fa4017d7f9919c1c898822713edca68872cb4701599f01978",
+                    "install_runtimes": "default"
+                },
+                {
+                    "link": "27.1",
+                    "filename": "Xcode_27.1",
+                    "version": "27.1+27A9275",
+                    "sha256": "038ad29cc2cd87e7762aac596833943000fd3d5fb64be530e2ecdbe5449cd660",
+                    "install_runtimes": "default"
+                },
+                {
+                    "link": "27",
+                    "filename": "Xcode_27",
+                    "version": "27.0+27A266a",
                     "symlinks": ["27.0"],
-                    "sha256": "808582beef282213b3a5a1132338ea7f866010a819543fcc91ab12f24c15919d",
+                    "sha256": "6a270c53a5a0c5e0ac78125342d44c3cfff2716ec390373cd5e30834d80a67c3",
                     "install_runtimes": "default"
                 }
             ]
         } 
     },
     "java": {
-        "x64": {
-            "default": "21",
-            "versions": [ "11", "17", "21", "25" ]
-        },
         "arm64": {
             "default": "21",
             "versions": [ "11", "17", "21", "25" ]
@@ -80,7 +78,8 @@
             "kotlin",
             "libpq",
             "libsodium",
-            "openssl",
+            "openssl@3",
+            "openssl@4",
             "p7zip",
             "packer",
             "perl",
@@ -106,18 +105,12 @@
     },
     "dotnet": {
         "arch":{
-            "x64": {
-                "versions": [
-                    "8.0",
-                    "9.0",
-                    "10.0"
-                ]
-            },
             "arm64": {
                 "versions": [
                     "8.0",
                     "9.0",
-                    "10.0"
+                    "10.0",
+                    "11.0"
                 ]
             }
         }
@@ -137,20 +130,13 @@
             "url" : "https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json",
             "platform" : "darwin",
             "arch": {
-                "x64": {
-                    "versions": [
-                        "3.11.*",
-                        "3.12.*",
-                        "3.13.*",
-                        "3.14.*"
-                    ]
-                },
                 "arm64": {
                     "versions": [
                         "3.11.*",
                         "3.12.*",
                         "3.13.*",
-                        "3.14.*"
+                        "3.14.*",
+                        "3.15.*"
                     ]
                 }
             }
@@ -160,12 +146,6 @@
             "url" : "https://raw.githubusercontent.com/actions/node-versions/main/versions-manifest.json",
             "platform" : "darwin",
             "arch": {
-                "x64": {
-                    "versions": [
-                        "22.*",
-                        "24.*"
-                    ]
-                },
                 "arm64": {
                     "versions": [
                         "22.*",
@@ -179,20 +159,12 @@
             "url" : "https://raw.githubusercontent.com/actions/go-versions/main/versions-manifest.json",
             "platform" : "darwin",
             "arch": {
-                "x64": {
-                    "variable_template" : "GOROOT_{0}_{1}_X64",
-                    "versions": [
-                        "1.24.*",
-                        "1.25.*",
-                        "1.26.*"
-                    ]
-                },
                 "arm64": {
                     "variable_template" : "GOROOT_{0}_{1}_ARM64",
                     "versions": [
-                        "1.24.*",
                         "1.25.*",
-                        "1.26.*"
+                        "1.26.*",
+                        "1.27.*"
                     ]
                 }
             }
@@ -200,14 +172,6 @@
         {
             "name": "Ruby",
             "arch": {
-                "x64": {
-                    "versions": [
-                        "3.2.*",
-                        "3.3.*",
-                        "3.4.*",
-                        "4.0.*"
-                    ]
-                },
                 "arm64": {
                     "versions": [
                         "3.2.*",

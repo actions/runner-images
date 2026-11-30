@@ -102,6 +102,10 @@ Finally, run the `GenerateResourcesAndImage` function, setting the mandatory arg
 
 This function automatically creates all required Azure resources and initiates the Packer image generation for the selected image type.
 
+Ubuntu templates include both Azure and Amazon sources. The manual helper and CI build script install both Packer plugins before validation, even for Azure-only builds. Use `AmazonPluginVersion` to override the default Amazon plugin version (`1.8.2`); `PluginVersion` continues to control the Azure plugin.
+
+When invoking Packer directly for Ubuntu, install both plugins first. For Ubuntu 24.04 and 26.04 x64, the optional `apt_snapshot_timestamp` Packer variable is passed to APT configuration as `APT_SNAPSHOT_TIMESTAMP`. Its default is empty, leaving snapshot configuration disabled. The generated snapshot configuration is removed during image cleanup.
+
 When the image is ready, you may proceed to [deployment](#generated-machine-deployment).
 
 ## Manual Image Generation Customization
@@ -233,8 +237,9 @@ The following variables are required to be passed to the Packer process:
 | ------------ | ------- | -----------
 | `subscription_id` | `ARM_SUBSCRIPTION_ID` | The subscription under which the build will be performed.
 | `client_id` | `ARM_CLIENT_ID` | The Active Directory service principal associated with your builder.
-| `client_secret` | `ARM_CLIENT_SECRET` | The password or secret for your service principal; may be omitted if `client_cert_path` is set.
-| `client_cert_path` | `ARM_CLIENT_CERT_PATH` | The location of a PEM file containing a certificate and private key for the service principal; may be omitted if `client_secret` is set.
+| `client_secret` | `ARM_CLIENT_SECRET` | The password or secret for your service principal; may be omitted if `client_cert_path` or `client_jwt` is set.
+| `client_cert_path` | `ARM_CLIENT_CERT_PATH` | The location of a PEM file containing a certificate and private key for the service principal; may be omitted if `client_secret` or `client_jwt` is set.
+| `client_jwt` | `ARM_CLIENT_JWT` | A bearer JWT assertion for federated/workload identity authentication (e.g. Azure DevOps workload identity federation); may be omitted if `client_secret` or `client_cert_path` is set.
 | `location` | `ARM_RESOURCE_LOCATION` | The Azure datacenter in which your VM will be built.
 | `managed_image_resource_group_name` | `ARM_RESOURCE_GROUP` | The resource group under which the final artifact will be stored.
 

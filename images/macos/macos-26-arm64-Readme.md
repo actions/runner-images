@@ -1,19 +1,18 @@
 | Announcements |
 |-|
+| [[Ubuntu, macOS, Windows] Go 1.24 will be removed from the tool-cache and the default Go version will be updated to 1.26 starting November 18, 2026](https://github.com/actions/runner-images/issues/15253) |
+| [[macOS] The default OpenSSL version will be updated from 3 to 4 on macOS 26 and Xcode 27](https://github.com/actions/runner-images/issues/14856) |
 | [[macOS] Xcode 27 is now available as a public preview](https://github.com/actions/runner-images/issues/14404) |
-| [[macOS] Default Xcode on macOS 26 Tahoe will be set to Xcode 26.6 on 2026.07.21](https://github.com/actions/runner-images/issues/14344) |
-| [[macOS] macos-latest label will use macos-26 in June 2026](https://github.com/actions/runner-images/issues/14167) |
-| [[macOS] The macOS 14 Sonoma based runner images will begin deprecation on July 6th and will be fully unsupported by November 2nd for GitHub Actions and Azure DevOps](https://github.com/actions/runner-images/issues/13518) |
 ***
 # macOS 26
-- OS Version: macOS 26.4 (25E246)
-- Kernel Version: Darwin 25.4.0
-- Image Version: 20260720.0258.1
+- OS Version: macOS 26.7.2 (25G332)
+- Kernel Version: Darwin 25.6.0
+- Image Version: 20261123.0526.1
 
 ## Installed Software
 
 ### Language and Runtime
-- .NET Core SDK: 8.0.101, 8.0.204, 8.0.303, 8.0.423, 9.0.102, 9.0.203, 9.0.316, 10.0.103, 10.0.203, 10.0.302
+- .NET Core SDK: 8.0.101, 8.0.204, 8.0.303, 8.0.428, 9.0.102, 9.0.203, 9.0.321, 10.0.103, 10.0.203, 10.0.302, 10.0.404, 11.0.100
 - Bash 3.2.57(1)-release
 - Clang/LLVM 21.0.0
 - Clang/LLVM (Homebrew) 20.1.8 - available on `$(brew --prefix llvm@20)/bin/clang`
@@ -23,78 +22,79 @@
 - GNU Fortran 13 (Homebrew GCC 13.4.0) - available by `gfortran-13` alias
 - GNU Fortran 14 (Homebrew GCC 14.4.0) - available by `gfortran-14` alias
 - GNU Fortran 15 (Homebrew GCC 15.3.0) - available by `gfortran-15` alias
-- Kotlin 2.4.10-release-377
-- Node.js 24.18.0
-- Perl 5.42.2
-- Python3 3.14.6
-- Ruby 3.4.10
+- Kotlin 2.4.21
+- Node.js 24.22.3
+- Perl 5.44.0
+- Python3 3.15.2
+- Ruby 3.4.13
 
 ### Package Management
-- Bundler 4.0.16
+- Bundler 4.1.0
 - Carthage 0.40.0
 - CocoaPods 1.17.0
-- Homebrew 6.0.11
-- NPM 11.16.0
-- Pip3 26.1.2 (python 3.14)
-- Pipx 1.16.0
-- RubyGems 4.0.16
-- Vcpkg 2026 (build from commit 0878b5224d)
+- Homebrew 7.0.15
+- NPM 11.19.1
+- Pip3 26.2.2 (python 3.15)
+- Pipx 1.18.19
+- RubyGems 4.1.0
+- Vcpkg 2026 (build from commit 277978ad2e)
 - Yarn 1.22.22
 
 ### Project Management
-- Apache Ant 1.10.17
-- Apache Maven 3.9.16
-- Gradle 9.6.1
+- Apache Ant 1.10.18
+- Apache Maven 3.10.2
+- Gradle 9.9.2
 
 ### Utilities
 - 7-Zip 17.05
 - aria2 1.37.0
-- azcopy 10.32.4
-- bazel 9.2.0
-- bazelisk 1.29.0
+- azcopy 10.34.2
+- bazel 9.3.3
+- bazelisk 1.30.0
 - bsdtar 3.5.3 - available by 'tar' alias
 - Curl 8.7.1
-- Git 2.55.0
-- Git LFS 3.7.1
-- GitHub CLI 2.96.0
+- Git 2.56.1
+- Git LFS 3.8.1
+- GitHub CLI 2.105.0
 - GNU Tar 1.35 - available by 'gtar' alias
 - GNU Wget 1.25.0
-- gpg (GnuPG) 2.5.21
+- gpg (GnuPG) 2.5.24
 - jq 1.8.2
-- OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)
-- Packer 1.15.4
-- pkgconf 3.0.3
+- OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)
+- OpenSSL (openssl@3) 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026) - available on `/opt/homebrew/opt/openssl@3/bin/openssl`
+- Packer 1.16.2
+- pkgconf 3.0.11
 - Unxip 3.3
-- yq 4.53.3
+- yq 4.54.3
 - zstd 1.5.7
 - Ninja 1.13.2
 
 ### Tools
-- AWS CLI 2.36.2
-- AWS SAM CLI 1.163.0
-- AWS Session Manager CLI 1.2.835.0
-- Azure CLI 2.88.0
-- Azure CLI (azure-devops) 1.0.6
-- Bicep CLI 0.45.15
-- Cmake 4.4.0
-- CodeQL Action Bundle 2.26.1
-- Fastlane 2.237.0
-- SwiftFormat 0.62.1
+- AWS CLI 2.42.1
+- AWS SAM CLI 1.174.0
+- AWS Session Manager CLI 1.2.896.0
+- Azure CLI 2.93.0
+- Azure CLI (azure-devops) 1.0.12
+- Bicep CLI 0.49.2
+- Cmake 4.5.1
+- CodeQL Action Bundle 2.27.5
+- Fastlane 2.242.0
+- SwiftFormat 0.64.7
 - Xcbeautify 3.2.1
 - Xcode Command Line Tools 26.6.0.0.1781586589
-- Xcodes 2.0.3
+- Xcodes 2.2.0
 
 ### Browsers
-- Safari 26.4 (21624.1.16.11.4)
-- SafariDriver 26.4 (21624.1.16.11.4)
-- Google Chrome 150.0.7871.129
-- Google Chrome for Testing 150.0.7871.124
-- ChromeDriver 150.0.7871.124
-- Microsoft Edge 150.0.4078.83
-- Microsoft Edge WebDriver 150.0.4078.83
-- Mozilla Firefox 152.0.6
-- geckodriver 0.37.0
-- Selenium server 4.46.0
+- Safari 27.2 (21625.2.8.18.4)
+- SafariDriver 27.2 (21625.2.8.18.4)
+- Google Chrome 158.0.8127.37
+- Google Chrome for Testing 158.0.8127.36
+- ChromeDriver 158.0.8127.36
+- Microsoft Edge 158.0.4370.33
+- Microsoft Edge WebDriver 158.0.4370.33
+- Mozilla Firefox 160.0.1
+- geckodriver 0.37.1
+- Selenium server 4.53.0
 
 #### Environment variables
 | Name            | Value                                   |
@@ -104,48 +104,49 @@
 | GECKOWEBDRIVER  | /opt/homebrew/opt/geckodriver/bin       |
 
 ### Java
-| Version                | Environment Variable |
-| ---------------------- | -------------------- |
-| 11.0.31+11             | JAVA_HOME_11_arm64   |
-| 17.0.19+10             | JAVA_HOME_17_arm64   |
-| 21.0.11+10.0 (default) | JAVA_HOME_21_arm64   |
-| 25.0.3+9.0             | JAVA_HOME_25_arm64   |
+| Version                       | Environment Variable |
+| ----------------------------- | -------------------- |
+| 11.0.33+100000001             | JAVA_HOME_11_arm64   |
+| 17.0.21+100000002             | JAVA_HOME_17_arm64   |
+| 21.0.13+100000002.0 (default) | JAVA_HOME_21_arm64   |
+| 25.0.5+100000002.0            | JAVA_HOME_25_arm64   |
 
 ### Cached Tools
 
 #### Ruby
 - 3.2.11
-- 3.3.12
-- 3.4.10
-- 4.0.6
+- 3.3.14
+- 3.4.13
+- 4.0.10
 
 #### Python
 - 3.11.9
 - 3.12.10
-- 3.13.14
-- 3.14.6
+- 3.13.17
+- 3.14.10
+- 3.15.2
 
 #### Node.js
-- 22.23.1
-- 24.18.0
+- 22.23.5
+- 24.22.3
 
 #### Go
-- 1.24.13
-- 1.25.12
-- 1.26.5
+- 1.25.14
+- 1.26.11
+- 1.27.4
 
 ### Rust Tools
-- Cargo 1.97.1
-- Rust 1.97.1
-- Rustdoc 1.97.1
-- Rustup 1.29.0
+- Cargo 1.100.0
+- Rust 1.100.0
+- Rustdoc 1.100.0
+- Rustup 1.29.3
 
 #### Packages
-- Clippy 0.1.97
-- Rustfmt 1.9.0-stable
+- Clippy 0.1.100
+- Rustfmt 1.11.0-stable
 
 ### PowerShell Tools
-- PowerShell 7.6.3
+- PowerShell 7.6.10
 
 #### PowerShell Modules
 - Az: 15.6.1
@@ -155,8 +156,8 @@
 ### Xcode
 | Version        | Build  | Path                           | Symlinks                                                  |
 | -------------- | ------ | ------------------------------ | --------------------------------------------------------- |
-| 26.6           | 17F113 | /Applications/Xcode_26.6.app   | /Applications/Xcode_26.6.0.app                            |
-| 26.5 (default) | 17F42  | /Applications/Xcode_26.5.app   | /Applications/Xcode_26.5.0.app<br>/Applications/Xcode.app |
+| 26.6 (default) | 17F113 | /Applications/Xcode_26.6.app   | /Applications/Xcode_26.6.0.app<br>/Applications/Xcode.app |
+| 26.5           | 17F42  | /Applications/Xcode_26.5.app   | /Applications/Xcode_26.5.0.app                            |
 | 26.4.1         | 17E202 | /Applications/Xcode_26.4.1.app | /Applications/Xcode_26.4.app                              |
 | 26.3           | 17C529 | /Applications/Xcode_26.3.app   | /Applications/Xcode_26.3.0.app                            |
 | 26.2           | 17C52  | /Applications/Xcode_26.2.app   | /Applications/Xcode_26.2.0.app                            |
@@ -234,18 +235,19 @@
 | visionOS 26.5 | 26.5   | Apple Vision Pro                                                                                                                                                                                                     |
 
 ### Android
-| Package Name               | Version                                                                                                                                                                                                                          |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android Command Line Tools | 16.0                                                                                                                                                                                                                             |
-| Android Emulator           | 36.6.11                                                                                                                                                                                                                          |
-| Android SDK Build-tools    | 37.0.0<br>36.0.0 36.1.0<br>35.0.0 35.0.1                                                                                                                                                                                         |
-| Android SDK Platforms      | android-37.1 (rev 1)<br>android-37.0 (rev 2)<br>android-36.1 (rev 1)<br>android-36-ext19 (rev 1)<br>android-36-ext18 (rev 1)<br>android-36 (rev 2)<br>android-35-ext15 (rev 1)<br>android-35-ext14 (rev 1)<br>android-35 (rev 2) |
-| Android SDK Platform-Tools | 37.0.0                                                                                                                                                                                                                           |
-| Android Support Repository | 47.0.0                                                                                                                                                                                                                           |
-| CMake                      | 3.31.5<br>4.1.2                                                                                                                                                                                                                  |
-| Google Play services       | 49                                                                                                                                                                                                                               |
-| Google Repository          | 58                                                                                                                                                                                                                               |
-| NDK                        | 27.3.13750724 (default)<br>28.2.13676358<br>29.0.14206865                                                                                                                                                                        |
+| Package Name               | Version                                                                                                                                                                                                                                                                                                                                            |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android Command Line Tools | 16.0                                                                                                                                                                                                                                                                                                                                               |
+| Android Emulator           | 37.3.10                                                                                                                                                                                                                                                                                                                                            |
+| Android SDK Build-tools    | 37.0.0<br>36.0.0 36.1.0<br>35.0.0 35.0.1                                                                                                                                                                                                                                                                                                           |
+| Android SDK Platforms      | android-37.2-beta3 (rev 3)<br>android-37.2-beta2 (rev 2)<br>android-37.2-beta1 (rev 1)<br>android-37.2 (rev 2)<br>android-37.1 (rev 1)<br>android-37.0 (rev 2)<br>android-36.1 (rev 1)<br>android-36-ext19 (rev 1)<br>android-36-ext18 (rev 1)<br>android-36 (rev 2)<br>android-35-ext15 (rev 1)<br>android-35-ext14 (rev 1)<br>android-35 (rev 2) |
+| Android SDK Platform-Tools | 37.0.3                                                                                                                                                                                                                                                                                                                                             |
+| Android SDK Tools          | 26.1.1                                                                                                                                                                                                                                                                                                                                             |
+| Android Support Repository | 47.0.0                                                                                                                                                                                                                                                                                                                                             |
+| CMake                      | 3.31.5<br>4.1.2                                                                                                                                                                                                                                                                                                                                    |
+| Google Play services       | 49                                                                                                                                                                                                                                                                                                                                                 |
+| Google Repository          | 58                                                                                                                                                                                                                                                                                                                                                 |
+| NDK                        | 27.3.13750724 (default)<br>28.2.13676358<br>29.0.14206865                                                                                                                                                                                                                                                                                          |
 
 #### Environment variables
 | Name                    | Value                                               |
