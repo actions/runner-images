@@ -13,11 +13,15 @@ if ! is_Arm64; then
     COMMIT=e13ded35d324fe5e3eb9ac4d3c2be05cab13cf72
     FILE_NAME="s/simdjson.rb"
     FORMULA_NAME="simdjson"
-    brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT" 1
+    brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT"
+
+    # For Intel - installing Node without updating dependencies
+    echo "Installing Node.js $defaultVersion"
+    brew_smart_install "node@$defaultVersion" 1
 fi
 
 echo "Installing Node.js $defaultVersion"
-brew_smart_install "node@$defaultVersion" 1
+brew_smart_install "node@$defaultVersion"
 brew link node@$defaultVersion --force --overwrite
 
 echo Installing yarn...
