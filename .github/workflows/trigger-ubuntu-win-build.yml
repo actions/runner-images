@@ -76,6 +76,7 @@ jobs:
   wait-completion:
     runs-on: ubuntu-latest
     needs: trigger-workflow
+    timeout-minutes: 1440
     steps:
       - name: Checkout Code
         uses: actions/checkout@v5
