@@ -349,7 +349,7 @@
         "version": "14"
     },
     "kotlin": {
-        "version": "latest"
+        "version": "2.4.21"
     },
     "openssl": {
         "version": "3.*"
