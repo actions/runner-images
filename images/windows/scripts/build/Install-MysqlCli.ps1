@@ -20,9 +20,16 @@ if ($mysqlVersion.Build -lt 0) {
     } else {
         $downloadsPageUrl = "https://dev.mysql.com/downloads/mysql/${mysqlVersionMajorMinor}.html"
     }
+    $versionPattern = "(?<![\d.])$([regex]::Escape($mysqlVersionMajorMinor))\.\d+(?:\.\d+)?(?!\d|\.\d)"
     $mysqlVersion = Invoke-RestMethod -Uri $downloadsPageUrl -Headers @{ 'User-Agent' = 'curl/8.4.0' } `
-    | Select-String -Pattern "${mysqlVersionMajorMinor}\.\d+" `
-    | ForEach-Object { $_.Matches.Value }
+    | Select-String -Pattern $versionPattern -AllMatches `
+    | ForEach-Object { $_.Matches.Value } `
+    | Sort-Object { [version] $_ } -Descending -ErrorAction Stop `
+    | Select-Object -First 1
+
+    if (-not $mysqlVersion) {
+        throw "Unable to resolve latest MySQL $mysqlVersionMajorMinor release from $downloadsPageUrl"
+    }
 }
 
 $mysqlVersionFull = $mysqlVersion.ToString()
