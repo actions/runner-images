@@ -352,7 +352,7 @@
         "version": "2.4.21",
         "pinnedDetails": {
             "reason": "Kotlin 2.5.0 and later fail to run on JDK below 17, and the default Java on this image is 8",
-            "link": "https://github.com/actions/runner-images/pull/15447",
+            "link": "https://github.com/actions/runner-images/pull/15459",
             "review-at": "2027-03-01"
         }
     },
