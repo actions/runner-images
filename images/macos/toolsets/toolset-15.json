@@ -168,7 +168,7 @@
                 }
             ]
         }
-    },    
+    },  
     "java": {
         "x64": {
             "default": "21",
@@ -211,6 +211,7 @@
     ],
     "brew": {
         "common_packages": [
+            "libpq",
             "ant",
             "aria2",
             "azure-cli",
@@ -221,7 +222,6 @@
             "gnupg",
             "gnu-tar",
             "kotlin",
-            "libpq",
             "libsodium",
             "p7zip",
             "packer",

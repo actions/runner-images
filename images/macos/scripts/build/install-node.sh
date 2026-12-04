@@ -14,6 +14,10 @@ if ! is_Arm64; then
     FILE_NAME="s/simdjson.rb"
     FORMULA_NAME="simdjson"
     brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT"
+
+    # For Intel - installing Node without updating dependencies
+    echo "Installing Node.js $defaultVersion"
+    brew_smart_install "node@$defaultVersion" 1
 fi
 
 echo "Installing Node.js $defaultVersion"
