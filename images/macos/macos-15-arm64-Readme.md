@@ -2,13 +2,13 @@
 |-|
 | [[macOS] Xcode 27 is now generally available](https://github.com/actions/runner-images/issues/15397) |
 | [[Ubuntu, macOS, Windows] Go 1.24 will be removed from the tool-cache and the default Go version will be updated to 1.26 starting November 18, 2026](https://github.com/actions/runner-images/issues/15253) |
-| [[macOS] The default OpenSSL version will be updated from 3 to 4 on macOS 26 and Xcode 27](https://github.com/actions/runner-images/issues/14856) |
+| [[macOS] Azure DevOps macOS 14 Intel runners extended through November 23, 2026](https://github.com/actions/runner-images/issues/15226) |
 | [[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23](https://github.com/actions/runner-images/issues/13518) |
 ***
 # macOS 15
 - OS Version: macOS 15.8.2 (24H232)
 - Kernel Version: Darwin 24.6.0
-- Image Version: 20261123.0558.1
+- Image Version: 20261130.0572.1
 
 ## Installed Software
 
@@ -30,71 +30,71 @@
 - Ruby 3.3.14
 
 ### Package Management
-- Bundler 4.1.0
+- Bundler 4.1.1
 - Carthage 0.40.0
 - CocoaPods 1.17.0
-- Homebrew 7.0.15
+- Homebrew 7.0.17
 - NPM 10.9.9
 - Pip3 26.2.2 (python 3.15)
-- Pipx 1.18.19
-- RubyGems 4.1.0
-- Vcpkg 2026 (build from commit 277978ad2e)
+- Pipx 1.19.2
+- RubyGems 4.1.1
+- Vcpkg 2026 (build from commit ba33ef1a2f)
 - Yarn 1.22.22
 
 ### Project Management
 - Apache Ant 1.10.18
 - Apache Maven 3.10.2
-- Gradle 9.9.2
+- Gradle 9.9.3
 
 ### Utilities
 - 7-Zip 17.05
 - aria2 1.37.0
 - azcopy 10.34.2
 - bazel 9.3.3
-- bazelisk 1.30.0
+- bazelisk 1.31.0
 - bsdtar 3.5.3 - available by 'tar' alias
 - Curl 8.7.1
 - Git 2.56.1
 - Git LFS 3.8.1
-- GitHub CLI 2.105.0
+- GitHub CLI 2.106.0
 - GNU Tar 1.35 - available by 'gtar' alias
 - GNU Wget 1.25.0
 - gpg (GnuPG) 2.5.24
 - jq 1.8.2
 - OpenSSL 1.1.1w  11 Sep 2023
-- Packer 1.16.2
+- Packer 1.16.3
 - pkgconf 3.0.11
 - Unxip 3.3
 - yq 4.54.3
-- zstd 1.5.7
+- zstd 1.6.0
 - Ninja 1.13.2
 
 ### Tools
-- AWS CLI 2.42.1
-- AWS SAM CLI 1.174.0
+- AWS CLI 2.42.6
+- AWS SAM CLI 1.174.1
 - AWS Session Manager CLI 1.2.896.0
 - Azure CLI 2.93.0
 - Azure CLI (azure-devops) 1.0.12
 - Bicep CLI 0.49.2
 - Cmake 4.5.1
-- CodeQL Action Bundle 2.27.5
+- CodeQL Action Bundle 2.27.6
 - Fastlane 2.242.0
 - SwiftFormat 0.64.7
 - Xcbeautify 3.2.1
 - Xcode Command Line Tools 16.4.0.0.1.1747106510
-- Xcodes 2.2.0
+- Xcodes 2.2.1
 
 ### Browsers
 - Safari 27.2 (20625.2.8.18.4)
 - SafariDriver 27.2 (20625.2.8.18.4)
-- Google Chrome 158.0.8127.37
-- Google Chrome for Testing 158.0.8127.36
-- ChromeDriver 158.0.8127.36
-- Microsoft Edge 158.0.4370.33
-- Microsoft Edge WebDriver 158.0.4370.33
-- Mozilla Firefox 160.0.1
+- Google Chrome 158.0.8127.89
+- Google Chrome for Testing 158.0.8127.88
+- ChromeDriver 158.0.8127.88
+- Microsoft Edge 158.0.4370.45
+- Microsoft Edge WebDriver 158.0.4370.45
+- Mozilla Firefox 161.0
 - geckodriver 0.37.1
-- Selenium server 4.53.0
+- Selenium server 4.54.0
 
 #### Environment variables
 | Name            | Value                                   |
@@ -136,9 +136,9 @@
 - 1.27.4
 
 ### Rust Tools
-- Cargo 1.100.0
-- Rust 1.100.0
-- Rustdoc 1.100.0
+- Cargo 1.100.1
+- Rust 1.100.1
+- Rustdoc 1.100.1
 - Rustup 1.29.3
 
 #### Packages
