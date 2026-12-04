@@ -93,4 +93,25 @@ Describe "MySQL" {
         $MysqlVersion = (Get-ToolsetContent).mysql.version
         mysql -V | Should -BeLike "*${MysqlVersion}*"
     }
+
+    Context "Version resolution" {
+        It "selects <Expected> from <Page>" -TestCases @(
+            @{ Page = "8.4.13"; Expected = "8.4.13" }
+            @{ Page = "8.4.13.1"; Expected = "8.4.13.1" }
+            @{ Page = "8.4.9 8.4.13 8.4.13.1"; Expected = "8.4.13.1" }
+            @{ Page = "18.4.99 8x4.99 9.0.0 8.4.13.1"; Expected = "8.4.13.1" }
+        ) {
+            Resolve-MySqlVersion -Page $Page -MajorMinor "8.4" -Url "https://example.com" | Should -Be $Expected
+        }
+
+        It "selects the configured major and minor series" {
+            Resolve-MySqlVersion -Page "8.4.13.1 9.0.0 9.0.1" -MajorMinor "9.0" -Url "https://example.com" |
+                Should -Be "9.0.1"
+        }
+
+        It "fails when no release matches the configured series" {
+            { Resolve-MySqlVersion -Page "9.0.0" -MajorMinor "8.4" -Url "https://example.com" } |
+                Should -Throw "Unable to resolve latest MySQL 8.4 release from https://example.com"
+        }
+    }
 }
