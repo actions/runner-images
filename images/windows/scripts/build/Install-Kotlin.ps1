@@ -10,7 +10,7 @@ $kotlinVersion = (Get-ToolsetContent).kotlin.version
 $kotlinDownloadUrl = Resolve-GithubReleaseAssetUrl `
     -Repo "JetBrains/kotlin" `
     -Version "$kotlinVersion" `
-    -Asset "kotlin-compiler-[0-9]*.zip"
+    -Asset "kotlin-compiler-*.zip"
 $kotlinArchivePath = Invoke-DownloadWithRetry $kotlinDownloadUrl
 
 #region Supply chain security
