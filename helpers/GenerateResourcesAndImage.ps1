@@ -6,6 +6,7 @@ enum ImageType {
     Windows2025_vs2026  = 3
     Ubuntu2204          = 4
     Ubuntu2404          = 5
+    Ubuntu2604          = 6
 }
 
 Function Get-PackerTemplate {
@@ -37,6 +38,10 @@ Function Get-PackerTemplate {
         ([ImageType]::Ubuntu2404) {
             $relativeTemplatePath = Join-Path (Join-Path "ubuntu" "templates") "build.ubuntu-24_04.pkr.hcl"
             $imageOS = "ubuntu24"
+        }
+        ([ImageType]::Ubuntu2604) {
+            $relativeTemplatePath = Join-Path (Join-Path "ubuntu" "templates") "build.ubuntu-26_04.pkr.hcl"
+            $imageOS = "ubuntu26"
         }
         default { throw "Unknown type of image" }
     }
@@ -117,7 +122,7 @@ Function GenerateResourcesAndImage {
         .PARAMETER ResourceGroupName
             The name of the resource group to store the resulting artifact. Resource group must already exist.
         .PARAMETER ImageType
-            The type of image to generate. Valid values are: Windows2022, Windows2025, Windows2025_vs2026, Ubuntu2204, Ubuntu2404.
+            The type of image to generate. Valid values are: Windows2022, Windows2025, Windows2025_vs2026, Ubuntu2204, Ubuntu2404, Ubuntu2604.
         .PARAMETER ManagedImageName
             The name of the managed image to create. The default is "Runner-Image-{{ImageType}}".
         .PARAMETER AzureLocation
@@ -154,6 +159,8 @@ Function GenerateResourcesAndImage {
             Tags to be applied to the Azure resources created.
         .PARAMETER PluginVersion
             Specify the version of the packer Azure plugin to use. The default is "2.2.1".
+        .PARAMETER AmazonPluginVersion
+            Specify the version of the Packer Amazon plugin required by Ubuntu templates. The default is "1.8.2".
         .EXAMPLE
             GenerateResourcesAndImage -SubscriptionId {YourSubscriptionId} -ResourceGroupName "shsamytest1" -ImageGenerationRepositoryRoot "C:\runner-images" -ImageType Ubuntu2204 -AzureLocation "East US"
     #>
@@ -194,7 +201,9 @@ Function GenerateResourcesAndImage {
         [ValidateSet("abort", "ask", "cleanup", "run-cleanup-provisioner")]
         [string] $OnError = "ask",
         [Parameter(Mandatory = $False)]
-        [hashtable] $Tags = @{}
+        [hashtable] $Tags = @{},
+        [Parameter(Mandatory = $False)]
+        [string] $AmazonPluginVersion = "1.8.2"
     )
 
     Show-LatestCommit -ErrorAction SilentlyContinue
@@ -255,6 +264,15 @@ Function GenerateResourcesAndImage {
 
     if ($LastExitCode -ne 0) {
         throw "Packer plugins download failed."
+    }
+
+    if ($PackerTemplate.ImageOS -like "ubuntu*") {
+        # Packer decodes all sources in the template directory, including unselected AWS sources.
+        & $PackerBinary plugins install github.com/hashicorp/amazon $AmazonPluginVersion
+
+        if ($LastExitCode -ne 0) {
+            throw "Packer Amazon plugin download failed."
+        }
     }
 
     Write-Host "Validating packer template..."
