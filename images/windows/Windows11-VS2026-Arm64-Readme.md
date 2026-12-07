@@ -7,7 +7,7 @@
 ***
 # Windows 11 Enterprise
 - OS Version: 10.0.26200 Build 9974
-- Image Version: 20261123.225.2
+- Image Version: 20261127.230.1
 
 ## Windows features
 
@@ -27,14 +27,14 @@
 
 ### Package Management
 - Chocolatey 2.7.5
-- Composer 2.11.2
+- Composer 2.11.3
 - Helm 4.1.4
 - NPM 11.19.1
 - NuGet 8.0.0.137
 - pip 26.3 (python 3.13)
-- Pipx 1.18.19
+- Pipx 1.19.1
 - RubyGems 3.6.9
-- Vcpkg (build from commit 277978ad2e)
+- Vcpkg (build from commit ba33ef1a2f)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -56,7 +56,7 @@
 - Bazelisk 1.28.1
 - Bicep 0.48.1
 - CMake 4.5.1
-- CodeQL Action Bundle 2.27.5
+- CodeQL Action Bundle 2.27.6
 - Git 2.56.1.windows.1
 - Git LFS 3.8.1
 - ImageMagick 7.1.2-25
@@ -71,46 +71,46 @@
 - Newman 6.2.3
 - NSIS 3.10
 - OpenSSL 3.6.5
-- Packer 1.16.2
-- Pulumi 3.277.0
+- Packer 1.16.3
+- Pulumi 3.278.0
 - R 4.6.2 (x86_64, emulated)
 - Stack 3.11.1
 - Swig 4.4.1
 - VSWhere 3.1.7
 - WinAppDriver 1.2.2009.02003
 - yamllint 1.38.0
-- zstd 1.5.7
+- zstd 1.6.0
 - Ninja 1.13.2
 
 ### CLI Tools
 - Alibaba Cloud CLI 3.5.4
-- AWS CLI 2.42.1
-- AWS SAM CLI 1.174.0
+- AWS CLI 2.42.4
+- AWS SAM CLI 1.174.1
 - AWS Session Manager CLI 1.2.896.0
 - Azure CLI 2.93.0
 - Azure DevOps CLI extension 1.0.12
-- GitHub CLI 2.105.0
+- GitHub CLI 2.106.0
 
 ### Rust Tools
-- Cargo 1.100.0
-- Rust 1.100.0
-- Rustdoc 1.100.0
+- Cargo 1.100.1
+- Rust 1.100.1
+- Rustdoc 1.100.1
 - Rustup 1.29.3
 
 #### Packages
 - bindgen 0.73.2
 - cargo-audit 0.23.0
-- cargo-outdated 0.19.0
+- cargo-outdated 0.20.0
 - cbindgen 0.29.4
 - Clippy 0.1.100
 - Rustfmt 1.11.0
 
 ### Browsers and Drivers
-- Google Chrome 158.0.8127.37
-- Chrome Driver 158.0.8127.36
-- Microsoft Edge 158.0.4370.33
-- Microsoft Edge Driver 158.0.4370.33
-- Mozilla Firefox 160.0.1
+- Google Chrome 158.0.8127.89
+- Chrome Driver 158.0.8127.88
+- Microsoft Edge 158.0.4370.45
+- Microsoft Edge Driver 158.0.4370.45
+- Mozilla Firefox 161.0
 - Gecko Driver 0.37.1
 - IE Driver 4.14.0.0
 - Selenium server 4.54.0
@@ -174,10 +174,10 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 - SQL OLEDB Driver 19 19.4.1.0
 
 ### Web Servers
-| Name   | Version | ConfigFile                            | ServiceName | ServiceStatus | ListenPort |
-| ------ | ------- | ------------------------------------- | ----------- | ------------- | ---------- |
-| Apache | 2.4.55  | C:\tools\Apache24\conf\httpd.conf     | Apache      | Stopped       | 80         |
-| Nginx  | 1.31.8  | C:\tools\nginx-1.31.8\conf\nginx.conf | nginx       | Stopped       | 80         |
+| Name   | Version | ConfigFile                             | ServiceName | ServiceStatus | ListenPort |
+| ------ | ------- | -------------------------------------- | ----------- | ------------- | ---------- |
+| Apache | 2.4.55  | C:\tools\Apache24\conf\httpd.conf      | Apache      | Stopped       | 80         |
+| Nginx  | 1.31.10 | C:\tools\nginx-1.31.10\conf\nginx.conf | nginx       | Stopped       | 80         |
 
 ### Visual Studio Enterprise 2026
 | Name                          | Version         | Path                                                   |
@@ -395,7 +395,7 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 #### Powershell Modules
 - Az: 15.6.1
-- AWSPowershell: 5.0.342
+- AWSPowershell: 5.0.346
 - DockerMsftProvider: 1.0.0.8
 - MarkdownPS: 1.10
 - Microsoft.Graph: 2.41.2
