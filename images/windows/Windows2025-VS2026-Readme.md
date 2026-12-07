@@ -7,7 +7,7 @@
 ***
 # Windows Server 2025
 - OS Version: 10.0.26100 Build 33828
-- Image Version: 20261123.321.1
+- Image Version: 20261129.326.1
 
 ## Windows features
 - Windows Subsystem for Linux (WSLv1): Enabled
@@ -29,15 +29,15 @@
 
 ### Package Management
 - Chocolatey 2.7.5
-- Composer 2.11.2
+- Composer 2.11.3
 - Helm 4.1.4
 - Miniconda 26.9.4 (pre-installed on the image but not added to PATH)
 - NPM 10.9.9
 - NuGet 8.0.0.137
 - pip 26.3 (python 3.12)
-- Pipx 1.19.1
+- Pipx 1.19.2
 - RubyGems 3.5.22
-- Vcpkg (build from commit 0bd8ac7456)
+- Vcpkg (build from commit ba33ef1a2f)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -61,7 +61,7 @@
 - Bicep 0.48.1
 - Cabal 3.18.2.0
 - CMake 4.5.0
-- CodeQL Action Bundle 2.27.5
+- CodeQL Action Bundle 2.27.6
 - Docker 29.7.2
 - Docker Compose 2.40.3
 - Docker-wincred 0.9.13
@@ -78,8 +78,8 @@
 - GNU Binutils 2.46
 - Newman 6.2.3
 - OpenSSL 3.6.5
-- Packer 1.16.2
-- Pulumi 3.277.0
+- Packer 1.16.3
+- Pulumi 3.278.0
 - R 4.6.2
 - Service Fabric Runtime 11.7.157.1
 - Service Fabric SDK 8.7.157.1
@@ -93,17 +93,17 @@
 - Ninja 1.13.2
 
 ### CLI Tools
-- AWS CLI 2.42.1
-- AWS SAM CLI 1.174.0
+- AWS CLI 2.42.5
+- AWS SAM CLI 1.174.1
 - AWS Session Manager CLI 1.2.896.0
 - Azure CLI 2.93.0
 - Azure DevOps CLI extension 1.0.12
-- GitHub CLI 2.105.0
+- GitHub CLI 2.106.0
 
 ### Rust Tools
-- Cargo 1.100.0
-- Rust 1.100.0
-- Rustdoc 1.100.0
+- Cargo 1.100.1
+- Rust 1.100.1
+- Rustdoc 1.100.1
 - Rustup 1.29.3
 
 #### Packages
@@ -113,9 +113,9 @@
 ### Browsers and Drivers
 - Google Chrome 158.0.8127.89
 - Chrome Driver 158.0.8127.88
-- Microsoft Edge 158.0.4370.33
-- Microsoft Edge Driver 158.0.4370.33
-- Mozilla Firefox 160.0.1
+- Microsoft Edge 158.0.4370.45
+- Microsoft Edge Driver 158.0.4370.45
+- Mozilla Firefox 161.0
 - Gecko Driver 0.37.1
 - IE Driver 4.14.0.0
 - Selenium server 4.54.0
@@ -131,8 +131,8 @@
 ### Java
 | Version                     | Environment Variable |
 | --------------------------- | -------------------- |
-| 8.0.512+9                   | JAVA_HOME_8_X64      |
-| 11.0.33+10                  | JAVA_HOME_11_X64     |
+| 8.0.514+1                   | JAVA_HOME_8_X64      |
+| 11.0.33+100000001           | JAVA_HOME_11_X64     |
 | 17.0.21+100000002 (default) | JAVA_HOME_17_X64     |
 | 21.0.13+100000002.0         | JAVA_HOME_21_X64     |
 | 25.0.5+100000002.0          | JAVA_HOME_25_X64     |
@@ -458,7 +458,7 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 #### Powershell Modules
 - Az: 15.6.1
-- AWSPowershell: 5.0.342
+- AWSPowershell: 5.0.346
 - DockerMsftProvider: 1.0.0.8
 - MarkdownPS: 1.10
 - Microsoft.Graph: 2.41.2
