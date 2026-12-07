@@ -1,0 +1,15 @@
+name: Verificar runner ARM64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - name: Mostrar arquitectura y Java
+        run: |
+          uname -m
+          echo "JAVA_HOME=$JAVA_HOME"
+          java -version
+          readlink -f "$(command -v java)"
