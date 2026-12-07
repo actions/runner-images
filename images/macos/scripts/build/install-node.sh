@@ -18,10 +18,12 @@ if ! is_Arm64; then
     # For Intel - installing Node without updating dependencies
     echo "Installing Node.js $defaultVersion"
     brew_smart_install "node@$defaultVersion" 1
+else
+    # For ARM - normal installation
+    echo "Installing Node.js $defaultVersion"
+    brew_smart_install "node@$defaultVersion"
 fi
 
-echo "Installing Node.js $defaultVersion"
-brew_smart_install "node@$defaultVersion"
 brew link node@$defaultVersion --force --overwrite
 
 echo Installing yarn...
