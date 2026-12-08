@@ -19,7 +19,7 @@ function Install-Msys2 {
     # See https://github.com/msys2/msys2-installer/issues/96
     $installerPrefix = if (Test-IsArm64) { "^msys2-arm64" } else { "^msys2-x86_64" }
 
-    $latestRelease = Get-GithubReleases -Repository "msys2/msys2-installer" -Latest
+    $latestRelease = Get-GithubReleasesByVersion -Repository "msys2/msys2-installer" -Version "latest"
     $assets = $latestRelease.assets
     $downloadUri = ($assets | Where-Object { $_.name -match $installerPrefix -and $_.name.EndsWith(".exe") }).browser_download_url
     $installerName = Split-Path $downloadUri -Leaf

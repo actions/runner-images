@@ -34,7 +34,6 @@ Export-ModuleMember -Function @(
     'Expand-7ZipArchive'
     'Get-WindowsUpdateStates'
     'Invoke-ScriptBlockWithRetry'
-    'Get-GithubReleases'
     'Get-GithubReleasesByVersion'
     'Resolve-GithubReleaseAssetUrl'
     'Get-ChecksumFromGithubRelease'
