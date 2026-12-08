@@ -2,21 +2,18 @@
     "xcode": {
         "default": "27.1",
         "arm64": {
-            "versions": [
-                {
-                    "link": "27.3_beta",
-                    "filename": "Xcode_27.3_beta",
-                    "version": "27.3+27C5020n",
-                    "sha256": "7263cc664d441b1b181fbc58719339a064873ffa5e89a86e6f83a88ea015cb58",
-                    "symlinks": ["27.3"],
-                    "install_runtimes": "none"
-                },
+            "versions":
                 {
                     "link": "27.2",
                     "filename": "Xcode_27.2",
                     "version": "27.2+27B52",
                     "sha256": "c28b05526225394fa4017d7f9919c1c898822713edca68872cb4701599f01978",
-                    "install_runtimes": "default"
+                    "install_runtimes": [
+                        { "iOS": "27.2" },
+                        { "watchOS": "27.2" },
+                        { "tvOS": "27.2" },
+                        { "visionOS": "27.2" }
+                    ]
                 },
                 {
                     "link": "27.1",
