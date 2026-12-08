@@ -2,7 +2,7 @@
     "xcode": {
         "default": "27.1",
         "arm64": {
-            "versions":
+            "versions": [
                 {
                     "link": "27.2",
                     "filename": "Xcode_27.2",
