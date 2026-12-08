@@ -606,6 +606,91 @@ function Invoke-ScriptBlockWithRetry {
     }
 }
 
+function Get-GithubReleases {
+    <#
+    .SYNOPSIS
+        Retrieves all GitHub releases or the latest release for a repository.
+
+    .DESCRIPTION
+        Retrieves all releases, or queries the latest release endpoint.
+        Retries HTTP 403, 429, and 5xx responses up to five times across the entire
+        call, waiting five seconds before each retry.
+        Internally supports pagination for retrieving all releases.
+
+    .PARAMETER Repository
+        The name of the GitHub repository in the format "owner/repo".
+
+    .PARAMETER Latest
+        Retrieves only the latest release instead of all releases.
+
+    .OUTPUTS
+        The release response objects, or a single release response object with Latest.
+    #>
+
+    param (
+        [Parameter(Mandatory = $true)]
+        [string] $Repository,
+        [switch] $Latest
+    )
+
+    $pageSize = 100
+    $page = 1
+    $retry = 0
+    $maxRetries = 5
+    $releases = @()
+
+    while ($true) {
+        $uri = if ($Latest) {
+            Write-Host "Fetching latest release for $Repository"
+            "https://api.github.com/repos/${Repository}/releases/latest"
+        } else {
+            Write-Host "Fetching all releases for $Repository"
+            "https://api.github.com/repos/${Repository}/releases?per_page=${pageSize}&page=${page}"
+        }
+
+        try {
+            $apiResponse = Invoke-RestMethod -Uri $uri -ErrorAction Stop
+        } catch {
+            # Pass exception through if there is no response object in the exception
+            if (-not $_.Exception.PSObject.Properties["Response"] -or -not $_.Exception.Response) {
+                throw
+            }
+
+            $statusCode = [int] $_.Exception.Response.StatusCode
+            # Exit if the status code is not retryable or max retries have been reached
+            if (($statusCode -notin 403, 429 -and ($statusCode -lt 500 -or $statusCode -ge 600)) -or $retry -ge $maxRetries) {
+                if ($retry -ge $maxRetries) {
+                    Write-Warning "GitHub API request failed with HTTP ${statusCode}. No more retries left."
+                }
+                else {
+                    Write-Warning "GitHub API request failed with HTTP ${statusCode}."
+                }
+
+                throw
+            }
+
+            $retry++
+            Write-Warning "GitHub API request failed with HTTP ${statusCode}. Retrying in 5 seconds, retry $retry of $maxRetries"
+            Start-Sleep -Seconds 5
+            continue
+        }
+
+        # If fetching the latest release, return raw result
+        if ($Latest) {
+            return $apiResponse
+        }
+
+        # If fetching all releases, accumulate api responses into one object
+        $releases += $apiResponse
+        if ($apiResponse.Count -ne $pageSize) {
+            break
+        }
+        $page++
+    }
+
+    return $releases
+}
+
 function Get-GithubReleasesByVersion {
     <#
     .SYNOPSIS
@@ -665,14 +750,7 @@ function Get-GithubReleasesByVersion {
         Write-Debug "Found cached releases for ${Repository} in local file"
         Write-Debug "Release count: $($releases.Count)"
     } else {
-        $releases = @()
-        $page = 1
-        $pageSize = 100
-        do {
-            $releasesPage = Invoke-RestMethod -Uri "https://api.github.com/repos/${Repository}/releases?per_page=${pageSize}&page=${page}"
-            $releases += $releasesPage
-            $page++
-        } while ($releasesPage.Count -eq $pageSize)
+        $releases = Get-GithubReleases -Repository $Repository
 
         Write-Debug "Found $($releases.Count) releases for ${Repository}"
         Write-Debug "Caching releases for ${Repository} in local file"
