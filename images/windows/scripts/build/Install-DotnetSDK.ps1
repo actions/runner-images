@@ -177,9 +177,7 @@ foreach ($dotnetTool in $dotnetToolset.tools) {
 # Compress the dotnet directory right away to keep enough free disk space until the end of the build.
 if (Test-IsWin25-X64) {
     Write-Host "Compressing dotnet directory"
-    $start = Get-Date
     Invoke-ParallelCompaction -Path "$env:ProgramFiles\dotnet"
-    Write-Host "Compressing dotnet directory took $(((Get-Date) - $start).ToString('hh\:mm\:ss'))"
 }
 
 Invoke-PesterTests -TestFile "DotnetSDK"

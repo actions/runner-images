@@ -57,14 +57,12 @@ if ((Test-IsWin25-X64) -and ($env:SKIP_COMPACTION -ne "true")) {
         "$env:SystemRoot\WinSxS"
     )
     Write-Host "Starting Image slimming process"
-    $systemDrive = [System.IO.DriveInfo]::new($env:SystemDrive)
-    $freeSpaceBefore = $systemDrive.AvailableFreeSpace
-    $start = Get-Date
+    $start = get-date
     $ErrorActionPreviousValue = $ErrorActionPreference
     $ErrorActionPreference = 'SilentlyContinue'
     Invoke-ParallelCompaction -Path $directoriesToCompact
     $ErrorActionPreference = $ErrorActionPreviousValue
-    $systemDrive.Refresh()
-    $freedGB = [Math]::Round(($systemDrive.AvailableFreeSpace - $freeSpaceBefore) / 1GB, 2)
-    Write-Host "The process took a total of $(((Get-Date) - $start).ToString('hh\:mm\:ss')) and freed $freedGB GB"
+    $finish = get-date
+    $time = "$(($finish - $start).Minutes):$(($finish - $start).Seconds)"
+    Write-Host "The process took a total of $time (in minutes:seconds)"
 }
