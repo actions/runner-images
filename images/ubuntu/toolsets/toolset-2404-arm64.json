@@ -49,7 +49,6 @@
             "platform_version": "24.04",
             "arch": "arm64",
             "versions": [
-                "3.2.*",
                 "3.3.*",
                 "3.4.*",
                 "4.0.*"
@@ -67,6 +66,9 @@
         "default": "17",
         "versions": [ "8", "11", "17", "21", "25"],
         "maven": "3.9.12"
+    },
+    "kotlin": {
+        "version": "latest"
     },
     "android": {
         "cmdline-tools": "commandlinetools-linux-11076708_latest.zip",
