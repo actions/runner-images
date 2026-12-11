@@ -7,19 +7,19 @@
 ***
 # Windows 11 Enterprise
 - OS Version: 10.0.26200 Build 9974
-- Image Version: 20261127.230.1
+- Image Version: 20261207.238.1
 
 ## Windows features
 
 ## Installed Software
 
 ### Language and Runtime
-- Bash 5.3.15(2)-release
+- Bash 5.3.20(1)-release
 - Go 1.26.11
 - Julia 1.12.0
-- Kotlin 2.4.21
+- Kotlin 2.5.0
 - LLVM 22.1.8
-- Node 24.22.3
+- Node 24.23.0
 - Perl 5.32.1
 - PHP 8.4.28
 - Python 3.13.17
@@ -29,12 +29,12 @@
 - Chocolatey 2.7.5
 - Composer 2.11.3
 - Helm 4.1.4
-- NPM 11.19.1
+- NPM 11.21.3
 - NuGet 8.0.0.137
 - pip 26.3 (python 3.13)
-- Pipx 1.19.1
+- Pipx 1.19.3
 - RubyGems 3.6.9
-- Vcpkg (build from commit ba33ef1a2f)
+- Vcpkg (build from commit dc08455850)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -57,7 +57,7 @@
 - Bicep 0.48.1
 - CMake 4.5.1
 - CodeQL Action Bundle 2.27.6
-- Git 2.56.1.windows.1
+- Git 2.56.1.windows.2
 - Git LFS 3.8.1
 - ImageMagick 7.1.2-25
 - InnoSetup 6.7.1
@@ -72,7 +72,7 @@
 - NSIS 3.10
 - OpenSSL 3.6.5
 - Packer 1.16.3
-- Pulumi 3.278.0
+- Pulumi 3.279.0
 - R 4.6.2 (x86_64, emulated)
 - Stack 3.11.1
 - Swig 4.4.1
@@ -83,13 +83,13 @@
 - Ninja 1.13.2
 
 ### CLI Tools
-- Alibaba Cloud CLI 3.5.4
-- AWS CLI 2.42.4
+- Alibaba Cloud CLI 3.6.0
+- AWS CLI 2.43.3
 - AWS SAM CLI 1.174.1
 - AWS Session Manager CLI 1.2.896.0
-- Azure CLI 2.93.0
+- Azure CLI 2.94.0
 - Azure DevOps CLI extension 1.0.12
-- GitHub CLI 2.106.0
+- GitHub CLI 2.106.1
 
 ### Rust Tools
 - Cargo 1.100.1
@@ -106,11 +106,11 @@
 - Rustfmt 1.11.0
 
 ### Browsers and Drivers
-- Google Chrome 158.0.8127.89
-- Chrome Driver 158.0.8127.88
-- Microsoft Edge 158.0.4370.45
-- Microsoft Edge Driver 158.0.4370.45
-- Mozilla Firefox 161.0
+- Google Chrome 158.0.8127.108
+- Chrome Driver 158.0.8127.107
+- Microsoft Edge 158.0.4370.61
+- Microsoft Edge Driver 158.0.4370.61
+- Mozilla Firefox 161.0.1
 - Gecko Driver 0.37.1
 - IE Driver 4.14.0.0
 - Selenium server 4.54.0
@@ -155,7 +155,7 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 #### Node.js
 - 22.23.5
-- 24.22.3
+- 24.23.0
 
 #### Python
 - 3.12.10
@@ -168,7 +168,7 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 ### Database tools
 - Azure CosmosDb Emulator 2.14.29.0
-- DacFx 170.4.83.3
+- DacFx 170.6.60.2
 - MySQL 8.4.13.0
 - SQL OLEDB Driver 18 18.7.5.0
 - SQL OLEDB Driver 19 19.4.1.0
@@ -395,10 +395,10 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 #### Powershell Modules
 - Az: 15.6.1
-- AWSPowershell: 5.0.346
+- AWSPowershell: 5.0.343
 - DockerMsftProvider: 1.0.0.8
 - MarkdownPS: 1.10
-- Microsoft.Graph: 2.41.2
+- Microsoft.Graph: 2.42.0
 - Pester: 3.4.0, 5.9.0
 - PowerShellGet: 1.0.0.1, 2.2.5
 - PSScriptAnalyzer: 1.25.0
