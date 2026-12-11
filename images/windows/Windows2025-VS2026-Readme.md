@@ -7,7 +7,7 @@
 ***
 # Windows Server 2025
 - OS Version: 10.0.26100 Build 33828
-- Image Version: 20261129.326.1
+- Image Version: 20261207.335.1
 
 ## Windows features
 - Windows Subsystem for Linux (WSLv1): Enabled
@@ -16,10 +16,10 @@
 ## Installed Software
 
 ### Language and Runtime
-- Bash 5.3.15(2)-release
+- Bash 5.3.20(1)-release
 - Go 1.26.11
 - Julia 1.12.0
-- Kotlin 2.4.21
+- Kotlin 2.5.0
 - LLVM 20.1.8
 - Node 22.23.5
 - Perl 5.42.0
@@ -35,9 +35,9 @@
 - NPM 10.9.9
 - NuGet 8.0.0.137
 - pip 26.3 (python 3.12)
-- Pipx 1.19.2
+- Pipx 1.19.3
 - RubyGems 3.5.22
-- Vcpkg (build from commit ba33ef1a2f)
+- Vcpkg (build from commit 828c4e248a)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -65,8 +65,8 @@
 - Docker 29.7.2
 - Docker Compose 2.40.3
 - Docker-wincred 0.9.13
-- ghc 9.14.1
-- Git 2.56.1.windows.1
+- ghc 9.14.2
+- Git 2.56.1.windows.2
 - Git LFS 3.8.1
 - ImageMagick 7.1.2-25
 - InnoSetup 6.7.1
@@ -79,7 +79,7 @@
 - Newman 6.2.3
 - OpenSSL 3.6.5
 - Packer 1.16.3
-- Pulumi 3.278.0
+- Pulumi 3.279.0
 - R 4.6.2
 - Service Fabric Runtime 11.7.157.1
 - Service Fabric SDK 8.7.157.1
@@ -93,12 +93,12 @@
 - Ninja 1.13.2
 
 ### CLI Tools
-- AWS CLI 2.42.5
+- AWS CLI 2.43.3
 - AWS SAM CLI 1.174.1
 - AWS Session Manager CLI 1.2.896.0
-- Azure CLI 2.93.0
+- Azure CLI 2.94.0
 - Azure DevOps CLI extension 1.0.12
-- GitHub CLI 2.106.0
+- GitHub CLI 2.106.1
 
 ### Rust Tools
 - Cargo 1.100.1
@@ -111,11 +111,11 @@
 - Rustfmt 1.11.0
 
 ### Browsers and Drivers
-- Google Chrome 158.0.8127.89
-- Chrome Driver 158.0.8127.88
-- Microsoft Edge 158.0.4370.45
-- Microsoft Edge Driver 158.0.4370.45
-- Mozilla Firefox 161.0
+- Google Chrome 158.0.8127.108
+- Chrome Driver 158.0.8127.107
+- Microsoft Edge 158.0.4370.61
+- Microsoft Edge Driver 158.0.4370.61
+- Mozilla Firefox 161.0.1
 - Gecko Driver 0.37.1
 - IE Driver 4.14.0.0
 - Selenium server 4.54.0
@@ -163,7 +163,7 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 #### Node.js
 - 22.23.5
-- 24.22.3
+- 24.23.0
 
 #### Python
 - 3.11.9
@@ -203,7 +203,7 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 ### Database tools
 - Azure CosmosDb Emulator 2.14.29.0
-- DacFx 170.4.83.3
+- DacFx 170.6.60.2
 - MySQL 8.4.13.0
 - SQL OLEDB Driver 18 18.7.5.0
 - SQL OLEDB Driver 19 19.4.1.0
@@ -458,10 +458,10 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 #### Powershell Modules
 - Az: 15.6.1
-- AWSPowershell: 5.0.346
+- AWSPowershell: 5.0.343
 - DockerMsftProvider: 1.0.0.8
 - MarkdownPS: 1.10
-- Microsoft.Graph: 2.41.2
+- Microsoft.Graph: 2.42.0
 - Pester: 3.4.0, 5.9.0
 - PowerShellGet: 1.0.0.1, 2.2.5
 - PSScriptAnalyzer: 1.25.0
@@ -470,18 +470,18 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 - VSSetup: 2.2.16
 
 ### Android
-| Package Name               | Version                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android Command Line Tools | 19.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Android Emulator           | 37.3.10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Android SDK Build-tools    | 37.0.0<br>36.0.0 36.1.0<br>35.0.0 35.0.1<br>34.0.0                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Android SDK Platforms      | android-37.2-beta3 (rev 3)<br>android-37.2-beta2 (rev 2)<br>android-37.2-beta1 (rev 1)<br>android-37.2 (rev 2)<br>android-37.1 (rev 1)<br>android-37.0 (rev 2)<br>android-36.1 (rev 1)<br>android-36-ext19 (rev 1)<br>android-36-ext18 (rev 1)<br>android-36 (rev 2)<br>android-35-ext15 (rev 1)<br>android-35-ext14 (rev 1)<br>android-35 (rev 2)<br>android-34-ext8 (rev 1)<br>android-34-ext12 (rev 1)<br>android-34-ext11 (rev 1)<br>android-34-ext10 (rev 1)<br>android-34 (rev 3) |
-| Android SDK Platform-Tools | 37.0.3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Android Support Repository | 47.0.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| CMake                      | 3.30.5<br>3.31.5<br>4.1.2                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Google Play services       | 49                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Google Repository          | 58                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| NDK                        | 27.3.13750724<br>29.0.14206865<br>30.0.16248370                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Package Name               | Version                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android Command Line Tools | 19.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Android Emulator           | 37.3.10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Android SDK Build-tools    | 37.0.0<br>36.0.0 36.1.0<br>35.0.0 35.0.1<br>34.0.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Android SDK Platforms      | android-38.0-beta1 (rev 1)<br>android-37.2-beta3 (rev 3)<br>android-37.2-beta2 (rev 2)<br>android-37.2-beta1 (rev 1)<br>android-37.2 (rev 2)<br>android-37.1 (rev 1)<br>android-37.0 (rev 2)<br>android-36.1 (rev 1)<br>android-36-ext19 (rev 1)<br>android-36-ext18 (rev 1)<br>android-36 (rev 2)<br>android-35-ext15 (rev 1)<br>android-35-ext14 (rev 1)<br>android-35 (rev 2)<br>android-34-ext8 (rev 1)<br>android-34-ext12 (rev 1)<br>android-34-ext11 (rev 1)<br>android-34-ext10 (rev 1)<br>android-34 (rev 3) |
+| Android SDK Platform-Tools | 37.0.3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Android Support Repository | 47.0.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| CMake                      | 3.30.5<br>3.31.5<br>4.1.2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Google Play services       | 49                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Google Repository          | 58                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| NDK                        | 27.3.13750724<br>29.0.14206865<br>30.0.16248370                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 #### Environment variables
 | Name                    | Value                                    |
