@@ -429,6 +429,7 @@ function Invoke-ParallelCompaction {
     param (
         [Parameter(Mandatory = $true)]
         [string[]] $Path,
+        [ValidateRange(1, [int]::MaxValue)]
         [int] $MaxParallel = [Environment]::ProcessorCount
     )
 
