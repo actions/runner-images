@@ -417,6 +417,85 @@ function Test-IsWin25-X64 {
     (Test-IsWin25) -and (Test-IsX64)
 }
 
+function Invoke-ParallelCompaction {
+    <#
+    .SYNOPSIS
+        Compresses directories like "compact /c /s:<directory> /a /i /EXE:LZX *", using several processes at once.
+
+    .DESCRIPTION
+        compact.exe uses one CPU core, so each directory is split into subdirectory chunks
+        and the chunks are compressed in batches, up to MaxParallel compact.exe processes at a time.
+    #>
+    param (
+        [Parameter(Mandatory = $true)]
+        [string[]] $Path,
+        [ValidateRange(1, [int]::MaxValue)]
+        [int] $MaxParallel = [Environment]::ProcessorCount
+    )
+
+    # Split each directory a few levels down, until there are enough chunks to keep all processes busy
+    $recursiveChunks = [System.Collections.Generic.List[string]]::new()
+    # Directories that were split: only the files directly in them are compressed
+    $filesOnlyChunks = [System.Collections.Generic.List[string]]::new()
+    foreach ($directory in $Path) {
+        $chunks = @($directory)
+        for ($depth = 0; ($depth -lt 5) -and ($chunks.Count -lt $MaxParallel * 8); $depth++) {
+            $nextChunks = foreach ($chunk in $chunks) {
+                $subdirectories = @(Get-ChildItem -LiteralPath $chunk -Directory -Force -ErrorAction SilentlyContinue)
+                if ($subdirectories.Count -eq 0) {
+                    $chunk
+                } else {
+                    $filesOnlyChunks.Add($chunk)
+                    $subdirectories.FullName
+                }
+            }
+            $chunks = @($nextChunks)
+        }
+        $recursiveChunks.AddRange([string[]] $chunks)
+    }
+
+    # Several batches per process balance the load; the length limit keeps each command line under 32767 characters
+    $batches = foreach ($group in @(@{ Chunks = $recursiveChunks; Options = "/c /s /a /i /EXE:LZX" }, @{ Chunks = $filesOnlyChunks; Options = "/c /a /i /EXE:LZX" })) {
+        $chunksPerBatch = [Math]::Ceiling($group.Chunks.Count / ($MaxParallel * 4))
+        $arguments = $null
+        foreach ($chunk in $group.Chunks) {
+            if ($arguments -and (($arguments.Length -gt 16000) -or ($chunksInBatch -ge $chunksPerBatch))) {
+                $arguments
+                $arguments = $null
+            }
+            if (-not $arguments) {
+                $arguments = $group.Options
+                $chunksInBatch = 0
+            }
+            $arguments += " `"$chunk\*`""
+            $chunksInBatch++
+        }
+        if ($arguments) {
+            $arguments
+        }
+    }
+
+    Write-Host "Compressing $($recursiveChunks.Count + $filesOnlyChunks.Count) chunks in $(@($batches).Count) batches"
+    $processes = [System.Collections.Generic.List[System.Diagnostics.Process]]::new()
+    foreach ($arguments in $batches) {
+        while (@($processes | Where-Object { -not $_.HasExited }).Count -ge $MaxParallel) {
+            Start-Sleep -Milliseconds 200
+        }
+        $startInfo = New-Object System.Diagnostics.ProcessStartInfo -Property @{
+            FileName               = "compact.exe"
+            Arguments              = $arguments
+            UseShellExecute        = $false
+            # compact.exe prints a line per file, read and drop it
+            RedirectStandardOutput = $true
+        }
+        $process = [System.Diagnostics.Process]::Start($startInfo)
+        $process.BeginOutputReadLine()
+        $processes.Add($process)
+    }
+    # compact.exe returns non-zero when some files cannot be compressed, so exit codes are not checked
+    $processes | ForEach-Object { $_.WaitForExit() }
+}
+
 function Test-IsWin22-X64 {
     <#
     .SYNOPSIS

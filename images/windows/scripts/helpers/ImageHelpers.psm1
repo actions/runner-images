@@ -31,6 +31,7 @@ Export-ModuleMember -Function @(
     'Test-IsWin25-X64'
     'Test-IsWin22-X64'
     'Test-IsWin11-Arm64'
+    'Invoke-ParallelCompaction'
     'Expand-7ZipArchive'
     'Get-WindowsUpdateStates'
     'Invoke-ScriptBlockWithRetry'
