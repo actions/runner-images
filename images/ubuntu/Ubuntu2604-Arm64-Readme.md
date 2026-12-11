@@ -6,8 +6,8 @@
 ***
 # Ubuntu 26.04
 - OS Version: 26.04.1 LTS
-- Kernel Version: 7.0.0-1020-azure
-- Image Version: 20261129.201.1
+- Kernel Version: 7.0.0-1024-azure
+- Image Version: 20261207.209.1
 - Systemd version: 259.9-0ubuntu0.1
 
 ## Installed Software
@@ -20,8 +20,8 @@
 - Dash 0.5.12-12ubuntu3
 - GNU C++: 13.4.0, 14.3.0, 15.2.0
 - GNU Fortran: 13.4.0, 14.3.0, 15.2.0
-- Kotlin 2.4.21
-- Node.js 24.22.3
+- Kotlin 2.5.0
+- Node.js 24.23.0
 - Perl 5.40.1
 - Python 3.14.4
 - Ruby 3.3.8
@@ -29,14 +29,14 @@
 
 ### Package Management
 - cpan 1.64
-- Helm 4.3.2
-- Homebrew 7.0.17
-- Npm 11.19.1
+- Helm 4.3.3
+- Homebrew 7.0.20
+- Npm 11.21.3
 - Pip 25.1.1
 - Pip3 25.1.1
 - Pipx 1.17.10
 - RubyGems 3.6.7
-- Vcpkg (build from commit ba33ef1a2f)
+- Vcpkg (build from commit b108317a91)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -59,7 +59,7 @@ to accomplish this.
 - Maven 3.9.15
 
 ### Tools
-- Ansible 2.22.0
+- Ansible 2.22.1
 - AzCopy 10.34.2 - available by `azcopy` and `azcopy10` aliases
 - Bazel 9.3.3
 - Bazelisk 1.28.1
@@ -80,7 +80,7 @@ to accomplish this.
 - Minikube 1.39.0
 - n 12.0.0
 - nvm 0.41.0
-- OpenSSL 3.5.5-1ubuntu3.7
+- OpenSSL 3.5.5-1ubuntu3.8
 - Packer 1.16.3
 - Podman 5.7.0
 - Skopeo 1.21.0-dev
@@ -90,12 +90,12 @@ to accomplish this.
 - Ninja 1.13.2
 
 ### CLI Tools
-- AWS CLI 2.42.5
+- AWS CLI 2.43.4
 - AWS CLI Session Manager Plugin 1.2.896.0
 - AWS SAM CLI 1.174.1
-- Azure CLI 2.93.0
+- Azure CLI 2.94.0
 - Azure CLI (azure-devops) 1.0.12
-- GitHub CLI 2.106.0
+- GitHub CLI 2.106.1
 - Google Cloud CLI 594.0.1
 
 ### Java
@@ -125,7 +125,7 @@ Both Xdebug and PCOV extensions are installed, but only Xdebug is enabled.
 
 ### Browsers and Drivers
 - Selenium server 4.54.0
-- Mozilla Firefox 161.0
+- Mozilla Firefox 162.0
 - Geckodriver 0.37.1
 
 #### Environment variables
@@ -152,7 +152,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 ```
 
 #### MySQL
-- MySQL 8.4.13-0ubuntu0.26.04.2
+- MySQL 8.4.13-0ubuntu0.26.04.1
 ```
 User: root
 Password: root
@@ -169,8 +169,8 @@ Use the following command as a part of your job to start the service: 'sudo syst
 
 #### Node.js
 - 22.23.5
-- 24.22.3
-- 26.13.1
+- 24.23.0
+- 26.14.0
 
 #### Python
 - 3.11.18
@@ -190,7 +190,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 
 #### PowerShell Modules
 - Az: 15.6.1
-- Microsoft.Graph: 2.41.2
+- Microsoft.Graph: 2.42.0
 - Pester: 5.9.0
 - PSScriptAnalyzer: 1.25.0
 
@@ -230,14 +230,14 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | gnupg2                 | 2.4.8-4ubuntu3.1              |
 | iproute2               | 6.19.0-1ubuntu1.1             |
 | iputils-ping           | 3:20250605-1ubuntu1           |
-| jq                     | 1.8.1-4ubuntu2                |
+| jq                     | 1.8.1-4ubuntu2.1              |
 | libcrypt-dev           | 1:4.5.1-1                     |
-| libgbm-dev             | 26.0.8-1ubuntu0.3             |
-| libicu-dev             | 78.2-2ubuntu1                 |
+| libgbm-dev             | 26.2.4-1ubuntu1\~26.04.1      |
+| libicu-dev             | 78.2-2ubuntu1.1               |
 | libjitterentropy3-dev  | 3.6.3-1                       |
 | libnss3-tools          | 2:3.120-1ubuntu2.2            |
-| libsqlite3-dev         | 3.46.1-9ubuntu0.4             |
-| libssl-dev             | 3.5.5-1ubuntu3.7              |
+| libsqlite3-dev         | 3.46.1-9ubuntu0.5             |
+| libssl-dev             | 3.5.5-1ubuntu3.8              |
 | libtool                | 2.5.4-9                       |
 | libyaml-dev            | 0.2.5-2build3                 |
 | locales                | 2.43-2ubuntu2.7               |
@@ -254,9 +254,9 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | pollinate              | 4.33-4ubuntu6                 |
 | python-is-python3      | 3.13.3-1+build1               |
 | rpm                    | 6.0.1-1build1                 |
-| rsync                  | 3.4.1+ds1-7ubuntu0.3          |
+| rsync                  | 3.5.2+ds1-2ubuntu0.26.04.1    |
 | shellcheck             | 0.11.0-2                      |
-| sqlite3                | 3.46.1-9ubuntu0.4             |
+| sqlite3                | 3.46.1-9ubuntu0.5             |
 | ssh                    | 1:10.2p1-2ubuntu3.8           |
 | sshpass                | 1.10-0.1build1                |
 | sudo                   | 1.9.17p2-1ubuntu3.2           |
@@ -274,6 +274,6 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | wget                   | 1.25.0-2ubuntu4.4             |
 | xvfb                   | 2:21.1.22-1ubuntu1.3          |
 | xz-utils               | 5.8.3-1ubuntu0.1              |
-| zip                    | 3.0-15ubuntu3                 |
+| zip                    | 3.0-15ubuntu3.1               |
 | zsync                  | 0.6.2-9                       |
 
