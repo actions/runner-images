@@ -625,6 +625,9 @@ function Get-GithubReleasesByVersion {
         The version of the release to retrieve. It can be a specific version number,
         "latest" to retrieve the latest release, or a wildcard pattern to match multiple versions.
 
+    .PARAMETER LimitOutput
+        Specifies the maximum number of releases to return. By default, all matching releases are returned.
+
     .PARAMETER AllowPrerelease
         Specifies whether to include prerelease versions in the results. By default,
         prerelease versions are excluded.
@@ -654,6 +657,7 @@ function Get-GithubReleasesByVersion {
         [Alias("Repo")]
         [string] $Repository,
         [string] $Version = "*",
+        [int] $LimitOutput = 0,
         [switch] $AllowPrerelease,
         [switch] $WithAssetsOnly
     )
@@ -665,18 +669,57 @@ function Get-GithubReleasesByVersion {
         Write-Debug "Found cached releases for ${Repository} in local file"
         Write-Debug "Release count: $($releases.Count)"
     } else {
-        $releases = @()
-        $page = 1
-        $pageSize = 100
-        do {
-            $releasesPage = Invoke-RestMethod -Uri "https://api.github.com/repos/${Repository}/releases?per_page=${pageSize}&page=${page}"
-            $releases += $releasesPage
-            $page++
-        } while ($releasesPage.Count -eq $pageSize)
+        Write-Debug "No cached releases found for ${Repository}, fetching from GitHub"
 
-        Write-Debug "Found $($releases.Count) releases for ${Repository}"
-        Write-Debug "Caching releases for ${Repository} in local file"
-        $releases | ConvertTo-Json -Depth 10 | Set-Content $localCacheFile
+        $pageSize = 100
+        $page = 1
+        $retry = 0
+        $maxRetries = 5
+        $releases = @()
+
+        while ($true) {
+            Write-Debug "Fetching all releases for $Repository"
+            $uri = "https://api.github.com/repos/${Repository}/releases?per_page=${pageSize}&page=${page}"
+
+            try {
+                $apiResponse = Invoke-RestMethod -Uri $uri -ErrorAction Stop
+            } catch {
+                # If there is no response object - retry, as it could be network issue
+                if ((-not $_.Exception.PSObject.Properties["Response"] -or -not $_.Exception.Response) -and $retry -lt $maxRetries) {
+                    $retry++
+                    Write-Warning "GitHub API request failed with no response. Retrying in 5 seconds, retry $retry of $maxRetries"
+                    Start-Sleep -Seconds 5
+                    continue
+                }
+
+                $statusCode = [int] $_.Exception.Response.StatusCode
+                # Exit if the status code is not retryable or max retries have been reached
+                if (($statusCode -in 403, 429 -or ($statusCode -ge 500 -and $statusCode -lt 600)) -and $retry -lt $maxRetries) {
+                    $retry++
+                    Write-Warning "GitHub API request failed with HTTP ${statusCode}. Retrying in 5 seconds, retry $retry of $maxRetries"
+                    Start-Sleep -Seconds 5
+                    continue
+                }
+
+                Write-Warning "GitHub API request failed, no more retries left."
+                Write-Warning "Last error message is $($_.Exception.Message)"
+                # Clean up already fetched releases in case of failure - script handles exception downstream
+                $releases = @()
+                break
+            }
+
+            $releases += $apiResponse
+            if ($apiResponse.Count -ne $pageSize) {
+                break
+            }
+            $page++
+        }
+
+        if ($releases.Count -gt 0) {
+            Write-Debug "Found $($releases.Count) releases for ${Repository}"
+            Write-Debug "Caching releases for ${Repository} in local file"
+            $releases | ConvertTo-Json -Depth 10 | Set-Content $localCacheFile
+        }
     }
 
     if (-not $releases) {
@@ -685,29 +728,79 @@ function Get-GithubReleasesByVersion {
 
     if ($WithAssetsOnly) {
         $releases = $releases.Where{ $_.assets }
+        Write-Debug "Filtered $($releases.Count) releases with assets for ${Repository}"
     }
+
     if (-not $AllowPrerelease) {
         $releases = $releases.Where{ $_.prerelease -eq $false }
+        Write-Debug "Filtered $($releases.Count) releases without pre-releases for ${Repository}"
     }
-    Write-Debug "Found $($releases.Count) releases with assets for ${Repository}"
 
-    # Parse version from tag name and put it to parameter Version
+    if ($releases.Count -eq 0) {
+        throw "No releases left for ${Repository} after filtering"
+    }
+
+    # Temporary enum to determine the tag type of the release
+    # Some releases use versions like "v1.2.3"
+    # Others may use different date formats like "2023-04-15" or "version-20230415"
+    enum TagType {
+        Version
+        Date
+        Unknown
+    }
+
+    # Define regex patterns for version and date tag types
+    $versionPattern = "\d+\.\d+\.\d+"
+    $datePattern = "\d{4}-?\d{2}-?\d{2}"
+    $selectedPattern = $null
+
+    $tagType = [TagType]::Unknown
+
+    # Determine the tag type (Version or Date) based on the first release's tag name
+    if ($releases[0].tag_name -match $versionPattern) {
+        $tagType = [TagType]::Version
+        $selectedPattern = $versionPattern
+    } elseif ($releases[0].tag_name -match $datePattern) {
+        $tagType = [TagType]::Date
+        $selectedPattern = $datePattern
+    }
+
+    if ($tagType -eq [TagType]::Unknown) {
+        throw "Unknown tag type for release $($releases[0].tag_name), aborting"
+    }
+
+    # Add version property to each release based on the tag name
     foreach ($release in $releases) {
         $release | Add-Member -MemberType NoteProperty -Name version -Value (
-            $release.tag_name | Select-String -Pattern "\d+.\d+.\d+" | ForEach-Object { $_.Matches.Value }
+            $release.tag_name | Select-String -Pattern $selectedPattern | ForEach-Object { $_.Matches.Value }
         )
     }
 
-    # Sort releases by version, then by tag name parts if version is the same
-    $releases = $releases | Sort-Object -Descending {
-        [version] $_.version
-    }, {
-        $cleanTagName = $_.tag_name -replace '^v', ''
-        $parts = $cleanTagName -split '[.\-]'
-        $parsedParts = $parts | ForEach-Object {
-            if ($_ -match '^\d+$') { [int]$_ } else { $_ }
+    # Remove releases with empty or null version
+    # If some repo has mixed tag formats, this will ensure usage of the latest available tag format
+    $releases = $releases | Where-Object { $_.version }
+
+    # Sort releases based on the determined tag type
+    switch ($tagType) {
+        ([TagType]::Version) {
+            # Sort releases by version, then by tag name parts if version is the same
+            $releases = $releases | Sort-Object -Descending {
+                [version] $_.version
+            }, {
+                $cleanTagName = $_.tag_name -replace '^v', ''
+                $parts = $cleanTagName -split '[.\-]'
+                $parsedParts = $parts | ForEach-Object {
+                    if ($_ -match '^\d+$') { [int]$_ } else { $_ }
+                }
+                $parsedParts
+            }
         }
-        $parsedParts
+        ([TagType]::Date) {
+            # Sort releases by version as a simple string comparison
+            $releases = $releases | Sort-Object -Descending {
+                $_.version
+            }
+        }
     }
 
     # Select releases matching version
@@ -720,9 +813,14 @@ function Get-GithubReleasesByVersion {
     }
 
     if (-not $matchingReleases) {
-        throw "Failed to get releases from ${Repository} matching version `"${Version}`".`nAvailable versions: $($availableVersions -join ", ")"
+        throw "Failed to get releases from ${Repository} matching version `"${Version}`"."
     }
     Write-Debug "Found $($matchingReleases.Count) releases matching version ${Version} for ${Repository}"
+
+    if ($LimitOutput -gt 0) {
+        Write-Debug "Limiting output to the first $LimitOutput matching releases."
+        $matchingReleases = $matchingReleases | Select-Object -First $LimitOutput
+    }
 
     return $matchingReleases
 }
