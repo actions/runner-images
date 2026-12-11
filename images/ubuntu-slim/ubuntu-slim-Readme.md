@@ -6,7 +6,7 @@
 ***
 # Ubuntu-Slim
 - OS Version: 24.04.5 LTS
-- Image Version: 20261129.67.1
+- Image Version: 20261208.78.1
 - Systemd version: 255.4-1ubuntu8.19
 
 ## Installed Software
@@ -14,15 +14,15 @@
 ### Language and Runtime
 - Bash 5.2.21(1)-release
 - Dash 0.5.12-6ubuntu5
-- Node.js 24.22.3
+- Node.js 24.23.0
 - Perl 5.38.2
 - Python 3.12.3
 
 ### Package Management
-- Npm 11.19.1
+- Npm 11.21.3
 - Pip 24.0
 - Pip3 24.0
-- Pipx 1.19.2
+- Pipx 1.19.3
 
 ### Tools
 - AzCopy 10.34.2 - available by `azcopy` and `azcopy10` aliases
@@ -35,17 +35,17 @@
 - Git-ftp 1.6.0
 - jq 1.7
 - nvm 0.41.0
-- OpenSSL 3.0.13-0ubuntu3.16
+- OpenSSL 3.0.13-0ubuntu3.18
 - yq 4.54.3
 - zstd 1.6.0
 
 ### CLI Tools
-- AWS CLI 2.42.5
+- AWS CLI 2.43.4
 - AWS CLI Session Manager Plugin 1.2.896.0
 - AWS SAM CLI 1.174.1
-- Azure CLI 2.93.0
+- Azure CLI 2.94.1
 - Azure CLI (azure-devops) 1.0.12
-- GitHub CLI 2.106.0
+- GitHub CLI 2.106.1
 - Google Cloud CLI 594.0.1
 
 ### PowerShell Tools
@@ -61,7 +61,7 @@
 | bc                     | 1.07.1-3ubuntu4              |
 | binutils               | 2.42-4ubuntu2.11             |
 | bzip2                  | 1.0.8-5.1ubuntu0.1           |
-| ca-certificates        | 20260816ubuntu0.24.04.2      |
+| ca-certificates        | 20261130ubuntu0.24.04.1      |
 | coreutils              | 9.4-3ubuntu6.3               |
 | curl                   | 8.5.0-2ubuntu10.16           |
 | dbus                   | 1.14.10-4ubuntu4.1           |
@@ -80,10 +80,10 @@
 | haveged                | 1.9.14-1ubuntu2              |
 | iproute2               | 6.1.0-1ubuntu6.4             |
 | iputils-ping           | 3:20240117-1ubuntu0.1        |
-| jq                     | 1.7.1-3ubuntu0.24.04.2       |
+| jq                     | 1.7.1-3ubuntu0.24.04.3       |
 | libnss3-tools          | 2:3.98-1ubuntu0.3            |
-| libsqlite3-dev         | 3.45.1-1ubuntu2.11           |
-| libssl-dev             | 3.0.13-0ubuntu3.16           |
+| libsqlite3-dev         | 3.45.1-1ubuntu2.12           |
+| libssl-dev             | 3.0.13-0ubuntu3.18           |
 | libtool                | 2.4.7-7build1                |
 | libyaml-dev            | 0.2.5-1build1                |
 | locales                | 2.39-0ubuntu8.12             |
@@ -103,9 +103,9 @@
 | pollinate              | 4.33-3.1ubuntu1.3            |
 | python-is-python3      | 3.11.4-1                     |
 | rpm                    | 4.18.2+dfsg-2.1build2        |
-| rsync                  | 3.2.7-1ubuntu1.5             |
+| rsync                  | 3.2.8-0ubuntu0.24.04.1       |
 | shellcheck             | 0.9.0-1                      |
-| sqlite3                | 3.45.1-1ubuntu2.11           |
+| sqlite3                | 3.45.1-1ubuntu2.12           |
 | ssh                    | 1:9.6p1-3ubuntu13.20         |
 | sshpass                | 1.09-1                       |
 | sudo                   | 1.9.15p5-3ubuntu5.24.04.4    |
@@ -122,6 +122,6 @@
 | wget                   | 1.21.4-1ubuntu4.5            |
 | xvfb                   | 2:21.1.12-1ubuntu1.9         |
 | xz-utils               | 5.6.1+really5.4.5-1ubuntu0.4 |
-| zip                    | 3.0-13ubuntu0.2              |
+| zip                    | 3.0-13ubuntu0.3              |
 | zsync                  | 0.6.2-5build1                |
 
