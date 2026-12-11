@@ -58,7 +58,7 @@ RUN --mount=type=secret,id=api_pat \
     /tmp/scripts/build/install-python.sh && \
     /tmp/scripts/build/install-zstd.sh && \
     /tmp/scripts/build/install-pipx-packages.sh && \
-    /tmp/scripts/build/install-docker-cli.sh && \
+    /tmp/scripts/build/install-docker.sh && \
     /tmp/scripts/build/configure-system.sh && \
     /tmp/scripts/helpers/cleanup.sh
 
