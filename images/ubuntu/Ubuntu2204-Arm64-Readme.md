@@ -7,7 +7,7 @@
 # Ubuntu 22.04
 - OS Version: 22.04.5 LTS
 - Kernel Version: 6.8.0-1073-azure
-- Image Version: 20261129.207.1
+- Image Version: 20261207.214.1
 - Systemd version: 249.11-0ubuntu3.23
 
 ## Installed Software
@@ -31,15 +31,15 @@
 
 ### Package Management
 - cpan 1.64
-- Helm 3.22.1
-- Homebrew 7.0.17
+- Helm 3.22.2
+- Homebrew 7.0.20
 - Npm 10.9.9
 - NuGet 6.6.1.2
 - Pip 22.0.2
 - Pip3 22.0.2
 - Pipx 1.17.12
 - RubyGems 3.3.5
-- Vcpkg (build from commit 827a2e1203)
+- Vcpkg (build from commit b108317a91)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -90,31 +90,31 @@ to accomplish this.
 - n 12.0.0
 - Newman 6.2.3
 - nvm 0.41.0
-- OpenSSL 3.0.2-0ubuntu1.30
+- OpenSSL 3.0.2-0ubuntu1.31
 - Packer 1.16.3
 - Parcel 2.16.4
 - Podman 3.4.4
-- Pulumi 3.278.0
+- Pulumi 3.279.0
 - Skopeo 1.4.1
 - Sphinx Open Source Search Server 2.2.11
 - SVN 1.14.1
-- Terraform 1.17.2
+- Terraform 1.17.3
 - yamllint 1.38.0
 - yq 4.54.3
 - zstd 1.6.0
 - Ninja 1.13.2
 
 ### CLI Tools
-- AWS CLI 2.42.5
+- AWS CLI 2.43.4
 - AWS CLI Session Manager Plugin 1.2.896.0
 - AWS SAM CLI 1.174.1
-- Azure CLI 2.93.0
+- Azure CLI 2.94.0
 - Azure CLI (azure-devops) 1.0.12
-- GitHub CLI 2.106.0
+- GitHub CLI 2.106.1
 - Google Cloud CLI 594.0.1
-- Netlify CLI 27.20.1
-- OpenShift CLI 5.0.1
-- Vercel CLI 68.0.0
+- Netlify CLI 27.23.1
+- OpenShift CLI 5.0.3
+- Vercel CLI 68.7.0
 
 ### Java
 | Version             | Environment Variable |
@@ -176,7 +176,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 ```
 
 #### MySQL
-- MySQL 8.0.46-0ubuntu0.22.04.5
+- MySQL 8.0.46-0ubuntu0.22.04.6
 ```
 User: root
 Password: root
@@ -193,8 +193,8 @@ Use the following command as a part of your job to start the service: 'sudo syst
 
 #### Node.js
 - 22.23.5
-- 24.22.3
-- 26.13.1
+- 24.23.0
+- 26.14.0
 
 #### Python
 - 3.11.18
@@ -215,7 +215,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 #### PowerShell Modules
 - Az: 15.6.1
 - MarkdownPS: 1.10
-- Microsoft.Graph: 2.41.2
+- Microsoft.Graph: 2.42.0
 - Pester: 5.9.0
 - PSScriptAnalyzer: 1.25.0
 
@@ -238,7 +238,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | bzip2                  | 1.0.8-5ubuntu0.1                    |
 | coreutils              | 8.32-4.1ubuntu1.4                   |
 | curl                   | 7.81.0-1ubuntu1.30                  |
-| dbus                   | 1.12.20-2ubuntu4.1                  |
+| dbus                   | 1.12.20-2ubuntu4.2                  |
 | dnsutils               | 1:9.18.39-0ubuntu0.22.04.8          |
 | dpkg                   | 1.21.1ubuntu2.6                     |
 | dpkg-dev               | 1.21.1ubuntu2.6                     |
@@ -255,7 +255,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | imagemagick            | 8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5 |
 | iproute2               | 5.15.0-1ubuntu2.2                   |
 | iputils-ping           | 3:20211215-1ubuntu0.1               |
-| jq                     | 1.6-2.1ubuntu3.2                    |
+| jq                     | 1.6-2.1ubuntu3.3                    |
 | libc++-dev             | 1:14.0-55\~exp2                     |
 | libc++abi-dev          | 1:14.0-55\~exp2                     |
 | libc6-dev              | 2.35-0ubuntu3.18                    |
@@ -264,14 +264,14 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | libgconf-2-4           | 3.2.6-7ubuntu2                      |
 | libgsl-dev             | 2.7.1+dfsg-3                        |
 | libgtk-3-0             | 3.24.33-1ubuntu2.2                  |
-| libicu-dev             | 70.1-2                              |
+| libicu-dev             | 70.1-2ubuntu1.2                     |
 | libmagic-dev           | 1:5.41-3ubuntu0.1                   |
 | libmagickcore-dev      | 8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5 |
 | libmagickwand-dev      | 8:6.9.11.60+dfsg-1.3ubuntu0.22.04.5 |
 | libnss3-tools          | 2:3.98-0ubuntu0.22.04.5             |
 | libsecret-1-dev        | 0.20.5-2                            |
-| libsqlite3-dev         | 3.37.2-2ubuntu0.8                   |
-| libssl-dev             | 3.0.2-0ubuntu1.30                   |
+| libsqlite3-dev         | 3.37.2-2ubuntu0.10                  |
+| libssl-dev             | 3.0.2-0ubuntu1.31                   |
 | libtool                | 2.4.6-15build2                      |
 | libunwind8             | 1.3.2-2build2.1                     |
 | libxkbfile-dev         | 1:1.1.0-1build3                     |
@@ -296,10 +296,10 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | pollinate              | 4.33-3ubuntu2.3                     |
 | python-is-python3      | 3.9.2-2                             |
 | rpm                    | 4.17.0+dfsg1-4build1                |
-| rsync                  | 3.2.7-0ubuntu0.22.04.7              |
+| rsync                  | 3.2.8-0ubuntu0.22.04.1              |
 | shellcheck             | 0.8.0-2                             |
 | sphinxsearch           | 2.2.11-8                            |
-| sqlite3                | 3.37.2-2ubuntu0.8                   |
+| sqlite3                | 3.37.2-2ubuntu0.10                  |
 | ssh                    | 1:8.9p1-3ubuntu0.18                 |
 | sshpass                | 1.09-1                              |
 | subversion             | 1.14.1-3ubuntu0.22.04.1             |
@@ -318,6 +318,6 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | xorriso                | 1.5.4-2                             |
 | xvfb                   | 2:21.1.4-2ubuntu1.7\~22.04.16       |
 | xz-utils               | 5.2.5-2ubuntu1.2                    |
-| zip                    | 3.0-12build2                        |
+| zip                    | 3.0-12ubuntu0.1                     |
 | zsync                  | 0.6.2-3ubuntu1                      |
 
