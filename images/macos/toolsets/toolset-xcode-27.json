@@ -1,6 +1,6 @@
 {
     "xcode": {
-        "default": "27.1",
+        "default": "27.2",
         "arm64": {
             "versions": [
                 {
