@@ -19,7 +19,6 @@
             "arch": "x64",
             "platform" : "linux",
             "versions": [
-                "3.9",
                 "3.10",
                 "3.11"
             ]
@@ -31,7 +30,8 @@
             "arch": "x64",
             "versions": [
                 "22.*",
-                "24.*"
+                "24.*",
+                "26.*"
             ]
         },
         {
@@ -40,18 +40,17 @@
             "arch": "x64",
             "platform" : "linux",
             "versions": [
-                "1.24.*",
                 "1.25.*",
-                "1.26.*"
+                "1.26.*",
+                "1.27.*"
             ],
-            "default": "1.24.*"
+            "default": "1.26.*"
         },
         {
             "name": "Ruby",
             "platform_version": "24.04",
             "arch": "x64",
             "versions": [
-                "3.2.*",
                 "3.3.*",
                 "3.4.*",
                 "4.0.*"
@@ -71,6 +70,9 @@
         "versions": [ "8", "11", "17", "21", "25"],
         "maven": "3",
         "install_script": "../scripts/build/install-java-tools.sh"
+    },
+    "kotlin": {
+        "version": "latest"
     },
     "android": {
         "cmdline-tools": "commandlinetools-linux-11076708_latest.zip",
@@ -237,7 +239,8 @@
         "versions": [
             "8.0",
             "9.0",
-            "10.0"
+            "10.0",
+            "11.0"
         ],
         "tools": [
             { "name": "nbgv", "test": "nbgv --version", "getversion" : "nbgv --version" }
@@ -442,8 +445,8 @@
         "pinnedDetails": {
             "reason": "Pinned to avoid CMake 4.0 compatibility issues",
             "link": "https://github.com/actions/runner-images/issues/11926",
-            "review-at": "2026-12-01"
-        },
+            "review-at": "2027-03-01"
+        }
         "install_script": "../scripts/build/install-cmake.sh"
     },
     "pwsh": {

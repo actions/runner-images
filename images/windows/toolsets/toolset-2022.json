@@ -67,24 +67,24 @@
             "arch": "x64",
             "platform" : "win32",
             "versions": [
-                "1.24.*",
                 "1.25.*",
-                "1.26.*"
+                "1.26.*",
+                "1.27.*"
             ],
-            "default": "1.24.*"
+            "default": "1.26.*"
         }
     ],
     "powershellModules": [
         { "name": "DockerMsftProvider" },
         { "name": "MarkdownPS" },
         { "name": "Pester", "versions": [ "5.9.0"] },
-        { "name": "PowerShellGet" },
+        { "name": "PowerShellGet", "versions": [ "2.2.5" ] },
         { "name": "PSScriptAnalyzer" },
         { "name": "PSWindowsUpdate" },
         { "name": "SqlServer" },
         { "name": "VSSetup" },
         { "name": "Microsoft.Graph" },
-        { "name": "AWSPowershell" }
+        { "name": "AWSPowershell", "versions": [ "5.0.343" ] }
     ],
     "azureModules": [
         {
@@ -292,7 +292,8 @@
         "versions": [
             "8.0",
             "9.0",
-            "10.0"
+            "10.0",
+            "11.0"
         ],
         "tools": [
             { "name": "nbgv", "test": "nbgv --version", "getversion": "nbgv --version" }
@@ -360,7 +361,12 @@
         "install_script": "../scripts/build/Install-PostgreSQL.ps1"
     },
     "kotlin": {
-        "version": "latest",
+        "version": "2.4.21",
+        "pinnedDetails": {
+            "reason": "Kotlin 2.5.0 and later fail to run on JDK below 17, and the default Java on this image is 8",
+            "link": "https://github.com/actions/runner-images/pull/15459",
+            "review-at": "2027-03-01"
+        }
         "install_script": "../scripts/build/Install-Kotlin.ps1"
     },
     "openssl": {

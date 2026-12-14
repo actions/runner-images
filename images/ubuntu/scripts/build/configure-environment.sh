@@ -19,10 +19,12 @@ set_etc_environment_variable "ACCEPT_EULA" "Y"
 mkdir -p /etc/skel/.config/configstore
 set_etc_environment_variable "XDG_CONFIG_HOME" '$HOME/.config'
 
-# Change waagent entries to use /mnt for swap file
-sed -i 's/ResourceDisk.Format=n/ResourceDisk.Format=y/g' /etc/waagent.conf
-sed -i 's/ResourceDisk.EnableSwap=n/ResourceDisk.EnableSwap=y/g' /etc/waagent.conf
-sed -i 's/ResourceDisk.SwapSizeMB=0/ResourceDisk.SwapSizeMB=4096/g' /etc/waagent.conf
+# Change waagent entries to use /mnt for swap file when waagent config exists.
+if [[ -f /etc/waagent.conf ]]; then
+    sed -i 's/ResourceDisk.Format=n/ResourceDisk.Format=y/g' /etc/waagent.conf
+    sed -i 's/ResourceDisk.EnableSwap=n/ResourceDisk.EnableSwap=y/g' /etc/waagent.conf
+    sed -i 's/ResourceDisk.SwapSizeMB=0/ResourceDisk.SwapSizeMB=4096/g' /etc/waagent.conf
+fi
 
 # Ephemeral-OS VMs have no Azure resource disk, so cloud-init's default /mnt mount waits ~90s
 # at boot for a device that never appears. Cap that wait via cloud-init, which rewrites
@@ -43,16 +45,23 @@ set_etc_environment_variable "AGENT_TOOLSDIRECTORY" "${AGENT_TOOLSDIRECTORY}"
 set_etc_environment_variable "RUNNER_TOOL_CACHE" "${AGENT_TOOLSDIRECTORY}"
 chmod -R 777 $AGENT_TOOLSDIRECTORY
 
+# https://github.com/actions/runner-images/issues/15108
+# Ubuntu 26.04 no longer reads /etc/sysctl.conf, so kernel parameters go to a sysctl.d drop-in
+sysctl_conf='/etc/sysctl.d/99-runner-images.conf'
+
 # https://www.elastic.co/guide/en/elasticsearch/reference/current/vm-max-map-count.html
 # https://www.suse.com/support/kb/doc/?id=000016692
-echo 'vm.max_map_count=262144' | tee -a /etc/sysctl.conf
+# Ubuntu 24.04 and later already set vm.max_map_count=1048576
+if is_ubuntu22; then
+    echo 'vm.max_map_count=262144' | tee -a $sysctl_conf
+fi
 
 # https://kind.sigs.k8s.io/docs/user/known-issues/#pod-errors-due-to-too-many-open-files
-echo 'fs.inotify.max_user_watches=655360' | tee -a /etc/sysctl.conf
-echo 'fs.inotify.max_user_instances=1280' | tee -a /etc/sysctl.conf
+echo 'fs.inotify.max_user_watches=655360' | tee -a $sysctl_conf
+echo 'fs.inotify.max_user_instances=1280' | tee -a $sysctl_conf
 
 # https://github.com/actions/runner-images/issues/9491
-echo 'vm.mmap_rnd_bits=28' | tee -a /etc/sysctl.conf
+echo 'vm.mmap_rnd_bits=28' | tee -a $sysctl_conf
 
 # https://github.com/actions/runner-images/pull/7860
 netfilter_rule='/etc/udev/rules.d/50-netfilter.rules'
@@ -107,6 +116,14 @@ fi
 # https://github.com/actions/runner-images/issues/14777
 if is_ubuntu26; then
     systemctl mask tmp.mount
+
+    # The 26.04 tmp.conf only age-cleans /tmp (q, 10d) because it expects a tmpfs.
+    # Empty /tmp at boot like earlier images so build leftovers don't reach jobs.
+    # https://github.com/actions/runner-images/issues/15177
+    cat <<EOF > /etc/tmpfiles.d/tmp.conf
+D /tmp 1777 root root -
+q /var/tmp 1777 root root 30d
+EOF
 fi
 
 # This is a legacy check, leaving for earlier versions of Ubuntu
