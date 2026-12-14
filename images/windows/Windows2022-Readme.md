@@ -3,11 +3,10 @@
 | [[Windows] Visual Studio 2027 are now available; Visual Studio 2026 labels begin deprecation in December](https://github.com/actions/runner-images/issues/15373) |
 | [[Windows] D: drive will use ReFS instead of NTFS on Windows images from November 30, 2026](https://github.com/actions/runner-images/issues/15315) |
 | [[Windows 11 Arm64] Actions workspace will move to D: drive on November 30, 2026](https://github.com/actions/runner-images/issues/15314) |
-| [[Ubuntu, macOS, Windows] Go 1.24 will be removed from the tool-cache and the default Go version will be updated to 1.26 starting November 18, 2026](https://github.com/actions/runner-images/issues/15253) |
 ***
 # Windows Server 2022
-- OS Version: 10.0.20348 Build 5870
-- Image Version: 20261207.389.1
+- OS Version: 10.0.20348 Build 6019
+- Image Version: 20261213.394.1
 
 ## Windows features
 - Windows Subsystem for Linux (WSLv1): Enabled
@@ -16,27 +15,27 @@
 
 ### Language and Runtime
 - Bash 5.3.20(1)-release
-- Go 1.26.11
+- Go 1.26.12
 - Julia 1.12.0
 - Kotlin 2.4.21
 - LLVM 20.1.8
-- Node 22.23.5
+- Node 22.24.0
 - Perl 5.32.1
 - PHP 8.5.13
 - Python 3.12.10
 - Ruby 3.3.14
 
 ### Package Management
-- Chocolatey 2.7.5
-- Composer 2.11.3
+- Chocolatey 2.8.0
+- Composer 2.11.4
 - Helm 4.1.4
-- Miniconda 26.9.4 (pre-installed on the image but not added to PATH)
+- Miniconda 26.10.0 (pre-installed on the image but not added to PATH)
 - NPM 10.9.9
-- NuGet 8.0.0.137
-- pip 26.3 (python 3.12)
-- Pipx 1.19.3
+- NuGet 8.0.1.101
+- pip 26.3.1 (python 3.12)
+- Pipx 1.21.3
 - RubyGems 3.5.22
-- Vcpkg (build from commit 828c4e248a)
+- Vcpkg (build from commit d07e37a8b5)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -63,7 +62,7 @@
 - CodeQL Action Bundle 2.27.6
 - Docker 29.7.2
 - Docker Compose 2.40.3
-- Docker-wincred 0.9.13
+- Docker-wincred 0.9.14
 - ghc 9.14.2
 - Git 2.56.1.windows.2
 - Git LFS 3.8.1
@@ -71,7 +70,7 @@
 - InnoSetup 6.7.1
 - jq 1.8.2
 - Kind 0.33.0
-- Kubectl 1.37.2
+- Kubectl 1.37.4
 - Mercurial 6.3.1
 - gcc 14.2.0
 - gdb 16.2
@@ -80,7 +79,7 @@
 - NSIS 3.10
 - OpenSSL 3.6.5
 - Packer 1.16.3
-- Pulumi 3.279.0
+- Pulumi 3.280.0
 - R 4.6.2
 - Service Fabric Runtime 11.7.157.1
 - Service Fabric SDK 8.7.157.1
@@ -95,13 +94,13 @@
 - Ninja 1.13.2
 
 ### CLI Tools
-- Alibaba Cloud CLI 3.6.0
-- AWS CLI 2.43.3
-- AWS SAM CLI 1.174.1
+- Alibaba Cloud CLI 3.6.4
+- AWS CLI 2.43.7
+- AWS SAM CLI 1.175.0
 - AWS Session Manager CLI 1.2.896.0
-- Azure CLI 2.94.0
+- Azure CLI 2.94.1
 - Azure DevOps CLI extension 1.0.12
-- GitHub CLI 2.106.1
+- GitHub CLI 2.107.0
 
 ### Rust Tools
 - Cargo 1.100.1
@@ -118,14 +117,14 @@
 - Rustfmt 1.11.0
 
 ### Browsers and Drivers
-- Google Chrome 158.0.8127.108
-- Chrome Driver 158.0.8127.107
-- Microsoft Edge 158.0.4370.61
-- Microsoft Edge Driver 158.0.4370.61
-- Mozilla Firefox 161.0.1
+- Google Chrome 159.0.8154.59
+- Chrome Driver 159.0.8154.59
+- Microsoft Edge 159.0.4402.55
+- Microsoft Edge Driver 159.0.4402.55
+- Mozilla Firefox 162.0
 - Gecko Driver 0.37.1
 - IE Driver 4.14.0.0
-- Selenium server 4.54.0
+- Selenium server 4.55.0
 
 #### Environment variables
 | Name              | Value                              |
@@ -165,19 +164,19 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 #### Go
 - 1.25.14
-- 1.26.11
-- 1.27.4
+- 1.26.12
+- 1.27.5
 
 #### Node.js
-- 22.23.5
-- 24.23.0
+- 22.24.0
+- 24.24.0
 
 #### Python
 - 3.11.9
 - 3.12.10
 - 3.13.17
-- 3.14.10
-- 3.15.2
+- 3.14.11
+- 3.15.3
 
 #### PyPy
 - 2.7.18 [PyPy 8.1.1]
@@ -209,7 +208,7 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 #### MongoDB
 | Version  | ServiceName | ServiceStatus | ServiceStartType |
 | -------- | ----------- | ------------- | ---------------- |
-| 7.0.48.0 | MongoDB     | Stopped       | Disabled         |
+| 7.0.50.0 | MongoDB     | Stopped       | Disabled         |
 
 ### Database tools
 - Azure CosmosDb Emulator 2.14.29.0
@@ -218,18 +217,18 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 - SQL OLEDB Driver 18 18.7.5.0
 - SQL OLEDB Driver 19 19.4.1.0
 - SQLPS 1.0
-- MongoDB Shell (mongosh) 2.14.3
+- MongoDB Shell (mongosh) 2.14.4
 
 ### Web Servers
 | Name   | Version | ConfigFile                             | ServiceName | ServiceStatus | ListenPort |
 | ------ | ------- | -------------------------------------- | ----------- | ------------- | ---------- |
 | Apache | 2.4.55  | C:\tools\Apache24\conf\httpd.conf      | Apache      | Stopped       | 80         |
-| Nginx  | 1.31.10 | C:\tools\nginx-1.31.10\conf\nginx.conf | nginx       | Stopped       | 80         |
+| Nginx  | 1.31.11 | C:\tools\nginx-1.31.11\conf\nginx.conf | nginx       | Stopped       | 80         |
 
 ### Visual Studio Enterprise 2022
-| Name                          | Version       | Path                                                     |
-| ----------------------------- | ------------- | -------------------------------------------------------- |
-| Visual Studio Enterprise 2022 | 17.14.37906.3 | C:\Program Files\Microsoft Visual Studio\2022\Enterprise |
+| Name                          | Version        | Path                                                     |
+| ----------------------------- | -------------- | -------------------------------------------------------- |
+| Visual Studio Enterprise 2022 | 17.14.37930.15 | C:\Program Files\Microsoft Visual Studio\2022\Enterprise |
 
 #### Workloads, components and extensions
 | Package                                                                   | Version         |
@@ -248,19 +247,19 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | Component.Microsoft.Web.LibraryManager                                    | 17.14.36510.44  |
 | Component.Microsoft.WebTools.BrowserLink.WebLivePreview                   | 17.14.2.50506   |
 | Component.Microsoft.Windows.DriverKit                                     | 10.0.26100.16   |
-| Component.OpenJDK                                                         | 17.14.36510.44  |
+| Component.OpenJDK                                                         | 17.14.37930.12  |
 | Component.UnityEngine.x64                                                 | 17.14.36510.44  |
 | Component.Unreal                                                          | 17.14.36510.44  |
 | Component.Unreal.Android                                                  | 17.14.36510.44  |
 | Component.Unreal.Debugger                                                 | 17.14.36907.17  |
 | Component.Unreal.Ide                                                      | 17.14.36510.44  |
-| Component.VisualStudio.GitHub.Copilot                                     | 17.14.37902.18  |
+| Component.VisualStudio.GitHub.Copilot                                     | 17.14.37930.11  |
 | Component.VisualStudio.GitHubCopilotForAzure.x64                          | 17.14.37202.16  |
 | Component.VSInstallerProjects2022                                         | 3.0.0           |
 | Component.WixToolset.VisualStudioExtension.Dev17                          | 1.0.0.22        |
 | Component.WixToolset.VisualStudioExtension.Schemas3                       | 1.0.0.22        |
 | Component.Xamarin                                                         | 17.14.36510.44  |
-| ComponentGroup.Microsoft.NET.AppModernization                             | 17.14.37627.15  |
+| ComponentGroup.Microsoft.NET.AppModernization                             | 17.14.37930.15  |
 | ios                                                                       | 26.0.9752.0     |
 | maccatalyst                                                               | 26.0.9752.0     |
 | maui.blazor                                                               | 9.0.111.6930    |
@@ -483,15 +482,15 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 - 10.0.26100.0
 
 ### .NET Core Tools
-- .NET Core SDK: 8.0.134, 8.0.206, 8.0.319, 8.0.428, 9.0.124, 9.0.205, 9.0.321, 10.0.115, 10.0.204, 10.0.303, 10.0.404, 11.0.100
+- .NET Core SDK: 8.0.134, 8.0.206, 8.0.319, 8.0.428, 9.0.124, 9.0.205, 9.0.321, 10.0.116, 10.0.204, 10.0.303, 10.0.405, 11.0.101
 - .NET Framework: 4.7.2, 4.8, 4.8.1
-- Microsoft.AspNetCore.App: 6.0.48, 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.15, 11.0.0
-- Microsoft.NETCore.App: 6.0.48, 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.15, 11.0.0
-- Microsoft.WindowsDesktop.App: 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.15, 11.0.0
+- Microsoft.AspNetCore.App: 6.0.48, 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.16, 11.0.1
+- Microsoft.NETCore.App: 6.0.48, 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.16, 11.0.1
+- Microsoft.WindowsDesktop.App: 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.16, 11.0.1
 - nbgv 3.10.94+dea9a6c17c
 
 ### PowerShell Tools
-- PowerShell 7.6.10
+- PowerShell 7.6.11
 
 #### Powershell Modules
 - Az: 15.6.1
@@ -507,18 +506,18 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 - VSSetup: 2.2.16
 
 ### Android
-| Package Name               | Version                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android Command Line Tools | 8.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Android Emulator           | 37.3.10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Android SDK Build-tools    | 37.0.0<br>36.0.0 36.1.0<br>35.0.0 35.0.1<br>34.0.0<br>32.0.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Android SDK Platforms      | android-38.0-beta1 (rev 1)<br>android-37.2-beta3 (rev 3)<br>android-37.2-beta2 (rev 2)<br>android-37.2-beta1 (rev 1)<br>android-37.2 (rev 2)<br>android-37.1 (rev 1)<br>android-37.0 (rev 2)<br>android-36.1 (rev 1)<br>android-36-ext19 (rev 1)<br>android-36-ext18 (rev 1)<br>android-36 (rev 2)<br>android-35-ext15 (rev 1)<br>android-35-ext14 (rev 1)<br>android-35 (rev 2)<br>android-34-ext8 (rev 1)<br>android-34-ext12 (rev 1)<br>android-34-ext11 (rev 1)<br>android-34-ext10 (rev 1)<br>android-34 (rev 3)<br>android-33 (rev 3) |
-| Android SDK Platform-Tools | 37.0.3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Android Support Repository | 47.0.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| CMake                      | 3.22.1<br>3.31.5<br>4.1.2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Google Play services       | 49                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Google Repository          | 58                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| NDK                        | 27.3.13750724<br>29.0.14206865<br>30.0.16248370                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Package Name               | Version                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android Command Line Tools | 8.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Android Emulator           | 37.3.10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Android SDK Build-tools    | 37.0.0<br>36.0.0 36.1.0<br>35.0.0 35.0.1<br>34.0.0<br>32.0.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Android SDK Platforms      | android-38.0-beta1 (rev 1)<br>android-37.2-ext25 (rev 1)<br>android-37.2-beta3 (rev 3)<br>android-37.2-beta2 (rev 2)<br>android-37.2-beta1 (rev 1)<br>android-37.2 (rev 2)<br>android-37.1 (rev 1)<br>android-37.0 (rev 2)<br>android-36.1 (rev 1)<br>android-36-ext19 (rev 1)<br>android-36-ext18 (rev 1)<br>android-36 (rev 2)<br>android-35-ext15 (rev 1)<br>android-35-ext14 (rev 1)<br>android-35 (rev 2)<br>android-34-ext8 (rev 1)<br>android-34-ext12 (rev 1)<br>android-34-ext11 (rev 1)<br>android-34-ext10 (rev 1)<br>android-34 (rev 3)<br>android-33 (rev 3) |
+| Android SDK Platform-Tools | 37.0.3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Android Support Repository | 47.0.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| CMake                      | 3.22.1<br>3.31.5<br>4.1.2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Google Play services       | 49                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Google Repository          | 58                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| NDK                        | 27.3.13750724<br>29.0.14206865<br>30.0.16248370                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 #### Environment variables
 | Name                    | Value                                    |
@@ -536,6 +535,6 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | mcr.microsoft.com/dotnet/framework/aspnet:4.8-windowsservercore-ltsc2022  | sha256:ec04e733695f49a0dc9132184f6b06704866b34f422004093c1972512c86259e | 2025-09-09 |
 | mcr.microsoft.com/dotnet/framework/runtime:4.8-windowsservercore-ltsc2022 | sha256:3983348680840ca6e53ad641e314c3c9184ca2fd19f88bc467600f7d9f6e9d73 | 2025-09-09 |
 | mcr.microsoft.com/dotnet/framework/sdk:4.8-windowsservercore-ltsc2022     | sha256:460dedaed73224f73ff10dc3ad754d0ed250aa57bcdf6c5052a811b4b7e29345 | 2025-09-09 |
-| mcr.microsoft.com/windows/nanoserver:ltsc2022                             | sha256:0b85b25c76e25efeb8e5f772d1d44bc24a54e0a8e4917385bc810a847952cdea | 2026-11-12 |
-| mcr.microsoft.com/windows/servercore:ltsc2022                             | sha256:f1a914079973258061ddbc95a9af579eab2ee252a6fddb254b1be5d769761acd | 2026-11-12 |
+| mcr.microsoft.com/windows/nanoserver:ltsc2022                             | sha256:c977d4012a88237627951f917efb2e2f4098c952dd9d86b3423838bfa16e279b | 2026-12-09 |
+| mcr.microsoft.com/windows/servercore:ltsc2022                             | sha256:bd297a590b34334c6985e02727de43f3bdb9b7e4b0eed94c847321424f7f849a | 2026-12-09 |
 
