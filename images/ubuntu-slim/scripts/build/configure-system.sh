@@ -9,6 +9,11 @@ source $HELPER_SCRIPTS/os.sh
 
 echo "chmod -R 777 /opt"
 chmod -R 777 /opt
+# pipx >= 1.19.3 refuses to create venvs when any parent directory is group/other-writable
+# (unless it is sticky). Keep /opt usable by everyone (sticky), but make PIPX_HOME private.
+mkdir -p /opt/pipx/venvs
+chmod -R go-w /opt/pipx
+chmod 1777 /opt
 echo "chmod -R 777 /usr/share"
 chmod -R 777 /usr/share
 
