@@ -16,14 +16,10 @@ foreach ($module in $modules) {
     if ($module.versions) {
         foreach ($version in $module.versions) {
             Write-Host " - $version"
-            Invoke-ScriptBlockWithRetry -Command {
-                Install-Module -Name $moduleName -RequiredVersion $version -Scope AllUsers -SkipPublisherCheck -Force -ErrorAction Stop
-            }
+            Install-Module -Name $moduleName -RequiredVersion $version -Scope AllUsers -SkipPublisherCheck -Force
         }
     } else {
-        Invoke-ScriptBlockWithRetry -Command {
-            Install-Module -Name $moduleName -Scope AllUsers -SkipPublisherCheck -Force -ErrorAction Stop
-        }
+        Install-Module -Name $moduleName -Scope AllUsers -SkipPublisherCheck -Force
     }
 }
 

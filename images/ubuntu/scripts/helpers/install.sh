@@ -53,9 +53,9 @@ get_toolset_value() {
         echo "A toolset.json file is required to install the image toolset." >&2
         return 1
     }
-    echo "[toolset debug] get_toolset_value" >&2
+    echo "[toolset debug] get_toolset_value query: $query" >&2
 
-    echo "$(jq -r "$query" "$toolset_path")"
+    jq -r "$query" "$toolset_path"
 }
 
 # Ubuntu build logic uses bash helpers; Windows uses PowerShell modules.

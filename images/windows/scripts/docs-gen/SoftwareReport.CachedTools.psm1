@@ -30,11 +30,24 @@ function Get-ToolcachePyPyVersions {
 
 function Build-CachedToolsSection
 {
-    return @(
-        [ToolVersionsListNode]::new("Go", $(Get-ToolcacheGoVersions), '^\d+\.\d+', 'List'),
-        [ToolVersionsListNode]::new("Node.js", $(Get-ToolcacheNodeVersions), '^\d+', 'List'),
-        [ToolVersionsListNode]::new("Python", $(Get-ToolcachePythonVersions), '^\d+\.\d+', 'List'), 
-        $(if (-not (Test-IsWin11-Arm64)) { [ToolVersionsListNode]::new("PyPy", $(Get-ToolcachePyPyVersions), '^\d+\.\d+', 'List') }),
-        [ToolVersionsListNode]::new("Ruby", $(Get-ToolcacheRubyVersions), '^\d+\.\d+', 'List')
-    ) | Where-Object { $_ }
+    param(
+        [scriptblock] $IsEnabled
+    )
+    $nodes = @()
+    if (& $IsEnabled "go") {
+        $nodes += [ToolVersionsListNode]::new("Go", $(Get-ToolcacheGoVersions), '^\d+\.\d+', 'List')
+    }
+    if (& $IsEnabled "node") {
+        $nodes += [ToolVersionsListNode]::new("Node.js", $(Get-ToolcacheNodeVersions), '^\d+', 'List')
+    }
+    if (& $IsEnabled "python") {
+        $nodes += [ToolVersionsListNode]::new("Python", $(Get-ToolcachePythonVersions), '^\d+\.\d+', 'List')
+    }
+    if ((& $IsEnabled "pypy") -and (-not (Test-IsWin11-Arm64))) {
+        $nodes += [ToolVersionsListNode]::new("PyPy", $(Get-ToolcachePyPyVersions), '^\d+\.\d+', 'List')
+    }
+    if (& $IsEnabled "ruby") {
+        $nodes += [ToolVersionsListNode]::new("Ruby", $(Get-ToolcacheRubyVersions), '^\d+\.\d+', 'List')
+    }
+    return $nodes
 }

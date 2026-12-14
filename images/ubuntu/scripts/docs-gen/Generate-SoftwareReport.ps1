@@ -16,100 +16,15 @@ Import-Module (Join-Path $PSScriptRoot "SoftwareReport.CachedTools.psm1") -Disab
 Import-Module (Join-Path $PSScriptRoot "SoftwareReport.Common.psm1") -DisableNameChecking
 Import-Module (Join-Path $PSScriptRoot "SoftwareReport.Databases.psm1") -DisableNameChecking
 Import-Module (Join-Path $PSScriptRoot "SoftwareReport.Helpers.psm1") -DisableNameChecking
-Import-Module "$PSScriptRoot/../helpers/Common.Helpers.psm1" -DisableNameChecking
+if ($env:HELPER_SCRIPTS) {
+    Import-Module (Join-Path $env:HELPER_SCRIPTS "Common.Helpers.psm1") -DisableNameChecking
+} else {
+    Import-Module "$PSScriptRoot/../helpers/Common.Helpers.psm1" -DisableNameChecking
+}
 Import-Module (Join-Path $PSScriptRoot "SoftwareReport.Java.psm1") -DisableNameChecking
 Import-Module (Join-Path $PSScriptRoot "SoftwareReport.Rust.psm1") -DisableNameChecking
 Import-Module (Join-Path $PSScriptRoot "SoftwareReport.Tools.psm1") -DisableNameChecking
 Import-Module (Join-Path $PSScriptRoot "SoftwareReport.WebServers.psm1") -DisableNameChecking
-
-function Get-ToolsetConfig {
-    if ($script:ToolsetConfig) {
-        return $script:ToolsetConfig
-    }
-
-    $candidatePaths = @()
-    if ($env:TOOLSET_PATH) {
-        $candidatePaths += $env:TOOLSET_PATH
-    }
-
-    if ($env:TOOLSET_FILE) {
-        $candidatePaths += $env:TOOLSET_FILE
-    }
-
-    if ($env:IMAGE_FOLDER) {
-        $candidatePaths += Join-Path $env:IMAGE_FOLDER "toolset.json"
-    }
-
-    if ($env:INSTALLER_SCRIPT_FOLDER) {
-        $candidatePaths += Join-Path $env:INSTALLER_SCRIPT_FOLDER "toolset.json"
-    }
-
-    foreach ($candidatePath in $candidatePaths) {
-        if ($candidatePath -and (Test-Path $candidatePath)) {
-            $script:ToolsetConfig = Get-Content -Raw -Path $candidatePath | ConvertFrom-Json
-            return $script:ToolsetConfig
-        }
-    }
-
-    return $null
-}
-
-function Test-ToolsetModuleEnabled {
-    param(
-        [Parameter(Mandatory = $true)]
-        [string] $ModuleName
-    )
-
-    $toolset = Get-ToolsetConfig
-    if (-not $toolset) {
-        return $true
-    }
-
-    $normalizedModuleName = $ModuleName.ToLowerInvariant()
-
-    foreach ($property in $toolset.PSObject.Properties) {
-        if ($property.Name.ToLowerInvariant() -eq $normalizedModuleName) {
-            return $true
-        }
-    }
-
-    if ($toolset.toolcache) {
-        foreach ($tool in $toolset.toolcache) {
-            if ($tool.name -and $tool.name.ToLowerInvariant() -eq $normalizedModuleName) {
-                return $true
-            }
-        }
-    }
-
-    return $false
-}
-
-function Add-ToolVersionsListIfAvailable {
-    param(
-        [Parameter(Mandatory = $true)]
-        [object] $Node,
-
-        [Parameter(Mandatory = $true)]
-        [string] $ToolName,
-
-        [Parameter(Mandatory = $false)]
-        [object[]] $Versions,
-
-        [Parameter(Mandatory = $true)]
-        [string] $MajorVersionRegex
-    )
-
-    if ($null -eq $Versions) {
-        return
-    }
-
-    $versionList = @($Versions)
-    if ($versionList.Count -eq 0) {
-        return
-    }
-
-    $Node.AddToolVersionsListInline($ToolName, $versionList, $MajorVersionRegex)
-}
 
 # Restore file owner in user profile
 sudo chown -R ${env:USER}: $env:HOME
@@ -126,172 +41,256 @@ $installedSoftware = $softwareReport.Root.AddHeader("Installed Software")
 # Language and Runtime
 $languageAndRuntime = $installedSoftware.AddHeader("Language and Runtime")
 $languageAndRuntime.AddToolVersion("Bash", $(Get-BashVersion))
-$languageAndRuntime.AddToolVersion("Dash", $(Get-DashVersion))
 if (Test-ToolsetModuleEnabled "clang") {
-    Add-ToolVersionsListIfAvailable -Node $languageAndRuntime -ToolName "Clang" -Versions $(Get-ClangToolVersions -ToolName "clang") -MajorVersionRegex "^\d+"
-    Add-ToolVersionsListIfAvailable -Node $languageAndRuntime -ToolName "Clang-format" -Versions $(Get-ClangToolVersions -ToolName "clang-format") -MajorVersionRegex "^\d+"
-    Add-ToolVersionsListIfAvailable -Node $languageAndRuntime -ToolName "Clang-tidy" -Versions $(Get-ClangTidyVersions) -MajorVersionRegex "^\d+"
+$languageAndRuntime.AddToolVersionsListInline("Clang", $(Get-ClangToolVersions -ToolName "clang"), "^\d+")
+$languageAndRuntime.AddToolVersionsListInline("Clang-format", $(Get-ClangToolVersions -ToolName "clang-format"), "^\d+")
+$languageAndRuntime.AddToolVersionsListInline("Clang-tidy", $(Get-ClangTidyVersions), "^\d+")
 }
+$languageAndRuntime.AddToolVersion("Dash", $(Get-DashVersion))
 if (Test-ToolsetModuleEnabled "gcc") {
-    Add-ToolVersionsListIfAvailable -Node $languageAndRuntime -ToolName "GNU C++" -Versions $(Get-CPPVersions) -MajorVersionRegex "^\d+"
+$languageAndRuntime.AddToolVersionsListInline("GNU C++", $(Get-CPPVersions), "^\d+")
 }
 if (Test-ToolsetModuleEnabled "gfortran") {
-    Add-ToolVersionsListIfAvailable -Node $languageAndRuntime -ToolName "GNU Fortran" -Versions $(Get-FortranVersions) -MajorVersionRegex "^\d+"
+$languageAndRuntime.AddToolVersionsListInline("GNU Fortran", $(Get-FortranVersions), "^\d+")
 }
-if ((Test-IsUbuntu22-X64) -or (Test-IsUbuntu24-X64)) {
+if ((Test-ToolsetModuleEnabled "julia") -and ((Test-IsUbuntu22-X64) -or (Test-IsUbuntu24-X64))) {
     $languageAndRuntime.AddToolVersion("Julia", $(Get-JuliaVersion))
 }
+if (Test-ToolsetModuleEnabled "kotlin") {
 $languageAndRuntime.AddToolVersion("Kotlin", $(Get-KotlinVersion))
-if (Test-IsUbuntu22) {
+}
+if ((Test-ToolsetModuleEnabled "mono") -and (Test-IsUbuntu22)) {
     $languageAndRuntime.AddToolVersion("Mono", $(Get-MonoVersion))
     $languageAndRuntime.AddToolVersion("MSBuild", $(Get-MsbuildVersion))
 }
 if (Test-ToolsetModuleEnabled "node") {
-    $languageAndRuntime.AddToolVersion("Node.js", $(Get-NodeVersion))
+$languageAndRuntime.AddToolVersion("Node.js", $(Get-NodeVersion))
 }
 $languageAndRuntime.AddToolVersion("Perl", $(Get-PerlVersion))
 if (Test-ToolsetModuleEnabled "python") {
-    $languageAndRuntime.AddToolVersion("Python", $(Get-PythonVersion))
+$languageAndRuntime.AddToolVersion("Python", $(Get-PythonVersion))
 }
 if (Test-ToolsetModuleEnabled "ruby") {
     $languageAndRuntime.AddToolVersion("Ruby", $(Get-RubyVersion))
 }
-$languageAndRuntime.AddToolVersion("Swift", $(Get-SwiftVersion))
+if (Test-ToolsetModuleEnabled "swift") {
+    $languageAndRuntime.AddToolVersion("Swift", $(Get-SwiftVersion))
+}
 
 
 # Package Management
 $packageManagement = $installedSoftware.AddHeader("Package Management")
 $packageManagement.AddToolVersion("cpan", $(Get-CpanVersion))
+if (Test-ToolsetModuleEnabled "kubernetes-tools") {
 $packageManagement.AddToolVersion("Helm", $(Get-HelmVersion))
+}
+if (Test-ToolsetModuleEnabled "brew") {
 $packageManagement.AddToolVersion("Homebrew", $(Get-HomebrewVersion))
-if ((Test-IsUbuntu22-X64) -or (Test-IsUbuntu24-X64)) {
+}
+if ((Test-ToolsetModuleEnabled "miniconda") -and ((Test-IsUbuntu22-X64) -or (Test-IsUbuntu24-X64))) {
     $packageManagement.AddToolVersion("Miniconda", $(Get-MinicondaVersion))
 }
+if (Test-ToolsetModuleEnabled "node") {
 $packageManagement.AddToolVersion("Npm", $(Get-NpmVersion))
-if (Test-IsUbuntu22) {
+}
+if ((Test-ToolsetModuleEnabled "mono") -and (Test-IsUbuntu22)) {
     $packageManagement.AddToolVersion("NuGet", $(Get-NuGetVersion))
 }
+if (Test-ToolsetModuleEnabled "python") {
 $packageManagement.AddToolVersion("Pip", $(Get-PipVersion))
 $packageManagement.AddToolVersion("Pip3", $(Get-Pip3Version))
+}
+if (Test-ToolsetModuleEnabled "pipx") {
 $packageManagement.AddToolVersion("Pipx", $(Get-PipxVersion))
-$packageManagement.AddToolVersion("RubyGems", $(Get-GemVersion))
-$packageManagement.AddToolVersion("Vcpkg", $(Get-VcpkgVersion))
-$packageManagement.AddToolVersion("Yarn", $(Get-YarnVersion))
+}
+if (Test-ToolsetModuleEnabled "ruby") {
+    $packageManagement.AddToolVersion("RubyGems", $(Get-GemVersion))
+}
+if (Test-ToolsetModuleEnabled "vcpkg") {
+    $packageManagement.AddToolVersion("Vcpkg", $(Get-VcpkgVersion))
+}
+if (Test-ToolsetModuleEnabled "node_modules") {
+    $packageManagement.AddToolVersion("Yarn", $(Get-YarnVersion))
+}
 $packageManagement.AddHeader("Environment variables").AddTable($(Build-PackageManagementEnvironmentTable))
+if (Test-ToolsetModuleEnabled "brew") {
 $packageManagement.AddHeader("Homebrew note").AddNote(@'
 Location: /home/linuxbrew
 Note: Homebrew is pre-installed on image but not added to PATH.
 run the eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)" command
 to accomplish this.
 '@)
+}
 
 # Project Management
 $projectManagement = $installedSoftware.AddHeader("Project Management")
+if (Test-ToolsetModuleEnabled "java") {
 $projectManagement.AddToolVersion("Ant", $(Get-AntVersion))
 $projectManagement.AddToolVersion("Gradle", $(Get-GradleVersion))
-if ((Test-IsUbuntu22) -or (Test-IsUbuntu24)) {
+}
+if ((Test-ToolsetModuleEnabled "node_modules") -and ((Test-IsUbuntu22) -or (Test-IsUbuntu24))) {
     $projectManagement.AddToolVersion("Lerna", $(Get-LernaVersion))
 }
+if (Test-ToolsetModuleEnabled "java") {
 $projectManagement.AddToolVersion("Maven", $(Get-MavenVersion))
-if (Test-IsUbuntu22-X64) {
+}
+if ((Test-ToolsetModuleEnabled "sbt") -and (Test-IsUbuntu22-X64)) {
     $projectManagement.AddToolVersion("Sbt", $(Get-SbtVersion))
 }
 
 # Tools
 $tools = $installedSoftware.AddHeader("Tools")
+if (Test-ToolsetModuleEnabled "ansible") {
 $tools.AddToolVersion("Ansible", $(Get-AnsibleVersion))
-if (Test-IsUbuntu22) {
+}
+if ((Test-ToolsetModuleEnabled "apt-fast") -and (Test-IsUbuntu22)) {
     $tools.AddToolVersion("apt-fast", $(Get-AptFastVersion))
 }
+if (Test-ToolsetModuleEnabled "azcopy") {
 $tools.AddToolVersion("AzCopy", $(Get-AzCopyVersion))
+}
+if (Test-ToolsetModuleEnabled "bazel") {
 $tools.AddToolVersion("Bazel", $(Get-BazelVersion))
 $tools.AddToolVersion("Bazelisk", $(Get-BazeliskVersion))
-if (Test-IsX64) {
+}
+if ((Test-ToolsetModuleEnabled "bicep") -and (Test-IsX64)) {
     $tools.AddToolVersion("Bicep", $(Get-BicepVersion))
 }
+if (Test-ToolsetModuleEnabled "container-tools") {
 $tools.AddToolVersion("Buildah", $(Get-BuildahVersion))
+}
+if (Test-ToolsetModuleEnabled "cmake") {
 $tools.AddToolVersion("CMake", $(Get-CMakeVersion))
-if (Test-IsX64) {
+}
+if ((Test-ToolsetModuleEnabled "codeql-bundle") -and (Test-IsX64)) {
     $tools.AddToolVersion("CodeQL Action Bundle", $(Get-CodeQLBundleVersion))
 }
+if (Test-ToolsetModuleEnabled "aws-tools") {
 $tools.AddToolVersion("Docker Amazon ECR Credential Helper", $(Get-DockerAmazonECRCredHelperVersion))
+}
+if (Test-ToolsetModuleEnabled "docker") {
 $tools.AddToolVersion("Docker Compose", $(Get-DockerComposeVersion))
 $tools.AddToolVersion("Docker-Buildx", $(Get-DockerBuildxVersion))
 $tools.AddToolVersion("Docker Client", $(Get-DockerClientVersion))
 $tools.AddToolVersion("Docker Server", $(Get-DockerServerVersion))
-if ((Test-IsUbuntu22) -or (Test-IsUbuntu24)) {
+}
+if ((Test-ToolsetModuleEnabled "ruby") -and ((Test-IsUbuntu22) -or (Test-IsUbuntu24))) {
     $tools.AddToolVersion("Fastlane", $(Get-FastlaneVersion))
 }
+if (Test-ToolsetModuleEnabled "git") {
 $tools.AddToolVersion("Git", $(Get-GitVersion))
+}
+if (Test-ToolsetModuleEnabled "git-lfs") {
 $tools.AddToolVersion("Git LFS", $(Get-GitLFSVersion))
+}
+if (Test-ToolsetModuleEnabled "git") {
 $tools.AddToolVersion("Git-ftp", $(Get-GitFTPVersion))
-if ((Test-IsUbuntu22) -or (Test-IsUbuntu24)) {
+}
+if ((Test-ToolsetModuleEnabled "haveged") -and ((Test-IsUbuntu22) -or (Test-IsUbuntu24))) {
     $tools.AddToolVersion("Haveged", $(Get-HavegedVersion))
 }
-if (Test-IsUbuntu22-X64) {
+if ((Test-ToolsetModuleEnabled "heroku") -and (Test-IsUbuntu22-X64)) {
     $tools.AddToolVersion("Heroku", $(Get-HerokuVersion))
 }
 $tools.AddToolVersion("jq", $(Get-JqVersion))
+if (Test-ToolsetModuleEnabled "kubernetes-tools") {
 $tools.AddToolVersion("Kind", $(Get-KindVersion))
 $tools.AddToolVersion("Kubectl", $(Get-KubectlVersion))
 $tools.AddToolVersion("Kustomize", $(Get-KustomizeVersion))
-if (Test-IsUbuntu22-X64) {
+}
+if ((Test-ToolsetModuleEnabled "leiningen") -and (Test-IsUbuntu22-X64)) {
     $tools.AddToolVersion("Leiningen", $(Get-LeiningenVersion))
 }
-if ((Test-IsUbuntu22) -or (Test-IsUbuntu24)) {
+if ((Test-ToolsetModuleEnabled "media-tools") -and ((Test-IsUbuntu22) -or (Test-IsUbuntu24))) {
     $tools.AddToolVersion("MediaInfo", $(Get-MediainfoVersion))
+}
+if ((Test-ToolsetModuleEnabled "mercurial") -and ((Test-IsUbuntu22) -or (Test-IsUbuntu24))) {
     $tools.AddToolVersion("Mercurial", $(Get-HGVersion))
 }
+if (Test-ToolsetModuleEnabled "kubernetes-tools") {
 $tools.AddToolVersion("Minikube", $(Get-MinikubeVersion))
+}
+if (Test-ToolsetModuleEnabled "node") {
 $tools.AddToolVersion("n", $(Get-NVersion))
-if ((Test-IsUbuntu22) -or (Test-IsUbuntu24)) {
+}
+if ((Test-ToolsetModuleEnabled "node_modules") -and ((Test-IsUbuntu22) -or (Test-IsUbuntu24))) {
     $tools.AddToolVersion("Newman", $(Get-NewmanVersion))
 }
+if (Test-ToolsetModuleEnabled "nvm") {
 $tools.AddToolVersion("nvm", $(Get-NvmVersion))
+}
 $tools.AddToolVersion("OpenSSL", $(Get-OpensslVersion))
+if (Test-ToolsetModuleEnabled "packer") {
 $tools.AddToolVersion("Packer", $(Get-PackerVersion))
-if ((Test-IsUbuntu22) -or (Test-IsUbuntu24)) {
+}
+if ((Test-ToolsetModuleEnabled "node_modules") -and ((Test-IsUbuntu22) -or (Test-IsUbuntu24))) {
     $tools.AddToolVersion("Parcel", $(Get-ParcelVersion))
 }
+if (Test-ToolsetModuleEnabled "container-tools") {
 $tools.AddToolVersion("Podman", $(Get-PodManVersion))
-if ((Test-IsUbuntu22) -or (Test-IsUbuntu24)) {
+}
+if ((Test-ToolsetModuleEnabled "pulumi") -and ((Test-IsUbuntu22) -or (Test-IsUbuntu24))) {
     $tools.AddToolVersion("Pulumi", $(Get-PulumiVersion))
 }
-if (Test-IsUbuntu22-X64) {
+if ((Test-ToolsetModuleEnabled "r") -and (Test-IsUbuntu22-X64)) {
     $tools.AddToolVersion("R", $(Get-RVersion))
 }
+if (Test-ToolsetModuleEnabled "container-tools") {
 $tools.AddToolVersion("Skopeo", $(Get-SkopeoVersion))
-if ((Test-IsUbuntu22) -or (Test-IsUbuntu24)) {
+}
+if ((Test-ToolsetModuleEnabled "sphinx") -and ((Test-IsUbuntu22) -or (Test-IsUbuntu24))) {
     $tools.AddToolVersion("Sphinx Open Source Search Server", $(Get-SphinxVersion))
 }
-if (Test-IsUbuntu22) {
+if ((Test-ToolsetModuleEnabled "svn") -and (Test-IsUbuntu22)) {
     $tools.AddToolVersion("SVN", $(Get-SVNVersion))
+}
+if ((Test-ToolsetModuleEnabled "terraform") -and (Test-IsUbuntu22)) {
     $tools.AddToolVersion("Terraform", $(Get-TerraformVersion))
 }
+if (Test-ToolsetModuleEnabled "pipx") {
 $tools.AddToolVersion("yamllint", $(Get-YamllintVersion))
+}
+if (Test-ToolsetModuleEnabled "yq") {
 $tools.AddToolVersion("yq", $(Get-YqVersion))
+}
+if (Test-ToolsetModuleEnabled "zstd") {
 $tools.AddToolVersion("zstd", $(Get-ZstdVersion))
+}
+if (Test-ToolsetModuleEnabled "ninja") {
 $tools.AddToolVersion("Ninja", $(Get-NinjaVersion))
+}
 
 # CLI Tools
 $cliTools = $installedSoftware.AddHeader("CLI Tools")
-if (Test-IsUbuntu22-X64) {
+if ((Test-ToolsetModuleEnabled "aliyun-cli") -and (Test-IsUbuntu22-X64)) {
     $cliTools.AddToolVersion("Alibaba Cloud CLI", $(Get-AlibabaCloudCliVersion))
 }
+if (Test-ToolsetModuleEnabled "aws-tools") {
 $cliTools.AddToolVersion("AWS CLI", $(Get-AWSCliVersion))
 $cliTools.AddToolVersion("AWS CLI Session Manager Plugin", $(Get-AWSCliSessionManagerPluginVersion))
 $cliTools.AddToolVersion("AWS SAM CLI", $(Get-AWSSAMVersion))
+}
+if (Test-ToolsetModuleEnabled "azure-cli") {
 $cliTools.AddToolVersion("Azure CLI", $(Get-AzureCliVersion))
+}
+if (Test-ToolsetModuleEnabled "azure-devops-cli") {
 $cliTools.AddToolVersion("Azure CLI (azure-devops)", $(Get-AzureDevopsVersion))
+}
+if (Test-ToolsetModuleEnabled "github-cli") {
 $cliTools.AddToolVersion("GitHub CLI", $(Get-GitHubCliVersion))
+}
+if (Test-ToolsetModuleEnabled "google-cloud-cli") {
 $cliTools.AddToolVersion("Google Cloud CLI", $(Get-GoogleCloudCLIVersion))
-if (Test-IsUbuntu22-X64) {
+}
+if ((Test-ToolsetModuleEnabled "oras-cli") -and (Test-IsUbuntu22-X64)) {
     $cliTools.AddToolVersion("ORAS CLI", $(Get-ORASCliVersion))
 }
-if (Test-IsUbuntu22) {
+if ((Test-ToolsetModuleEnabled "node_modules") -and (Test-IsUbuntu22)) {
     $cliTools.AddToolVersion("Netlify CLI", $(Get-NetlifyCliVersion))
-    $cliTools.AddToolVersion("OpenShift CLI", $(Get-OCCliVersion))
     $cliTools.AddToolVersion("Vercel CLI", $(Get-VerselCliversion))
+}
+if ((Test-ToolsetModuleEnabled "oc-cli") -and (Test-IsUbuntu22)) {
+    $cliTools.AddToolVersion("OpenShift CLI", $(Get-OCCliVersion))
 }
 
 # Java
@@ -365,15 +364,17 @@ if ((Test-ToolsetModuleEnabled "google-chrome") -or (Test-ToolsetModuleEnabled "
 }
 
 # .NET Tools
-if ((Test-ToolsetModuleEnabled "dotnet") -or (Test-ToolsetModuleEnabled "dotnetcore-sdk")) {
-    $netCoreTools = $installedSoftware.AddHeader(".NET Tools")
-    Add-ToolVersionsListIfAvailable -Node $netCoreTools -ToolName ".NET Core SDK" -Versions $(Get-DotNetCoreSdkVersions) -MajorVersionRegex "^\d+\.\d+\.\d"
-    $netCoreTools.AddNodes($(Get-DotnetTools))
+if ((Test-ToolsetModuleEnabled "dotnet") -and (Get-Command dotnet -CommandType Application -ErrorAction SilentlyContinue)) {
+$netCoreTools = $installedSoftware.AddHeader(".NET Tools")
+$netCoreTools.AddToolVersionsListInline(".NET Core SDK", $(Get-DotNetCoreSdkVersions), "^\d+\.\d+\.\d")
+$netCoreTools.AddNodes($(Get-DotnetTools))
 }
 
 # Databases
 $databasesTools = $installedSoftware.AddHeader("Databases")
-$databasesTools.AddToolVersion("sqlite3", $(Get-SqliteVersion))
+if (Get-Command sqlite3 -CommandType Application -ErrorAction SilentlyContinue) {
+    $databasesTools.AddToolVersion("sqlite3", $(Get-SqliteVersion))
+}
 if (Test-ToolsetModuleEnabled "postgresql") {
     $databasesTools.AddNode($(Build-PostgreSqlSection))
 }
@@ -388,11 +389,11 @@ if ((Test-IsUbuntu22-X64) -and (Test-ToolsetModuleEnabled "mssql-tools")) {
 # The cached tool set differs between images and architectures, so report
 # whatever is actually present in the toolcache instead of hardcoding it.
 $cachedToolVersions = [ordered]@{
-    "Go"      = @{ Versions = @(Get-ToolcacheGoVersions);     MajorVersionRegex = "^\d+\.\d+" }
-    "Node.js" = @{ Versions = @(Get-ToolcacheNodeVersions);   MajorVersionRegex = "^\d+" }
-    "Python"  = @{ Versions = @(Get-ToolcachePythonVersions); MajorVersionRegex = "^\d+\.\d+" }
-    "PyPy"    = @{ Versions = @(Get-ToolcachePyPyVersions);   MajorVersionRegex = "^\d+\.\d+" }
-    "Ruby"    = @{ Versions = @(Get-ToolcacheRubyVersions);   MajorVersionRegex = "^\d+\.\d+" }
+    "Go"      = @{ Versions = @(if (Test-ToolsetModuleEnabled "go") { Get-ToolcacheGoVersions });     MajorVersionRegex = "^\d+\.\d+" }
+    "Node.js" = @{ Versions = @(if (Test-ToolsetModuleEnabled "node") { Get-ToolcacheNodeVersions });   MajorVersionRegex = "^\d+" }
+    "Python"  = @{ Versions = @(if (Test-ToolsetModuleEnabled "python") { Get-ToolcachePythonVersions }); MajorVersionRegex = "^\d+\.\d+" }
+    "PyPy"    = @{ Versions = @(if (Test-ToolsetModuleEnabled "pypy") { Get-ToolcachePyPyVersions });   MajorVersionRegex = "^\d+\.\d+" }
+    "Ruby"    = @{ Versions = @(if (Test-ToolsetModuleEnabled "ruby") { Get-ToolcacheRubyVersions });   MajorVersionRegex = "^\d+\.\d+" }
 }
 
 $availableCachedTools = @($cachedToolVersions.GetEnumerator() | Where-Object { $_.Value.Versions.Count -gt 0 })
@@ -419,7 +420,10 @@ if ((Test-IsX64) -and (Test-ToolsetModuleEnabled "android")) {
     $androidTools.AddHeader("Environment variables").AddTable($(Build-AndroidEnvironmentTable))
 }
 
-$installedSoftware.AddHeader("Installed apt packages").AddTable($(Get-AptPackages))
+$aptPackages = @(Get-AptPackages)
+if ($aptPackages.Count -gt 0) {
+    $installedSoftware.AddHeader("Installed apt packages").AddTable($aptPackages)
+}
 
 $softwareReport.ToJson() | Out-File -FilePath "${OutputDirectory}/software-report.json" -Encoding UTF8NoBOM
 $softwareReport.ToMarkdown() | Out-File -FilePath "${OutputDirectory}/software-report.md" -Encoding UTF8NoBOM

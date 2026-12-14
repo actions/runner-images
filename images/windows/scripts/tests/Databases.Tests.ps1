@@ -1,4 +1,5 @@
 Describe "MongoDB" -Skip:(Test-IsWin11-Arm64) {
+    if (-not (Test-ToolsetModuleEnabled "mongodb")) { return }
     Context "Version" {
         It "<ToolName>" -TestCases @(
             @{ ToolName = "mongos" }
@@ -34,6 +35,7 @@ Describe "MongoDB" -Skip:(Test-IsWin11-Arm64) {
 }
 
 Describe "PostgreSQL" -Skip:(Test-IsWin11-Arm64) {
+    if (-not (Test-ToolsetModuleEnabled "postgresql")) { return }
     $psqlTests = @(
         @{envVar = "PGROOT"; pgPath = Get-EnvironmentVariable "PGROOT" }
         @{envVar = "PGBIN"; pgPath = Get-EnvironmentVariable "PGBIN" }
@@ -89,6 +91,7 @@ Describe "PostgreSQL" -Skip:(Test-IsWin11-Arm64) {
 }
 
 Describe "MySQL" {
+    if (-not (Test-ToolsetModuleEnabled "mysql")) { return }
     It "MySQL CLI" {
         $MysqlVersion = (Get-ToolsetContent).mysql.version
         mysql -V | Should -BeLike "*${MysqlVersion}*"

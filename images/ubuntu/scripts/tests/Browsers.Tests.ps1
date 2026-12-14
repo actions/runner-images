@@ -1,4 +1,4 @@
-Describe "Firefox" {
+Describe "Firefox" -Skip:(-not (Test-ToolsetModuleEnabled "firefox")) {
     It "Firefox" {
         "firefox --version" | Should -ReturnZeroExitCode
     }
@@ -8,7 +8,7 @@ Describe "Firefox" {
     }
 }
 
-Describe "Chrome" -Skip:(Test-IsArm64) {
+Describe "Chrome" -Skip:((Test-IsArm64) -or -not (Test-ToolsetModuleEnabled "google-chrome")) {
     It "Chrome" {
         "google-chrome --version" | Should -ReturnZeroExitCode
     }
@@ -28,7 +28,7 @@ Describe "Chrome" -Skip:(Test-IsArm64) {
     }
 }
 
-Describe "Edge" -Skip:(Test-IsArm64) {
+Describe "Edge" -Skip:((Test-IsArm64) -or -not (Test-ToolsetModuleEnabled "microsoft-edge")) {
     It "Edge" {
         "microsoft-edge --version" | Should -ReturnZeroExitCode
     }
@@ -38,7 +38,7 @@ Describe "Edge" -Skip:(Test-IsArm64) {
     }
 }
 
-Describe "Chromium" -Skip:(Test-IsArm64) {
+Describe "Chromium" -Skip:((Test-IsArm64) -or -not (Test-ToolsetModuleEnabled "google-chrome")) {
     It "Chromium" {
         "chromium-browser --version" | Should -ReturnZeroExitCode
     }

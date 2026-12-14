@@ -9,6 +9,11 @@
 source $HELPER_SCRIPTS/install.sh
 source $HELPER_SCRIPTS/os.sh
 
+if ! toolset_module_enabled "docker"; then
+        echo "Docker is not selected in the active toolset; skipping installation."
+        exit 0
+fi
+
 if is_x64; then
   docker_arch="amd64"
 elif is_arm64; then
@@ -91,8 +96,7 @@ docker info
 
 if ! is_ubuntu22; then
     # Pull Dependabot docker image
-    # The image is published for amd64 only, so pin the platform to keep ARM64 pulls working: https://github.com/dependabot/dependabot-core/issues/15874
-    docker pull --platform linux/amd64 ghcr.io/dependabot/dependabot-updater-core:latest
+    docker pull ghcr.io/dependabot/dependabot-updater-core:latest
 
     # Pull AW docker images
     docker pull ghcr.io/github/gh-aw-mcpg:latest

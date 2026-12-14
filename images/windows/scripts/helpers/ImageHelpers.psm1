@@ -21,6 +21,7 @@ Export-ModuleMember -Function @(
     'Invoke-DownloadWithRetry'
     'Get-MicrosoftPublisher'
     'Get-ToolsetContent'
+    'Test-ToolsetModuleEnabled'
     'Get-TCToolPath'
     'Get-TCToolVersionPath'
     'Test-IsWin25'

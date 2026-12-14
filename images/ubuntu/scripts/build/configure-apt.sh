@@ -68,7 +68,7 @@ Acquire::BrokenProxy    true;
 EOF
 
 # Uninstall unattended-upgrades
-apt-get purge unattended-upgrades
+apt-get purge -y unattended-upgrades
 
 echo 'APT sources'
 if is_ubuntu22; then
@@ -83,7 +83,7 @@ cat /etc/apt/apt-mirrors.txt
 apt-get update
 apt-get upgrade -y
 # Install jq
-apt-get install jq
+apt-get install -y jq
 
 if is_ubuntu22; then
     # Install apt-fast using quick-install.sh

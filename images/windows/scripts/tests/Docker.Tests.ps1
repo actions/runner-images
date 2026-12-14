@@ -1,4 +1,6 @@
-Describe "Docker" -Skip:(Test-IsWin11-Arm64) {
+$skipDocker = (Test-IsWin11-Arm64) -or -not (Test-ToolsetModuleEnabled "docker")
+
+Describe "Docker" -Skip:$skipDocker {
     It "docker is installed" {
         "docker --version" | Should -ReturnZeroExitCode
     }
@@ -12,20 +14,20 @@ Describe "Docker" -Skip:(Test-IsWin11-Arm64) {
     }
 }
 
-Describe "DockerCompose" -Skip:(Test-IsWin11-Arm64) {
+Describe "DockerCompose" -Skip:$skipDocker {
     It "docker compose" {
         "docker compose version" | Should -ReturnZeroExitCode
     }
 
 }
 
-Describe "DockerWinCred" -Skip:(Test-IsWin11-Arm64) {
+Describe "DockerWinCred" -Skip:$skipDocker {
     It "docker-wincred" {
         "docker-credential-wincred version" | Should -ReturnZeroExitCode
     }
 }
 
-$skipDockerImages = (Test-IsWin25-X64) -or (Test-IsWin11-Arm64)
+$skipDockerImages = (Test-IsWin25-X64) -or $skipDocker
 
 Describe "DockerImages" -Skip:$skipDockerImages {
     BeforeDiscovery {

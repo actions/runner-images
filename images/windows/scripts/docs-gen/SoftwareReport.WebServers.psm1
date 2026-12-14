@@ -53,8 +53,15 @@ function Get-NginxSection
 }
 
 function Build-WebServersSection {
-    return @(
-        (Get-ApacheSection),
-        (Get-NginxSection)
+    param(
+        [scriptblock] $IsEnabled
     )
+    $sections = @()
+    if (& $IsEnabled "apache") {
+        $sections += Get-ApacheSection
+    }
+    if (& $IsEnabled "nginx") {
+        $sections += Get-NginxSection
+    }
+    return $sections
 }

@@ -116,21 +116,23 @@ foreach ($jdkVersionToInstall in $jdkVersionsToInstall) {
 # Install Java tools
 # Force chocolatey to ignore dependencies on Ant and Maven or else they will download the Oracle JDK
 Install-ChocoPackage ant -ArgumentList "--ignore-dependencies"
-$toolsetMavenVersion = (Get-ToolsetContent).maven.version
-$versionToInstall = Resolve-ChocoPackageVersion -PackageName "maven" -TargetVersion $toolsetMavenVersion
+if (Test-ToolsetModuleEnabled "maven") {
+    $toolsetMavenVersion = (Get-ToolsetContent).maven.version
+    $versionToInstall = Resolve-ChocoPackageVersion -PackageName "maven" -TargetVersion $toolsetMavenVersion
 
-Install-ChocoPackage maven -ArgumentList "--version=$versionToInstall"
+    Install-ChocoPackage maven -ArgumentList "--version=$versionToInstall"
+
+    # Add maven env variables to Machine
+    [string] $m2Path = ([Environment]::GetEnvironmentVariable("PATH", "Machine")).Split(";") -match "maven"
+
+    $m2RepoPath = 'C:\ProgramData\m2'
+    New-Item -Path $m2RepoPath -ItemType Directory -Force | Out-Null
+
+    [Environment]::SetEnvironmentVariable("M2", $m2Path, "Machine")
+    [Environment]::SetEnvironmentVariable("M2_REPO", $m2RepoPath, "Machine")
+    [Environment]::SetEnvironmentVariable("MAVEN_OPTS", "-Xms256m", "Machine")
+}
 Install-ChocoPackage gradle
-
-# Add maven env variables to Machine
-[string] $m2Path = ([Environment]::GetEnvironmentVariable("PATH", "Machine")).Split(";") -match "maven"
-
-$m2RepoPath = 'C:\ProgramData\m2'
-New-Item -Path $m2RepoPath -ItemType Directory -Force | Out-Null
-
-[Environment]::SetEnvironmentVariable("M2", $m2Path, "Machine")
-[Environment]::SetEnvironmentVariable("M2_REPO", $m2RepoPath, "Machine")
-[Environment]::SetEnvironmentVariable("MAVEN_OPTS", "-Xms256m", "Machine")
 
 # Download cobertura jars
 $uri = 'https://repo1.maven.org/maven2/net/sourceforge/cobertura/cobertura/2.1.1/cobertura-2.1.1-bin.zip'

@@ -1,3 +1,5 @@
+if (-not (Test-ToolsetModuleEnabled "haskell")) { return }
+
 Describe "Haskell" -Skip:(Test-IsWin11-Arm64) {
     BeforeDiscovery {
         if (Test-IsWin11-Arm64) { return }

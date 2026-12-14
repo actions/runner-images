@@ -1,4 +1,5 @@
 Describe "Azure Cosmos DB Emulator" {
+    if (-not (Test-ToolsetModuleEnabled "cosmosDbEmulator")) { return }
     $cosmosDbEmulatorRegKey = Get-ChildItem "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" | Get-ItemProperty | Where-Object { $_.DisplayName -eq 'Azure Cosmos DB Emulator' }
     $installDir = $cosmosDbEmulatorRegKey.InstallLocation
 
@@ -13,6 +14,7 @@ Describe "Azure Cosmos DB Emulator" {
 }
 
 Describe "Bazel" {
+    if (-not (Test-ToolsetModuleEnabled "bazel")) { return }
     It "<ToolName>" -TestCases @(
         @{ ToolName = "bazel" }
         @{ ToolName = "bazelisk" }
@@ -22,6 +24,7 @@ Describe "Bazel" {
 }
 
 Describe "CodeQL Bundle" {
+    if (-not (Test-ToolsetModuleEnabled "codeql")) { return }
     It "Single distribution installed" {
         $CodeQLVersionsWildcard = Join-Path $env:AGENT_TOOLSDIRECTORY -ChildPath "CodeQL" | Join-Path -ChildPath "*"
         $CodeQLVersionPath = Get-ChildItem $CodeQLVersionsWildcard | Should -HaveCount 1
@@ -43,12 +46,14 @@ Describe "CodeQL Bundle" {
 }
 
 Describe "R" {
+    if (-not (Test-ToolsetModuleEnabled "r")) { return }
     It "Rscript" {
         "Rscript --version" | Should -ReturnZeroExitCode
     }
 }
 
 Describe "DACFx" {
+    if (-not (Test-ToolsetModuleEnabled "dacfx")) { return }
     It "DACFx" {
         (Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*).DisplayName -Contains "Microsoft SQL Server Data-Tier Application Framework" | Should -BeTrue
         $sqlPackagePath = 'C:\Program Files\Microsoft SQL Server\170\DAC\bin\SqlPackage.exe'
@@ -57,6 +62,7 @@ Describe "DACFx" {
 }
 
 Describe "Mercurial" -Skip:(Test-IsWin25-X64) {
+    if (-not (Test-ToolsetModuleEnabled "mercurial")) { return }
     It "Mercurial" {
         "hg --version" | Should -ReturnZeroExitCode
     }
@@ -81,6 +87,7 @@ Describe "KubernetesTools" {
 }
 
 Describe "Mingw64" {
+    if (-not (Test-ToolsetModuleEnabled "mingw")) { return }
     It "<ToolName>" -TestCases @(
         @{ ToolName = "gcc" }
         @{ ToolName = "g++" }
@@ -91,18 +98,21 @@ Describe "Mingw64" {
 }
 
 Describe "NET48" {
+    if (-not (Test-ToolsetModuleEnabled "net48")) { return }
     It "NET48" {
         Get-ChildItem -Path "${env:ProgramFiles(x86)}\Microsoft SDKs\Windows\*\*\NETFX 4.8 Tools" -Directory | Should -HaveCount 1
     }
 }
 
 Describe "NSIS" -Skip:(Test-IsWin25-X64) {
+    if (-not (Test-ToolsetModuleEnabled "nsis")) { return }
     It "NSIS" {
         "makensis /VERSION" | Should -ReturnZeroExitCode
     }
 }
 
 Describe "PowerShell Core" {
+    if (-not (Test-ToolsetModuleEnabled "pwsh")) { return }
     It "pwsh" {
         "pwsh --version" | Should -ReturnZeroExitCode
     }
@@ -113,12 +123,14 @@ Describe "PowerShell Core" {
 }
 
 Describe "Sbt" {
+    if (-not (Test-ToolsetModuleEnabled "sbt")) { return }
     It "sbt" {
         "sbt --version" | Should -ReturnZeroExitCode
     }
 }
 
 Describe "ServiceFabricSDK" -Skip:(Test-IsWin11-Arm64) {
+    if (-not (Test-ToolsetModuleEnabled "serviceFabric")) { return }
     It "PowerShell Module" {
         # Ignore PowerShell version check if running in PowerShell Core
         # https://github.com/microsoft/service-fabric/issues/1343
@@ -140,12 +152,14 @@ Describe "ServiceFabricSDK" -Skip:(Test-IsWin11-Arm64) {
 }
 
 Describe "Stack" {
+    if (-not (Test-ToolsetModuleEnabled "stack")) { return }
     It "Stack" {
         "stack --version" | Should -ReturnZeroExitCode
     }
 }
 
 Describe "Vcpkg" {
+    if (-not (Test-ToolsetModuleEnabled "vcpkg")) { return }
     It "vcpkg" {
         "vcpkg version" | Should -ReturnZeroExitCode
     }
@@ -160,24 +174,28 @@ Describe "Vcpkg" {
 }
 
 Describe "WebPlatformInstaller" {
+    if (-not (Test-ToolsetModuleEnabled "webPlatformInstaller")) { return }
     It "WebPlatformInstaller" {
         "WebPICMD" | Should -ReturnZeroExitCode
     }
 }
 
 Describe "Zstd" {
+    if (-not (Test-ToolsetModuleEnabled "zstd")) { return }
     It "zstd" {
         "zstd -V" | Should -ReturnZeroExitCode
     }
 }
 
 Describe "Pipx" {
+    if (-not (Test-ToolsetModuleEnabled "pipxInstaller")) { return }
     It "Pipx" {
         "pipx --version" | Should -ReturnZeroExitCode
     }
 }
 
 Describe "Kotlin" {
+    if (-not (Test-ToolsetModuleEnabled "kotlin")) { return }
     $kotlinPackages = @("kapt", "kotlin", "kotlinc", "kotlinc-jvm")
 
     It "<toolName> is available" -TestCases ($kotlinPackages | ForEach-Object { @{ toolName = $_ } }) {
@@ -190,6 +208,7 @@ Describe "Kotlin" {
 }
 
 Describe "SQL OLEDB Driver" {
+    if (-not (Test-ToolsetModuleEnabled "sqlOledbDriver")) { return }
     It "SQL OLEDB Driver 18" {
         "HKLM:\SOFTWARE\Microsoft\MSOLEDBSQL" | Should -Exist
     }
@@ -200,6 +219,7 @@ Describe "SQL OLEDB Driver" {
 }
 
 Describe "OpenSSL" {
+    if (-not (Test-ToolsetModuleEnabled "openssl")) { return }
     It "OpenSSL Version" {
         $OpenSSLVersion = (Get-ToolsetContent).openssl.version
         openssl version | Should -BeLike "* ${OpenSSLVersion}*"
@@ -220,12 +240,14 @@ Describe "OpenSSL" {
 }
 
 Describe "CMake" {
+    if (-not (Test-ToolsetModuleEnabled "cmake")) { return }
     It "cmake" {
         "cmake --version" | Should -ReturnZeroExitCode
     }
 }
 
 Describe "Ninja" {
+    if (-not (Test-ToolsetModuleEnabled "ninja")) { return }
     BeforeAll {
         $ninjaProjectPath = $(Join-Path $env:TEMP_DIR "ninjaproject")
         New-item -Path $ninjaProjectPath -ItemType Directory -Force

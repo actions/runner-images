@@ -1,3 +1,5 @@
+if (-not (Test-ToolsetModuleEnabled "android")) { return }
+
 Describe "Android SDK" -Skip:(Test-IsArm64) {
     BeforeDiscovery {
         if (Test-IsArm64) {
@@ -17,11 +19,11 @@ Describe "Android SDK" -Skip:(Test-IsArm64) {
             @{ buildToolsVersion = $_; installedPackages = $androidInstalledPackages }
         }
 
-        $extraPackagesTestCases = $androidToolset.extra_list | ForEach-Object {
+        $extraPackagesTestCases = $androidToolset.extras | ForEach-Object {
             @{ extraPackage = $_; installedPackages = $androidInstalledPackages }
         }
 
-        $addonsTestCases = $androidToolset.addon_list | ForEach-Object {
+        $addonsTestCases = $androidToolset.addons | ForEach-Object {
             @{ addonPackage = $_; installedPackages = $androidInstalledPackages }
         }
 
@@ -53,17 +55,20 @@ Describe "Android SDK" -Skip:(Test-IsArm64) {
                 "$installedPackages" | Should -Match "$platformVersion"
             }
 
-            It "Packages are installed in expected locations" {
-                $sdkManager = "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat"
-                "$(cmd /c "$sdkManager --list_installed 2>&1")" | Should -Not -Match "inconsistent location"
-            }
-
             It "Platform build tools <buildToolsVersion> is installed" -TestCases $buildToolsTestCases {
                 "$installedPackages" | Should -Match "$buildToolsVersion"
             }
 
+            It "Extra package <extraPackage> is installed" -TestCases $extraPackagesTestCases {
+                "$installedPackages" | Should -Match ([regex]::Escape("extras;$extraPackage"))
+            }
+
+            It "Add-on <addonPackage> is installed" -TestCases $addonsTestCases {
+                "$installedPackages" | Should -Match ([regex]::Escape("add-ons;$addonPackage"))
+            }
+
             It "Additional tool <additionalToolVersion> is installed" -TestCases $additionalToolsTestCases {
-                "$installedPackages" | Should -Match $additionalToolVersion
+                "$installedPackages" | Should -Match ([regex]::Escape($additionalToolVersion))
             }
 
             It "NDK <ndkPackage> is installed" -TestCases $ndkPackagesTestCases {

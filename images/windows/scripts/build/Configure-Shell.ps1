@@ -18,4 +18,8 @@ C:\msys64\usr\bin\bash.exe -leo pipefail %*
 New-Item -ItemType SymbolicLink -Path "$shellPath\gitbash.exe" -Target "$env:ProgramFiles\Git\bin\bash.exe" | Out-Null
 
 # wslbash <--> C:\Windows\System32\bash.exe
-New-Item -ItemType SymbolicLink -Path "$shellPath\wslbash.exe" -Target "$env:SystemRoot\System32\bash.exe" | Out-Null
+if (Test-Path -LiteralPath "$env:SystemRoot\System32\bash.exe" -PathType Leaf) {
+	New-Item -ItemType SymbolicLink -Path "$shellPath\wslbash.exe" -Target "$env:SystemRoot\System32\bash.exe" | Out-Null
+} else {
+	Write-Host "Skipping wslbash.exe: the legacy WSL bash launcher is not installed."
+}

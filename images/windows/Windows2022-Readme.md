@@ -1,13 +1,11 @@
 | Announcements |
 |-|
-| [[Windows] Visual Studio 2027 are now available; Visual Studio 2026 labels begin deprecation in December](https://github.com/actions/runner-images/issues/15373) |
-| [[Windows] D: drive will use ReFS instead of NTFS on Windows images from November 30, 2026](https://github.com/actions/runner-images/issues/15315) |
-| [[Windows 11 Arm64] Actions workspace will move to D: drive on November 30, 2026](https://github.com/actions/runner-images/issues/15314) |
-| [[Ubuntu, macOS, Windows] Go 1.24 will be removed from the tool-cache and the default Go version will be updated to 1.26 starting November 18, 2026](https://github.com/actions/runner-images/issues/15253) |
+| [[Windows] The `windows-11-arm` image label will use Windows 11 Arm64 with Visual Studio 2026 image in September 2026](https://github.com/actions/runner-images/issues/14602) |
+| [[Windows] The Windows 11 Arm64 with Visual Studio 2026 is now generally available in GitHub Actions](https://github.com/actions/runner-images/issues/14592) |
 ***
 # Windows Server 2022
-- OS Version: 10.0.20348 Build 5870
-- Image Version: 20261129.381.1
+- OS Version: 10.0.20348 Build 5761
+- Image Version: 20261022.344.1
 
 ## Windows features
 - Windows Subsystem for Linux (WSLv1): Enabled
@@ -16,27 +14,27 @@
 
 ### Language and Runtime
 - Bash 5.3.15(2)-release
-- Go 1.26.11
+- Go 1.24.13
 - Julia 1.12.0
 - Kotlin 2.4.21
 - LLVM 20.1.8
-- Node 22.23.5
+- Node 22.23.4
 - Perl 5.32.1
-- PHP 8.5.13
+- PHP 8.5.12
 - Python 3.12.10
-- Ruby 3.3.14
+- Ruby 3.3.12
 
 ### Package Management
-- Chocolatey 2.7.5
-- Composer 2.11.3
+- Chocolatey 2.7.4
+- Composer 2.10.3
 - Helm 4.1.4
-- Miniconda 26.9.4 (pre-installed on the image but not added to PATH)
+- Miniconda 26.9.3 (pre-installed on the image but not added to PATH)
 - NPM 10.9.9
-- NuGet 8.0.0.137
-- pip 26.3 (python 3.12)
-- Pipx 1.19.2
+- NuGet 7.9.0.83
+- pip 26.2.2 (python 3.12)
+- Pipx 1.18.4
 - RubyGems 3.5.22
-- Vcpkg (build from commit ba33ef1a2f)
+- Vcpkg (build from commit a073c28e52)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -47,31 +45,31 @@
 
 ### Project Management
 - Ant 1.10.18
-- Gradle 9.9
+- Gradle 9.8
 - Maven 3.9.16
 - sbt 1.12.12
 
 ### Tools
-- 7zip 26.06
+- 7zip 26.05
 - aria2 1.37.0
-- azcopy 10.34.2
-- Bazel 9.3.3
+- azcopy 10.34.1
+- Bazel 9.3.1
 - Bazelisk 1.28.1
 - Bicep 0.48.1
 - Cabal 3.18.2.0
 - CMake 3.31.6
-- CodeQL Action Bundle 2.27.6
+- CodeQL Action Bundle 2.27.3
 - Docker 29.7.2
 - Docker Compose 2.40.3
-- Docker-wincred 0.9.13
+- Docker-wincred 0.9.12
 - ghc 9.14.1
-- Git 2.56.1.windows.1
+- Git 2.56.0.windows.3
 - Git LFS 3.8.1
 - ImageMagick 7.1.2-25
 - InnoSetup 6.7.1
 - jq 1.8.2
 - Kind 0.33.0
-- Kubectl 1.37.2
+- Kubectl 1.37.1
 - Mercurial 6.3.1
 - gcc 14.2.0
 - gdb 16.2
@@ -79,53 +77,53 @@
 - Newman 6.2.3
 - NSIS 3.10
 - OpenSSL 3.6.5
-- Packer 1.16.3
-- Pulumi 3.278.0
-- R 4.6.2
+- Packer 1.16.0
+- Pulumi 3.271.0
+- R 4.6.1
 - Service Fabric Runtime 11.7.157.1
 - Service Fabric SDK 8.7.157.1
 - Stack 3.11.1
-- Subversion (SVN) 1.15.0
+- Subversion (SVN) 1.14.5
 - Swig 4.4.1
 - VSWhere 3.1.7
 - WinAppDriver 1.2.2009.02003
 - WiX Toolset 3.14.1.8722
 - yamllint 1.38.0
-- zstd 1.6.0
+- zstd 1.5.7
 - Ninja 1.13.2
 
 ### CLI Tools
-- Alibaba Cloud CLI 3.5.4
-- AWS CLI 2.42.5
-- AWS SAM CLI 1.174.1
+- Alibaba Cloud CLI 3.5.2
+- AWS CLI 2.38.4
+- AWS SAM CLI 1.170.0
 - AWS Session Manager CLI 1.2.896.0
-- Azure CLI 2.93.0
-- Azure DevOps CLI extension 1.0.12
-- GitHub CLI 2.106.0
+- Azure CLI 2.91.0
+- Azure DevOps CLI extension 1.0.9
+- GitHub CLI 2.103.0
 
 ### Rust Tools
-- Cargo 1.100.1
-- Rust 1.100.1
-- Rustdoc 1.100.1
-- Rustup 1.29.3
+- Cargo 1.99.1
+- Rust 1.99.1
+- Rustdoc 1.99.1
+- Rustup 1.29.2
 
 #### Packages
 - bindgen 0.73.2
-- cargo-audit 0.23.0
-- cargo-outdated 0.20.0
+- cargo-audit 0.22.2
+- cargo-outdated 0.19.0
 - cbindgen 0.29.4
-- Clippy 0.1.100
-- Rustfmt 1.11.0
+- Clippy 0.1.99
+- Rustfmt 1.10.0
 
 ### Browsers and Drivers
-- Google Chrome 158.0.8127.89
-- Chrome Driver 158.0.8127.88
-- Microsoft Edge 158.0.4370.45
-- Microsoft Edge Driver 158.0.4370.45
-- Mozilla Firefox 161.0
+- Google Chrome 156.0.8078.48
+- Chrome Driver 156.0.8078.47
+- Microsoft Edge 156.0.4314.42
+- Microsoft Edge Driver 156.0.4314.42
+- Mozilla Firefox 158.0.1
 - Gecko Driver 0.37.1
 - IE Driver 4.14.0.0
-- Selenium server 4.54.0
+- Selenium server 4.51.0
 
 #### Environment variables
 | Name              | Value                              |
@@ -138,11 +136,11 @@
 ### Java
 | Version             | Environment Variable |
 | ------------------- | -------------------- |
-| 8.0.514+1 (default) | JAVA_HOME_8_X64      |
-| 11.0.33+100000001   | JAVA_HOME_11_X64     |
-| 17.0.21+100000002   | JAVA_HOME_17_X64     |
-| 21.0.13+100000002.0 | JAVA_HOME_21_X64     |
-| 25.0.5+100000002.0  | JAVA_HOME_25_X64     |
+| 8.0.504+1 (default) | JAVA_HOME_8_X64      |
+| 11.0.32+101         | JAVA_HOME_11_X64     |
+| 17.0.20+101         | JAVA_HOME_17_X64     |
+| 21.0.12+101.0       | JAVA_HOME_21_X64     |
+| 25.0.4+101.0        | JAVA_HOME_25_X64     |
 
 ### Shells
 | Name          | Target                            |
@@ -164,20 +162,20 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 ### Cached Tools
 
 #### Go
+- 1.24.13
 - 1.25.14
-- 1.26.11
-- 1.27.4
+- 1.26.10
 
 #### Node.js
-- 22.23.5
-- 24.22.3
+- 22.23.4
+- 24.22.1
 
 #### Python
 - 3.11.9
 - 3.12.10
 - 3.13.17
-- 3.14.10
-- 3.15.2
+- 3.14.9
+- 3.15.1
 
 #### PyPy
 - 2.7.18 [PyPy 8.0.1]
@@ -188,9 +186,9 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 #### Ruby
 - 3.2.11
-- 3.3.14
-- 3.4.13
-- 4.0.10
+- 3.3.12
+- 3.4.11
+- 4.0.7
 
 ### Databases
 
@@ -198,7 +196,7 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | Property             | Value                                                                                                                  |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | ServiceName          | postgresql-x64-14                                                                                                      |
-| Version              | 14.25                                                                                                                  |
+| Version              | 14.24                                                                                                                  |
 | ServiceStatus        | Stopped                                                                                                                |
 | ServiceStartType     | Disabled                                                                                                               |
 | EnvironmentVariables | PGBIN=C:\Program Files\PostgreSQL\14\bin <br> PGDATA=C:\PostgreSQL\14\data <br> PGROOT=C:\Program Files\PostgreSQL\14  |
@@ -209,27 +207,27 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 #### MongoDB
 | Version  | ServiceName | ServiceStatus | ServiceStartType |
 | -------- | ----------- | ------------- | ---------------- |
-| 7.0.48.0 | MongoDB     | Stopped       | Disabled         |
+| 7.0.45.0 | MongoDB     | Stopped       | Disabled         |
 
 ### Database tools
-- Azure CosmosDb Emulator 2.14.29.0
+- Azure CosmosDb Emulator 2.14.28.0
 - DacFx 170.4.83.3
 - MySQL 8.4.13.0
 - SQL OLEDB Driver 18 18.7.5.0
 - SQL OLEDB Driver 19 19.4.1.0
 - SQLPS 1.0
-- MongoDB Shell (mongosh) 2.14.3
+- MongoDB Shell (mongosh) 2.13.0
 
 ### Web Servers
-| Name   | Version | ConfigFile                             | ServiceName | ServiceStatus | ListenPort |
-| ------ | ------- | -------------------------------------- | ----------- | ------------- | ---------- |
-| Apache | 2.4.55  | C:\tools\Apache24\conf\httpd.conf      | Apache      | Stopped       | 80         |
-| Nginx  | 1.31.10 | C:\tools\nginx-1.31.10\conf\nginx.conf | nginx       | Stopped       | 80         |
+| Name   | Version | ConfigFile                            | ServiceName | ServiceStatus | ListenPort |
+| ------ | ------- | ------------------------------------- | ----------- | ------------- | ---------- |
+| Apache | 2.4.55  | C:\tools\Apache24\conf\httpd.conf     | Apache      | Stopped       | 80         |
+| Nginx  | 1.31.8  | C:\tools\nginx-1.31.8\conf\nginx.conf | nginx       | Stopped       | 80         |
 
 ### Visual Studio Enterprise 2022
 | Name                          | Version       | Path                                                     |
 | ----------------------------- | ------------- | -------------------------------------------------------- |
-| Visual Studio Enterprise 2022 | 17.14.37906.3 | C:\Program Files\Microsoft Visual Studio\2022\Enterprise |
+| Visual Studio Enterprise 2022 | 17.14.37806.7 | C:\Program Files\Microsoft Visual Studio\2022\Enterprise |
 
 #### Workloads, components and extensions
 | Package                                                                   | Version         |
@@ -254,7 +252,7 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | Component.Unreal.Android                                                  | 17.14.36510.44  |
 | Component.Unreal.Debugger                                                 | 17.14.36907.17  |
 | Component.Unreal.Ide                                                      | 17.14.36510.44  |
-| Component.VisualStudio.GitHub.Copilot                                     | 17.14.37902.18  |
+| Component.VisualStudio.GitHub.Copilot                                     | 17.14.37802.3   |
 | Component.VisualStudio.GitHubCopilotForAzure.x64                          | 17.14.37202.16  |
 | Component.VSInstallerProjects2022                                         | 3.0.0           |
 | Component.WixToolset.VisualStudioExtension.Dev17                          | 1.0.0.22        |
@@ -290,19 +288,19 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | Microsoft.Net.ComponentGroup.4.8.DeveloperTools                           | 17.14.36510.44  |
 | Microsoft.Net.ComponentGroup.DevelopmentPrerequisites                     | 17.14.36510.44  |
 | Microsoft.Net.ComponentGroup.TargetingPacks.Common                        | 17.14.36510.44  |
-| microsoft.net.runtime.android                                             | 9.0.2326.52216  |
-| microsoft.net.runtime.android.aot                                         | 9.0.2326.52216  |
-| microsoft.net.runtime.android.aot.net8                                    | 9.0.2326.52216  |
-| microsoft.net.runtime.android.net8                                        | 9.0.2326.52216  |
-| microsoft.net.runtime.ios                                                 | 9.0.2326.52216  |
-| microsoft.net.runtime.maccatalyst                                         | 9.0.2326.52216  |
-| microsoft.net.runtime.mono.tooling                                        | 9.0.2326.52216  |
-| microsoft.net.runtime.mono.tooling.net8                                   | 9.0.2326.52216  |
-| microsoft.net.sdk.emscripten                                              | 9.0.15.2603     |
+| microsoft.net.runtime.android                                             | 9.0.2126.50404  |
+| microsoft.net.runtime.android.aot                                         | 9.0.2126.50404  |
+| microsoft.net.runtime.android.aot.net8                                    | 9.0.2126.50404  |
+| microsoft.net.runtime.android.net8                                        | 9.0.2126.50404  |
+| microsoft.net.runtime.ios                                                 | 9.0.2126.50404  |
+| microsoft.net.runtime.maccatalyst                                         | 9.0.2126.50404  |
+| microsoft.net.runtime.mono.tooling                                        | 9.0.2126.50404  |
+| microsoft.net.runtime.mono.tooling.net8                                   | 9.0.2126.50404  |
+| microsoft.net.sdk.emscripten                                              | 9.0.14.46405    |
 | Microsoft.NetCore.Component.DevelopmentTools                              | 17.14.36510.44  |
-| Microsoft.NetCore.Component.Runtime.8.0                                   | 17.14.37902.18  |
-| Microsoft.NetCore.Component.Runtime.9.0                                   | 17.14.37902.18  |
-| Microsoft.NetCore.Component.SDK                                           | 17.14.37902.18  |
+| Microsoft.NetCore.Component.Runtime.8.0                                   | 17.14.37806.2   |
+| Microsoft.NetCore.Component.Runtime.9.0                                   | 17.14.37806.2   |
+| Microsoft.NetCore.Component.SDK                                           | 17.14.37806.2   |
 | Microsoft.NetCore.Component.Web                                           | 17.14.36510.44  |
 | Microsoft.VisualStudio.Component.AppInsights.Tools                        | 17.14.36510.44  |
 | Microsoft.VisualStudio.Component.AspNet                                   | 17.14.36510.44  |
@@ -404,7 +402,7 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | Microsoft.VisualStudio.Component.Windows10SDK                             | 17.14.36510.44  |
 | Microsoft.VisualStudio.Component.Windows10SDK.19041                       | 17.14.36809.9   |
 | Microsoft.VisualStudio.Component.Windows11SDK.22621                       | 17.14.36510.44  |
-| Microsoft.VisualStudio.Component.Windows11SDK.26100                       | 17.14.37902.18  |
+| Microsoft.VisualStudio.Component.Windows11SDK.26100                       | 17.14.37011.9   |
 | Microsoft.VisualStudio.Component.Windows11Sdk.WindowsPerformanceToolkit   | 17.14.36510.44  |
 | Microsoft.VisualStudio.Component.WindowsAppSdkSupport.CSharp              | 17.14.36510.44  |
 | Microsoft.VisualStudio.Component.Workflow                                 | 17.14.36510.44  |
@@ -452,16 +450,16 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | Microsoft.VisualStudio.Workload.Python                                    | 17.14.36015.10  |
 | Microsoft.VisualStudio.Workload.Universal                                 | 17.14.36331.10  |
 | Microsoft.VisualStudio.Workload.VisualStudioExtension                     | 17.14.36015.10  |
-| runtimes.ios                                                              | 9.0.2326.52216  |
-| runtimes.maccatalyst                                                      | 9.0.2326.52216  |
-| wasm.tools                                                                | 9.0.2326.52216  |
+| runtimes.ios                                                              | 9.0.2126.50404  |
+| runtimes.maccatalyst                                                      | 9.0.2126.50404  |
+| wasm.tools                                                                | 9.0.2126.50404  |
 | ProBITools.MicrosoftAnalysisServicesModelingProjects2022                  | 4.0.0           |
 | ProBITools.MicrosoftReportProjectsforVisualStudio2022                     | 4.0.0           |
 | SSIS.MicrosoftDataToolsIntegrationServices                                | 2.2             |
 | VisualStudioClient.MicrosoftVisualStudio2022InstallerProjects             | 3.0.0           |
 | Windows Driver Kit                                                        | 10.1.26100.4202 |
 | Windows Driver Kit Visual Studio Extension                                | 10.0.26100.16   |
-| Windows Software Development Kit                                          | 10.1.26100.9457 |
+| Windows Software Development Kit                                          | 10.1.26100.7705 |
 | WixToolset.WixToolsetVisualStudio2022Extension                            | 1.0.0.22        |
 
 #### Microsoft Visual C++
@@ -469,12 +467,12 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | -------------------------------------------- | ------------ | ----------- |
 | Microsoft Visual C++ 2013 Additional Runtime | x64          | 12.0.40660  |
 | Microsoft Visual C++ 2013 Minimum Runtime    | x64          | 12.0.40660  |
-| Microsoft Visual C++ 2022 Additional Runtime | x64          | 14.52.37029 |
+| Microsoft Visual C++ 2022 Additional Runtime | x64          | 14.51.36247 |
 | Microsoft Visual C++ 2022 Debug Runtime      | x64          | 14.44.35211 |
-| Microsoft Visual C++ 2022 Minimum Runtime    | x64          | 14.52.37029 |
-| Microsoft Visual C++ 2022 Additional Runtime | x86          | 14.52.37029 |
+| Microsoft Visual C++ 2022 Minimum Runtime    | x64          | 14.51.36247 |
+| Microsoft Visual C++ 2022 Additional Runtime | x86          | 14.51.36247 |
 | Microsoft Visual C++ 2022 Debug Runtime      | x86          | 14.44.35211 |
-| Microsoft Visual C++ 2022 Minimum Runtime    | x86          | 14.52.37029 |
+| Microsoft Visual C++ 2022 Minimum Runtime    | x86          | 14.51.36247 |
 
 #### Installed Windows SDKs
 - 10.0.17763.0
@@ -483,19 +481,19 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 - 10.0.26100.0
 
 ### .NET Core Tools
-- .NET Core SDK: 8.0.134, 8.0.206, 8.0.319, 8.0.428, 9.0.124, 9.0.205, 9.0.321, 10.0.115, 10.0.204, 10.0.303, 10.0.404, 11.0.100
+- .NET Core SDK: 8.0.132, 8.0.206, 8.0.319, 8.0.426, 9.0.122, 9.0.205, 9.0.319, 10.0.113, 10.0.204, 10.0.303, 10.0.402
 - .NET Framework: 4.7.2, 4.8, 4.8.1
-- Microsoft.AspNetCore.App: 6.0.48, 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.15, 11.0.0
-- Microsoft.NETCore.App: 6.0.48, 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.15, 11.0.0
-- Microsoft.WindowsDesktop.App: 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.15, 11.0.0
+- Microsoft.AspNetCore.App: 6.0.47, 8.0.6, 8.0.22, 8.0.32, 9.0.6, 9.0.21, 10.0.8, 10.0.11, 10.0.13
+- Microsoft.NETCore.App: 6.0.47, 8.0.6, 8.0.22, 8.0.32, 9.0.6, 9.0.21, 10.0.8, 10.0.11, 10.0.13
+- Microsoft.WindowsDesktop.App: 8.0.6, 8.0.22, 8.0.32, 9.0.6, 9.0.21, 10.0.8, 10.0.11, 10.0.13
 - nbgv 3.10.94+dea9a6c17c
 
 ### PowerShell Tools
-- PowerShell 7.6.10
+- PowerShell 7.6.8
 
 #### Powershell Modules
 - Az: 15.6.1
-- AWSPowershell: 5.0.346
+- AWSPowershell: 5.0.322
 - DockerMsftProvider: 1.0.0.8
 - MarkdownPS: 1.10
 - Microsoft.Graph: 2.41.2
@@ -510,10 +508,10 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | Package Name               | Version                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Android Command Line Tools | 8.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Android Emulator           | 37.3.10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Android Emulator           | 37.2.12                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Android SDK Build-tools    | 37.0.0<br>36.0.0 36.1.0<br>35.0.0 35.0.1<br>34.0.0<br>32.0.0                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Android SDK Platforms      | android-37.2-beta3 (rev 3)<br>android-37.2-beta2 (rev 2)<br>android-37.2-beta1 (rev 1)<br>android-37.2 (rev 2)<br>android-37.1 (rev 1)<br>android-37.0 (rev 2)<br>android-36.1 (rev 1)<br>android-36-ext19 (rev 1)<br>android-36-ext18 (rev 1)<br>android-36 (rev 2)<br>android-35-ext15 (rev 1)<br>android-35-ext14 (rev 1)<br>android-35 (rev 2)<br>android-34-ext8 (rev 1)<br>android-34-ext12 (rev 1)<br>android-34-ext11 (rev 1)<br>android-34-ext10 (rev 1)<br>android-34 (rev 3)<br>android-33 (rev 3) |
-| Android SDK Platform-Tools | 37.0.3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Android SDK Platforms      | android-37.2-beta3 (rev 3)<br>android-37.2-beta2 (rev 2)<br>android-37.2-beta1 (rev 1)<br>android-37.2 (rev 1)<br>android-37.1 (rev 1)<br>android-37.0 (rev 2)<br>android-36.1 (rev 1)<br>android-36-ext19 (rev 1)<br>android-36-ext18 (rev 1)<br>android-36 (rev 2)<br>android-35-ext15 (rev 1)<br>android-35-ext14 (rev 1)<br>android-35 (rev 2)<br>android-34-ext8 (rev 1)<br>android-34-ext12 (rev 1)<br>android-34-ext11 (rev 1)<br>android-34-ext10 (rev 1)<br>android-34 (rev 3)<br>android-33 (rev 3) |
+| Android SDK Platform-Tools | 37.0.1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Android Support Repository | 47.0.0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | CMake                      | 3.22.1<br>3.31.5<br>4.1.2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | Google Play services       | 49                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
@@ -536,6 +534,6 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | mcr.microsoft.com/dotnet/framework/aspnet:4.8-windowsservercore-ltsc2022  | sha256:ec04e733695f49a0dc9132184f6b06704866b34f422004093c1972512c86259e | 2025-09-09 |
 | mcr.microsoft.com/dotnet/framework/runtime:4.8-windowsservercore-ltsc2022 | sha256:3983348680840ca6e53ad641e314c3c9184ca2fd19f88bc467600f7d9f6e9d73 | 2025-09-09 |
 | mcr.microsoft.com/dotnet/framework/sdk:4.8-windowsservercore-ltsc2022     | sha256:460dedaed73224f73ff10dc3ad754d0ed250aa57bcdf6c5052a811b4b7e29345 | 2025-09-09 |
-| mcr.microsoft.com/windows/nanoserver:ltsc2022                             | sha256:0b85b25c76e25efeb8e5f772d1d44bc24a54e0a8e4917385bc810a847952cdea | 2026-11-12 |
-| mcr.microsoft.com/windows/servercore:ltsc2022                             | sha256:f1a914079973258061ddbc95a9af579eab2ee252a6fddb254b1be5d769761acd | 2026-11-12 |
+| mcr.microsoft.com/windows/nanoserver:ltsc2022                             | sha256:32729e1cdc6718c90952375e9bbae2b2c5d38f41ceb50a693fc2383b76df28fd | 2026-10-13 |
+| mcr.microsoft.com/windows/servercore:ltsc2022                             | sha256:593cf4a5ef08cfff00a03637e45eba073b8fe9dc90b80af4449bc5f427c7cdcd | 2026-10-13 |
 

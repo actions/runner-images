@@ -241,6 +241,36 @@ function Get-ToolsetContent {
     ConvertFrom-Json -InputObject $toolsetJson
 }
 
+function Test-ToolsetModuleEnabled {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string] $ModuleName
+    )
+
+    $toolset = Get-ToolsetContent
+    if (-not $toolset) {
+        throw "Unable to load the active image toolset configuration."
+    }
+
+    foreach ($property in $toolset.PSObject.Properties) {
+        if ($property.Name -ieq $ModuleName) {
+            return $true
+        }
+    }
+
+    $toolcache = $toolset.PSObject.Properties['toolcache']
+    if ($toolcache) {
+        foreach ($tool in $toolcache.Value) {
+            $toolName = $tool.PSObject.Properties['name']
+            if ($toolName -and $toolName.Value -ieq $ModuleName) {
+                return $true
+            }
+        }
+    }
+
+    return $false
+}
+
 function Get-TCToolPath {
     <#
     .SYNOPSIS
@@ -720,6 +750,7 @@ function Get-GithubReleasesByVersion {
     }
 
     if (-not $matchingReleases) {
+        $availableVersions = $releases.version | Select-Object -Unique
         throw "Failed to get releases from ${Repository} matching version `"${Version}`".`nAvailable versions: $($availableVersions -join ", ")"
     }
     Write-Debug "Found $($matchingReleases.Count) releases matching version ${Version} for ${Repository}"

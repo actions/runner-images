@@ -4,9 +4,6 @@
 ##  Desc:  Install official Microsoft package repos for the distribution
 ################################################################################
 
-# Wait for cloud-init before the first apt use, as it may still be rewriting the apt sources on first boot
-timeout 120 cloud-init status --wait --long || true
-
 os_label=$(lsb_release -rs)
 
 # Install Microsoft repository
@@ -14,6 +11,6 @@ wget https://packages.microsoft.com/config/ubuntu/$os_label/packages-microsoft-p
 dpkg -i packages-microsoft-prod.deb
 
 # update
-apt-get install apt-transport-https ca-certificates curl software-properties-common
+apt-get install -y apt-transport-https ca-certificates curl software-properties-common
 apt-get update
-apt-get dist-upgrade
+apt-get dist-upgrade -y

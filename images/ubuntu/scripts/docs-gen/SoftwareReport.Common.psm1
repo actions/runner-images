@@ -263,6 +263,9 @@ function Get-DotnetTools {
     $dotnetTools = (Get-ToolsetContent).dotnet.tools
 
     return $dotnetTools | ForEach-Object {
+        if (-not (Get-Command $_.name -CommandType Application -ErrorAction SilentlyContinue)) {
+            return
+        }
         $version = Invoke-Expression $_.getversion
         return [ToolVersionNode]::new($_.name, $version)
     }
@@ -290,9 +293,12 @@ function Get-AptPackages {
     $apt = (Get-ToolsetContent).Apt
     $output = @()
     ForEach ($pkg in ($apt.vital_packages + $apt.common_packages + $apt.cmd_packages)) {
-        $version = $(dpkg-query -W -f '${Version}' $pkg)
-        if ($null -eq $version) {
-            $version = $(dpkg-query -W -f '${Version}' "$pkg*")
+        $version = (@(dpkg-query -W -f '${Version}\n' $pkg 2>$null) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }) -join ', '
+        if ([string]::IsNullOrWhiteSpace($version)) {
+            $version = (@(dpkg-query -W -f '${Version}\n' "$pkg*" 2>$null) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }) -join ', '
+        }
+        if ([string]::IsNullOrWhiteSpace($version)) {
+            continue
         }
 
         $version = $version -replace '~','\~'

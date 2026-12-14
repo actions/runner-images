@@ -76,21 +76,28 @@ function Resolve-ToolsetInstallScriptPath {
 }
 
 $toolsetContent = Get-ToolsetContent
+$scriptSequence = 0
 $installScripts = @(
     foreach ($property in $toolsetContent.PSObject.Properties) {
         if ($property.Value -is [pscustomobject] -and ($property.Value.PSObject.Properties.Name -contains "install_script")) {
-            $scriptPath = Resolve-ToolsetInstallScriptPath -RelativePath $property.Value.install_script
-            if ($scriptPath) {
-                [pscustomobject]@{
-                    Tool = $property.Name
-                    ScriptPath = $scriptPath
+            foreach ($relativePath in @($property.Value.install_script)) {
+                $scriptPath = Resolve-ToolsetInstallScriptPath -RelativePath $relativePath
+                if ($scriptPath) {
+                    [pscustomobject]@{
+                        Tool = $property.Name
+                        ScriptPath = $scriptPath
+                        AfterToolcache = $property.Value.install_after_toolcache -eq $true
+                        Order = if ($null -ne $property.Value.install_order) { [int] $property.Value.install_order } else { 1000 }
+                        Sequence = $scriptSequence
+                    }
+                    $scriptSequence++
                 }
             }
         }
     }
 )
 
-foreach ($installScript in $installScripts) {
+foreach ($installScript in ($installScripts | Where-Object { -not $_.AfterToolcache } | Sort-Object Order, Sequence)) {
     Write-Host "Running install script for tool '$($installScript.Tool)' from $($installScript.ScriptPath)"
     & $installScript.ScriptPath
 }
@@ -120,4 +127,9 @@ foreach ($tool in $tools) {
         Write-Host "Installing $($tool.name) $toolVersion $($tool.arch)..."
         Install-Asset -ReleaseAsset $asset
     }
+}
+
+foreach ($installScript in ($installScripts | Where-Object AfterToolcache | Sort-Object Order, Sequence)) {
+    Write-Host "Running install script for tool '$($installScript.Tool)' from $($installScript.ScriptPath)"
+    & $installScript.ScriptPath
 }

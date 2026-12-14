@@ -1,3 +1,5 @@
+if (-not (Test-ToolsetModuleEnabled "php")) { return }
+
 Describe "PHP" {
     It "Check PHP version" {
         $phpMajorMinor = (Get-ToolsetContent).php.version

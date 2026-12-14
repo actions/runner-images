@@ -245,14 +245,14 @@
     "pipx": {
         "install_script": "../scripts/build/install-pipx-packages.sh",
         "packages": [
-            {
-                "package": "yamllint",
-                "cmd": "yamllint"
-            },
-            {
-                "package": "ansible-core",
-                "cmd": "ansible"
-            }
+        {
+            "package": "yamllint",
+            "cmd": "yamllint"
+        },
+        {
+            "package": "ansible-core",
+            "cmd": "ansible"
+        }
         ]
     },
     "dotnet": {
@@ -454,7 +454,7 @@
     "cmake": {
         "version": "3.31.6",
         "pinnedDetails": {
-            "reason": "Pinned to avoid CMake 4.0 compatibility issues; kept on CMake 3.x until the Ubuntu 22.04 image is retired",
+            "reason": "Pinned to avoid CMake 4.0 compatibility issues",
             "link": "https://github.com/actions/runner-images/issues/11926",
             "review-at": "2026-12-01"
         },

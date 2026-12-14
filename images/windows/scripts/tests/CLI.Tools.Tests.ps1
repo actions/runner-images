@@ -12,6 +12,7 @@ Describe "Azure DevOps CLI" {
 }
 
 Describe "Aliyun CLI" -Skip:(Test-IsWin25-X64) {
+    if (-not (Test-ToolsetModuleEnabled "aliyunCli")) { return }
     It "Aliyun CLI" {
         "aliyun version" | Should -ReturnZeroExitCode
     }
@@ -19,6 +20,7 @@ Describe "Aliyun CLI" -Skip:(Test-IsWin25-X64) {
 
 
 Describe "AWS" {
+    if (-not (Test-ToolsetModuleEnabled "aws")) { return }
     It "AWS CLI" {
         "aws --version" | Should -ReturnZeroExitCode
     }
@@ -34,6 +36,7 @@ Describe "AWS" {
 
 
 Describe "GitHub CLI" {
+    if (-not (Test-ToolsetModuleEnabled "github-cli")) { return }
     It "gh" {
         "gh --version" | Should -ReturnZeroExitCode
     }

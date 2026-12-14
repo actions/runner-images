@@ -241,7 +241,7 @@ function Get-PowerShellModules {
     $result += (Get-ToolsetContent).powershellModules.name | Sort-Object | ForEach-Object {
         $moduleName = $_
         $moduleVersions = Get-Module -Name $moduleName -ListAvailable | Select-Object -ExpandProperty Version | Sort-Object -Unique
-        return [ToolVersionsListNode]::new($moduleName, $moduleVersions, '^\d+', "Inline")
+        return [ToolVersionsListNode]::new($moduleName, $moduleVersions, '^.+', "Inline")
     }
 
     return $result

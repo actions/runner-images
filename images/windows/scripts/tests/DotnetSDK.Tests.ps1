@@ -17,7 +17,7 @@ Describe "Dotnet SDK and tools" {
             (dotnet --list-sdks | Where-Object { $_ -match "${dotnetVersion}\.[0-9]*" }).Count | Should -BeGreaterThan 0
         }
 
-        It "Default 'dotnet --version' resolves to the latest SDK $latestVersion" -TestCases $dotnetLatest {
+        It "Default 'dotnet --version' resolves to the latest configured SDK $latestVersion" -TestCases $dotnetLatest {
             (dotnet --version) | Should -BeLike "${dotnetVersion}.*"
         }
     }

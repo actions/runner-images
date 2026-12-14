@@ -1,4 +1,5 @@
 Describe "Chrome" {
+    if (-not (Test-ToolsetModuleEnabled "chrome")) { return }
     Context "WebDriver" {
         It "ChromeWebDriver environment variable and path exists" {
             $env:ChromeWebDriver | Should -Not -BeNullOrEmpty
@@ -54,6 +55,7 @@ Describe "Chrome" {
 }
 
 Describe "Edge" {
+    if (-not (Test-ToolsetModuleEnabled "edgeDriver")) { return }
     Context "WebDriver" {
         It "EdgeWebDriver environment variable and path exists" {
             $env:EdgeWebDriver | Should -Not -BeNullOrEmpty
@@ -93,6 +95,7 @@ Describe "Edge" {
 }
 
 Describe "Firefox" {
+    if (-not (Test-ToolsetModuleEnabled "firefox")) { return }
     Context "WebDriver" {
         It "GeckoWebDriver environment variable and path exists" {
             $env:GeckoWebDriver | Should -Not -BeNullOrEmpty
@@ -128,6 +131,7 @@ Describe "Firefox" {
 }
 
 Describe "Internet Explorer" {
+    if (-not (Test-ToolsetModuleEnabled "ieWebDriver")) { return }
     Context "WebDriver" {
         It "IEWebDriver environment variable and path exists" {
             $env:IEWebDriver | Should -Not -BeNullOrEmpty
@@ -146,6 +150,7 @@ Describe "Internet Explorer" {
 }
 
 Describe "Selenium" {
+    if (-not (Test-ToolsetModuleEnabled "selenium")) { return }
     BeforeAll {
         $seleniumBinPath = "C:\selenium\selenium-server.jar"
     }

@@ -33,16 +33,29 @@ $webDrivers = @{
 }
 
 function Build-BrowserSection {
-    return @(
-        $(Get-BrowserVersion -Browser "chrome"),
-        $(Get-SeleniumWebDriverVersion -Driver "chrome"),
-        $(Get-BrowserVersion -Browser "edge"),
-        $(Get-SeleniumWebDriverVersion -Driver "edge"),
-        $(Get-BrowserVersion -Browser "firefox"),
-        $(Get-SeleniumWebDriverVersion -Driver "firefox"),
-        $(Get-SeleniumWebDriverVersion -Driver "iexplorer"),
-        $(Get-SeleniumVersion)
+    param(
+        [scriptblock] $IsEnabled
     )
+    $nodes = @()
+    if (& $IsEnabled "chrome") {
+        $nodes += Get-BrowserVersion -Browser "chrome"
+        $nodes += Get-SeleniumWebDriverVersion -Driver "chrome"
+    }
+    if (& $IsEnabled "edgeDriver") {
+        $nodes += Get-BrowserVersion -Browser "edge"
+        $nodes += Get-SeleniumWebDriverVersion -Driver "edge"
+    }
+    if (& $IsEnabled "firefox") {
+        $nodes += Get-BrowserVersion -Browser "firefox"
+        $nodes += Get-SeleniumWebDriverVersion -Driver "firefox"
+    }
+    if (& $IsEnabled "ieWebDriver") {
+        $nodes += Get-SeleniumWebDriverVersion -Driver "iexplorer"
+    }
+    if (& $IsEnabled "selenium") {
+        $nodes += Get-SeleniumVersion
+    }
+    return $nodes
 }
 
 function Get-BrowserVersion {

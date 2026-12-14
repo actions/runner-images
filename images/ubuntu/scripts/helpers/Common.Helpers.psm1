@@ -49,7 +49,7 @@ function Get-CommandResult {
     }
 
     # Bash trick to suppress and show error output because some commands write to stderr (for example, "python --version")
-    $stdout = & bash -c "export PATH=\"/opt/pipx_bin:$HOME/.local/bin:$PATH\"; $Command 2>&1"
+    $stdout = & bash -c "$Command 2>&1"
     $exitCode = $LASTEXITCODE
 
     if ($ValidateExitCode) {
@@ -165,10 +165,7 @@ function Test-ToolsetModuleEnabled {
         [string] $ModuleName
     )
 
-    $toolset = Get-ToolsetConfig
-    if (-not $toolset) {
-        return $true
-    }
+    $toolset = Get-ToolsetContent
 
     $normalizedModuleName = $ModuleName.ToLowerInvariant()
 
@@ -178,9 +175,11 @@ function Test-ToolsetModuleEnabled {
         }
     }
 
-    if ($toolset.toolcache) {
-        foreach ($tool in $toolset.toolcache) {
-            if ($tool.name -and $tool.name.ToLowerInvariant() -eq $normalizedModuleName) {
+    $toolcache = $toolset.PSObject.Properties['toolcache']
+    if ($toolcache) {
+        foreach ($tool in $toolcache.Value) {
+            $toolName = $tool.PSObject.Properties['name']
+            if ($toolName -and $toolName.Value -and $toolName.Value.ToLowerInvariant() -eq $normalizedModuleName) {
                 return $true
             }
         }

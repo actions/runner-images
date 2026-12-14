@@ -1,3 +1,5 @@
+if (-not (Test-ToolsetModuleEnabled "rust")) { return }
+
 Describe "Rust" {
     BeforeAll {
         $env:RUSTUP_HOME = "C:\Users\Default\.rustup"

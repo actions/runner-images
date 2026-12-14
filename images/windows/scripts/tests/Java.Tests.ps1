@@ -24,7 +24,9 @@ Describe "Java" {
 
     It "<ToolName>" -TestCases @(
         @{ ToolName = "java" }
-        @{ ToolName = "mvn" }
+        if (Test-ToolsetModuleEnabled "maven") {
+            @{ ToolName = "mvn" }
+        }
         @{ ToolName = "ant" }
         @{ ToolName = "gradle" }
     ) {

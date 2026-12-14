@@ -19,11 +19,11 @@ function Invoke-PesterTests {
         The name of the test file to run. This should be the base name of the test file without the extension.
 
     .PARAMETER TestName
-        The name of the specific test to run. If provided, only the test with the matching name will be executed.
+        The name of the top-level Describe block to run. If provided, only tests within that block will be executed.
 
     .EXAMPLE
         Invoke-PesterTests -TestFile "MyTests" -TestName "Test1"
-        Runs the test named "Test1" from the test file "MyTests.Tests.ps1".
+        Runs tests within the Describe block named "Test1" from the test file "MyTests.Tests.ps1".
 
     .EXAMPLE
         Invoke-PesterTests -TestFile "*" -TestName "Test2"
@@ -49,7 +49,7 @@ function Invoke-PesterTests {
         Output = @{ Verbosity = "Detailed"; RenderMode = "Plaintext" }
     }
     if ($TestName) {
-        $configuration.Filter.FullName = $TestName
+        $configuration.Filter.FullName = "$TestName.*"
     }
     if ($TestFile -eq "*") {
         $configuration.TestResult.Enabled = $true

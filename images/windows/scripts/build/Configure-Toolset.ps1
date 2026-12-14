@@ -25,9 +25,8 @@ $toolEnvConfigs = @{
     }
 }
 
-$tools = Get-ToolsetContent `
-| Select-Object -ExpandProperty toolcache `
-| Where-Object { $toolEnvConfigs.Keys -contains $_.name }
+$toolcache = (Get-ToolsetContent).toolcache
+$tools = $toolcache | Where-Object { $toolEnvConfigs.Keys -contains $_.name }
 
 Write-Host "Configure toolset tools environment..."
 foreach ($tool in $tools) {
@@ -63,4 +62,8 @@ foreach ($tool in $tools) {
     }
 }
 
-Invoke-PesterTests -TestFile "Toolset"
+if ($toolcache) {
+    Invoke-PesterTests -TestFile "Toolset"
+} else {
+    Write-Host "No toolcache tools selected; skipping Toolset tests."
+}

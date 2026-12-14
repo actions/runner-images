@@ -24,9 +24,7 @@ foreach ($module in $modules) {
         $modulePath = Join-Path -Path $installPSModulePath -ChildPath "${moduleName}_${version}"
         Write-Host " - $version [$modulePath]"
         $psModuleMachinePath += "$modulePath;"
-        Invoke-ScriptBlockWithRetry -Command {
-            Save-Module -Path $modulePath -Name $moduleName -RequiredVersion $version -Force -ErrorAction Stop
-        }
+        Save-Module -Path $modulePath -Name $moduleName -RequiredVersion $version -Force -ErrorAction Stop
     }
 }
 
