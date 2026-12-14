@@ -81,6 +81,7 @@ if ! is_ubuntu22; then
     echo 'ACTION=="add|change", KERNEL=="sd*|nvme*n*", ATTR{queue/read_ahead_kb}="128"' | tee "$readahead_rule"
 fi
 
+# https://github.com/actions/runner-images/issues/15509
 # Relax root filesystem durability guarantees to speed up I/O heavy workloads. Runner VMs are
 # ephemeral, so losing recent writes on an unclean shutdown is acceptable.
 # data= and journal_async_commit can only be set on the initial mount performed by the initramfs,
@@ -93,8 +94,28 @@ fi
 
 grub_dropin='/etc/default/grub.d/99-runner-performance.cfg'
 mkdir -p "$(dirname "$grub_dropin")"
-echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT rootflags=nobarrier,data=writeback,journal_async_commit,commit=30"' | tee "$grub_dropin"
+echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT rootflags=nobarrier,data=writeback,journal_async_commit,commit=30,nodiscard"' | tee "$grub_dropin"
 update-grub
+
+# Azure cloud images may re-apply discard from fstab during a later remount.
+# Remove it only from the root mount, preserving defaults when it is the sole option.
+awk '
+    $2 == "/" {
+        count = split($4, options, ",")
+        $4 = ""
+        for (i = 1; i <= count; i++) {
+            if (options[i] != "discard") {
+                $4 = $4 (length($4) ? "," : "") options[i]
+            }
+        }
+        if (!length($4)) {
+            $4 = "defaults"
+        }
+    }
+    { print }
+' /etc/fstab > /tmp/fstab.runner
+cat /tmp/fstab.runner > /etc/fstab
+rm /tmp/fstab.runner
 
 # Create symlink for tests running
 chmod +x $HELPER_SCRIPTS/invoke-tests.sh
