@@ -80,6 +80,15 @@ fi
 echo 'APT mirrors'
 cat /etc/apt/apt-mirrors.txt
 
+# Ubuntu 26.04 x64 cloud images may enable the amd64v3 APT architecture variant by default.
+# Write a late-sorting override so it takes precedence over the cloud-image NN-* drop-ins.
+# https://github.com/actions/runner-images/issues/15409
+if is_ubuntu26_x64; then
+    echo 'APT::Architecture-Variants "";' > /etc/apt/apt.conf.d/zz-no-arch-variants
+    echo 'Effective apt architecture variants'
+    apt-config dump APT::Architecture-Variants
+fi
+
 apt-get update
 apt-get upgrade -y
 # Install jq
