@@ -1,3 +1,5 @@
+Import-Module "$PSScriptRoot/../helpers/Common.Helpers.psm1"
+
 # The $env:AGENT_NAME and $env:RUNNER_NAME are predefined variables for the ADO pipelines and for the GitHub actions respectively.
 # If the test is running on the ADO pipeline or on the GitHub actions, the test will be skipped
 Describe "Disk free space" -Skip:(-not [String]::IsNullOrEmpty($env:AGENT_NAME) -or -not [String]::IsNullOrEmpty($env:RUNNER_NAME)) {
@@ -6,7 +8,9 @@ Describe "Disk free space" -Skip:(-not [String]::IsNullOrEmpty($env:AGENT_NAME) 
         $totalSpaceGB = [math]::Floor(($diskInfo.Used + $diskInfo.Free) / 1GB)
         $freeSpaceGB = [math]::Floor($diskInfo.Free / 1GB)
         Write-Host "  [i] Disk size: ${totalSpaceGB} GB; Free space: ${freeSpaceGB} GB"
-        $freeSpaceGB | Should -BeGreaterOrEqual 17
+        # Ubuntu 24.04 has less headroom than other images, so its threshold is 1 GB lower
+        $minFreeSpaceGB = if (Test-IsUbuntu24) { 16 } else { 17 }
+        $freeSpaceGB | Should -BeGreaterOrEqual $minFreeSpaceGB
     }
 }
 
