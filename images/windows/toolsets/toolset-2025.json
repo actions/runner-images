@@ -276,6 +276,7 @@
             { "name": "packer" },
             { "name": "pulumi" },
             { "name": "swig" },
+            { "name": "unzip" },
             { "name": "vswhere" },
             {
                 "name": "julia",
