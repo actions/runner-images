@@ -76,6 +76,12 @@ Describe "VSWhere" {
     }
 }
 
+Describe "Unzip" {
+    It "unzip" {
+        "unzip -v" | Should -ReturnZeroExitCode
+    }
+}
+
 Describe "Julia" {
     It "Julia path exists" {
         "C:\Julia" | Should -Exist
