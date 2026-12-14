@@ -46,9 +46,11 @@ echo "Installing jq..."
 brew_smart_install jq
 
 echo "Installing curl..."
+brew_smart_install ca-certificates
+# Regenerate the Homebrew CA bundle from the current macOS System Keychain roots
+# https://github.com/actions/runner-images/issues/15191
+brew postinstall ca-certificates
 if ! is_Arm64; then
-    brew_smart_install ca-certificates
-
     # For the Intel images curl dependency openssl@3 stopped to work, using pinned commit
     COMMIT=ac0bc95fef0e5aed25b3662f6271020410cfbc3d
     FILE_NAME="o/openssl@3.rb"
