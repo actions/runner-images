@@ -32,7 +32,7 @@ source "azure-arm" "image" {
   winrm_username                         = var.winrm_username
 
   shared_image_gallery_destination {
-    subscription                         = coalesce(var.gallery_subscription_id, var.subscription_id)
+    subscription                         = var.gallery_subscription_id != "" ? var.gallery_subscription_id : var.subscription_id
     gallery_name                         = var.gallery_name
     resource_group                       = var.gallery_resource_group_name
     image_name                           = var.gallery_image_name
