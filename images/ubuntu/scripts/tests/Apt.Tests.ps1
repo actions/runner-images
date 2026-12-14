@@ -51,8 +51,8 @@ Describe "Apt acquire configuration" {
     }
 
     # https://github.com/actions/runner-images/issues/15174
-    It "Acquire No-Cache is not set" {
-        (Get-CommandResult "apt-config dump Acquire::http::No-Cache Acquire::https::No-Cache").Output | Should -BeNullOrEmpty
+    It "Acquire No-Cache and BrokenProxy are not set" {
+        (Get-CommandResult "apt-config dump Acquire::http::No-Cache Acquire::https::No-Cache Acquire::BrokenProxy").Output | Should -BeNullOrEmpty
     }
 
     It "Apt sources resolve through the mirror list" -Skip:$usesPortsArchive {

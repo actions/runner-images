@@ -54,7 +54,6 @@ Acquire::http::Pipeline-Depth 0;
 Acquire::http::Max-Age 0;
 Acquire::https::Pipeline-Depth 0;
 Acquire::https::Max-Age 0;
-Acquire::BrokenProxy    true;
 EOF
 
 echo 'APT sources'
