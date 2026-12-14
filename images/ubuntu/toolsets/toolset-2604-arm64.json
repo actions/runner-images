@@ -69,9 +69,6 @@
         "maven": "3.9.15",
         "install_script": "../scripts/build/install-java-tools.sh"
     },
-    "kotlin": {
-        "version": "latest"
-    },
     "android": {
         "cmdline-tools": "commandlinetools-linux-14742923_latest.zip",
         "platform_min_version": "34",
@@ -135,7 +132,6 @@
             "libyaml-dev",
             "libtool",
             "libssl-dev",
-            "libjitterentropy3-dev",
             "libcrypt-dev",
             "libicu-dev",
             "libgbm-dev",
@@ -192,6 +188,7 @@
     "brew": [
     ],
     "docker": {
+        "install_script": "../scripts/build/install-docker.sh",
         "components": [
             {
                 "package": "containerd.io",
@@ -219,19 +216,16 @@
             }
         ]
     },
-    "pipx": {
-        "install_script": "../scripts/build/install-pipx-packages.sh",
-        "packages": [
-            {
-                "package": "yamllint",
-                "cmd": "yamllint"
-            },
-            {
-                "package": "ansible-core",
-                "cmd": "ansible"
-            }
-        ]
-    },
+    "pipx": [
+        {
+            "package": "yamllint",
+            "cmd": "yamllint"
+        },
+        {
+            "package": "ansible-core",
+            "cmd": "ansible"
+        }
+    ],
     "dotnet": {
         "versions": [
             "8.0",

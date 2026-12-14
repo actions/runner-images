@@ -1,4 +1,9 @@
 {
+    "git": {
+        "install_script": "../scripts/build/Install-Git.ps1",
+        "install_order": 0
+    },
+    
     "toolcache": [
         {
             "name": "Ruby",
@@ -51,24 +56,24 @@
             "arch": "x64",
             "platform" : "win32",
             "versions": [
+                "1.24.*",
                 "1.25.*",
-                "1.26.*",
-                "1.27.*"
+                "1.26.*"
             ],
-            "default": "1.26.*"
+            "default": "1.24.*"
         }
     ],
     "powershellModules": [
         { "name": "DockerMsftProvider" },
         { "name": "MarkdownPS" },
         { "name": "Pester", "versions": [ "5.9.0"] },
-        { "name": "PowerShellGet", "versions": [ "2.2.5" ] },
+        { "name": "PowerShellGet" },
         { "name": "PSScriptAnalyzer" },
         { "name": "PSWindowsUpdate" },
         { "name": "SqlServer" },
         { "name": "VSSetup" },
         { "name": "Microsoft.Graph" },
-        { "name": "AWSPowershell", "versions": [ "5.0.343" ] }
+        { "name": "AWSPowershell" }
     ],
     "azureModules": [
         {
@@ -80,8 +85,15 @@
     ],
     "java": {
         "default": "17",
-        "versions": [ "8", "11", "17", "21", "25"],
-        "install_script": "../scripts/build/Install-JavaTools.ps1"
+        "versions": [
+            "8",
+            "11",
+            "17",
+            "21",
+            "25"
+        ],
+        "install_script": "../scripts/build/Install-JavaTools.ps1",
+        "install_order": 14
     },
     "android": {
         "commandline_tools_url": "https://dl.google.com/android/repository/commandlinetools-win-13114758_latest.zip",
@@ -102,20 +114,25 @@
         "ndk": {
             "default": "27",
             "versions": [
-                "27", "29", "30"
+                "27",
+                "29",
+                "30"
             ]
         },
-        "install_script": "../scripts/build/Install-AndroidSDK.ps1"
+        "install_script": "../scripts/build/Install-AndroidSDK.ps1",
+        "install_order": 15
     },
     "mingw": {
         "version": "15.*",
         "runtime": "ucrt",
-        "install_script": "../scripts/build/Install-Mingw64.ps1"
+        "install_script": "../scripts/build/Install-Mingw64.ps1",
+        "install_order": 39
     },
     "MsysPackages": {
         "msys2": [],
         "mingw": [],
-        "install_script": "../scripts/build/Install-Msys2.ps1"
+        "install_script": "../scripts/build/Install-Msys2.ps1",
+        "install_order": 30
     },
     "windowsFeatures": [
         { "name": "Containers" },
@@ -175,7 +192,6 @@
             "Microsoft.VisualStudio.Component.VC.ATL.ARM64.Spectre",
             "Microsoft.VisualStudio.Component.VC.ASAN",
             "Microsoft.VisualStudio.Component.VC.14.44.17.14.x86.x64",
-            "Microsoft.VisualStudio.Component.VC.14.44.17.14.ARM64",
             "Microsoft.VisualStudio.Component.Windows11SDK.26100",
             "Microsoft.VisualStudio.Component.Workflow",
             "Microsoft.VisualStudio.ComponentGroup.NativeDesktop.Llvm.Clang",
@@ -215,7 +231,15 @@
         "components": {
             "docker": "29.7.2",
             "compose": "2.40.3"
-        }
+        },
+        "install_script": [
+            "../scripts/build/Install-Docker.ps1",
+            "../scripts/build/Install-DockerWinCred.ps1",
+            "../scripts/build/Install-DockerCompose.ps1"
+        ]
+    },
+    "webPlatformInstaller": {
+        "install_script": "../scripts/build/Install-WebPlatformInstaller.ps1"
     },
     "pipx": [
         {
@@ -225,7 +249,8 @@
     ],
     "selenium": {
         "version": "4",
-        "install_script": "../scripts/build/Install-Selenium.ps1"
+        "install_script": "../scripts/build/Install-Selenium.ps1",
+        "install_order": 26
     },
     "npm": {
         "global_packages": [
@@ -250,15 +275,19 @@
     "dotnet": {
         "versions": [
             "8.0",
-            "9.0",
             "10.0",
             "11.0"
         ],
         "tools": [
-            { "name": "nbgv", "test": "nbgv --version", "getversion": "nbgv --version" }
+            {
+                "name": "nbgv",
+                "test": "nbgv --version",
+                "getversion": "nbgv --version"
+            }
         ],
         "warmup": false,
-        "install_script": "../scripts/build/Install-DotnetSDK.ps1"
+        "install_script": "../scripts/build/Install-DotnetSDK.ps1",
+        "install_order": 38
     },
     "choco": {
         "common_packages": [
@@ -290,33 +319,174 @@
         ]
     },
     "node": {
-        "default": "22.*"
+        "default": "22.*",
+        "install_script": "../scripts/build/Install-NodeJS.ps1",
+        "install_order": 10,
+        "install_after_toolcache": true
     },
     "maven": {
         "version": "3.9"
     },
     "mysql": {
-        "version": "8.4"
+        "version": "8.4",
+        "install_script": "../scripts/build/Install-MysqlCli.ps1",
+        "install_order": 35
     },
     "mongodb": {
-        "version": "7.0"
+        "version": "7.0",
+        "install_script": "../scripts/build/Install-MongoDB.ps1",
+        "install_order": 47
     },
     "llvm": {
-        "version": "20"
+        "version": "20",
+        "install_script": "../scripts/build/Install-LLVM.ps1",
+        "install_order": 10
     },
     "php": {
-        "version": "8.5"
+        "version": "8.5",
+        "install_script": "../scripts/build/Install-PHP.ps1",
+        "install_order": 20
     },
     "postgresql": {
-        "version": "17"
+        "version": "17",
+        "install_script": "../scripts/build/Install-PostgreSQL.ps1",
+        "install_order": 49
     },
     "kotlin": {
-        "version": "latest"
+        "version": "latest",
+        "install_script": "../scripts/build/Install-Kotlin.ps1",
+        "install_order": 51
     },
     "openssl": {
-        "version": "3.*"
+        "version": "3.*",
+        "install_script": "../scripts/build/Install-OpenSSL.ps1",
+        "install_order": 52
     },
     "pwsh": {
-        "version": "7.6"
+        "version": "7.6",
+        "install_script": "../scripts/build/Install-PowershellCore.ps1",
+        "install_order": 15
+    },
+    "actionsCache": {
+        "install_script": "../scripts/build/Install-ActionsCache.ps1",
+        "install_order": 30,
+        "install_after_toolcache": true
+    },
+    "ruby": {
+        "install_script": "../scripts/build/Install-Ruby.ps1",
+        "install_order": 12
+    },
+    "pypy": {
+        "install_script": "../scripts/build/Install-PyPy.ps1",
+        "install_order": 13
+    },
+    "azurePowerShell": {
+        "install_script": "../scripts/build/Install-PowershellAzModules.ps1",
+        "install_order": 16,
+        "install_after_toolcache": true
+    },
+    "pipxInstaller": {
+        "install_script": "../scripts/build/Install-Pipx.ps1",
+        "install_order": 20,
+        "install_after_toolcache": true
+    },
+    "github-cli": {
+        "install_script": "../scripts/build/Install-GitHub-CLI.ps1",
+        "install_order": 19
+    },
+    "rust": {
+        "install_script": "../scripts/build/Install-Rust.ps1",
+        "install_order": 21
+    },
+    "sbt": {
+        "install_script": "../scripts/build/Install-Sbt.ps1",
+        "install_order": 22
+    },
+    "chrome": {
+        "install_script": "../scripts/build/Install-Chrome.ps1",
+        "install_order": 23
+    },
+    "edgeDriver": {
+        "install_script": "../scripts/build/Install-EdgeDriver.ps1",
+        "install_order": 24
+    },
+    "firefox": {
+        "install_script": "../scripts/build/Install-Firefox.ps1",
+        "install_order": 25
+    },
+    "ieWebDriver": {
+        "install_script": "../scripts/build/Install-IEWebDriver.ps1",
+        "install_order": 27
+    },
+    "apache": {
+        "install_script": "../scripts/build/Install-Apache.ps1",
+        "install_order": 28
+    },
+    "nginx": {
+        "install_script": "../scripts/build/Install-Nginx.ps1",
+        "install_order": 29
+    },
+    "winAppDriver": {
+        "install_script": "../scripts/build/Install-WinAppDriver.ps1",
+        "install_order": 31
+    },
+    "r": {
+        "install_script": "../scripts/build/Install-R.ps1",
+        "install_order": 32
+    },
+    "aws": {
+        "install_script": "../scripts/build/Install-AWSTools.ps1",
+        "install_order": 33
+    },
+    "dacfx": {
+        "install_script": "../scripts/build/Install-DACFx.ps1",
+        "install_order": 34
+    },
+    "sqlPowerShell": {
+        "install_script": "../scripts/build/Install-SQLPowerShellTools.ps1",
+        "install_order": 36
+    },
+    "sqlOledbDriver": {
+        "install_script": "../scripts/build/Install-SQLOLEDBDriver.ps1",
+        "install_order": 37
+    },
+    "haskell": {
+        "install_script": "../scripts/build/Install-Haskell.ps1",
+        "install_order": 40
+    },
+    "stack": {
+        "install_script": "../scripts/build/Install-Stack.ps1",
+        "install_order": 41
+    },
+    "miniconda": {
+        "install_script": "../scripts/build/Install-Miniconda.ps1",
+        "install_order": 50,
+        "install_after_toolcache": true
+    },
+    "cosmosDbEmulator": {
+        "install_script": "../scripts/build/Install-AzureCosmosDbEmulator.ps1",
+        "install_order": 43
+    },
+    "zstd": {
+        "install_script": "../scripts/build/Install-Zstd.ps1",
+        "install_order": 44
+    },
+    "vcpkg": {
+        "install_script": "../scripts/build/Install-Vcpkg.ps1",
+        "install_order": 45
+    },
+    "bazel": {
+        "install_script": "../scripts/build/Install-Bazel.ps1",
+        "install_order": 46
+    },
+    "codeql": {
+        "install_script": "../scripts/build/Install-CodeQLBundle.ps1",
+        "install_order": 40,
+        "install_after_toolcache": true
+    },
+    "toolsetEnvironment": {
+        "install_script": "../scripts/build/Configure-Toolset.ps1",
+        "install_order": 0,
+        "install_after_toolcache": true
     }
 }

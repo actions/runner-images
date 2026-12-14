@@ -139,9 +139,9 @@ variable "skip_create_build_key_vault" {  // Windows only; declared so the share
   type    = bool
   default = true
 }
-variable "winrm_username" { // The username used to connect to the VM via WinRM
-  type    = string          // Also applies to the username used to create the VM
-  default = "packer"
+variable "winrm_username" {         // The username used to connect to the VM via WinRM
+    type    = string                // Also applies to the username used to create the VM
+    default = "packer"
 }
 
 // Image related variables

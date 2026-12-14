@@ -1,4 +1,7 @@
 {
+    "git": {
+        "install_script": "../scripts/build/install-git.sh"
+    },
     "toolcache": [
         {
             "name": "Python",
@@ -195,6 +198,7 @@
     "brew": [
     ],
     "docker": {
+        "install_script": "../scripts/build/install-docker.sh",
         "components": [
             {
                 "package": "containerd.io",
@@ -225,14 +229,14 @@
     "pipx": {
         "install_script": "../scripts/build/install-pipx-packages.sh",
         "packages": [
-            {
-                "package": "yamllint",
-                "cmd": "yamllint"
-            },
-            {
-                "package": "ansible-core",
-                "cmd": "ansible"
-            }
+        {
+            "package": "yamllint",
+            "cmd": "yamllint"
+        },
+        {
+            "package": "ansible-core",
+            "cmd": "ansible"
+        }
         ]
     },
     "dotnet": {
@@ -394,14 +398,14 @@
     },
     "node_modules": {
         "packages": [
-            {
-                "name": "n",
-                "command": "n"
-            },
-            {
-                "name": "yarn",
-                "command": "yarn"
-            }
+        {
+            "name": "n",
+            "command": "n"
+        },
+        {
+            "name": "yarn",
+            "command": "yarn"
+        }
         ]
     },
     "postgresql": {
