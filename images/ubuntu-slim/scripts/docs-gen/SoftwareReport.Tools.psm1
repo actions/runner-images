@@ -88,6 +88,12 @@ function Get-DockerClientVersion {
     return $dockerClientVersion
 }
 
+function Get-DockerServerVersion {
+    # The daemon is not running while the report is generated, so read the version from the binary
+    $dockerServerVersion = dockerd --version | Get-StringPart -Part 2 | Get-StringPart -Part 0 -Delimiter ","
+    return $dockerServerVersion
+}
+
 function Get-DockerBuildxVersion {
     $buildxVersion = docker buildx version  | Get-StringPart -Part 1 | Get-StringPart -Part 0 -Delimiter "v"
     return $buildxVersion
