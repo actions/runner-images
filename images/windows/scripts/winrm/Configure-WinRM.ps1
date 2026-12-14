@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
 Enable-PSRemoting -Force -SkipNetworkProfileCheck
+Set-Item -Path WSMan:\localhost\Service\Auth\Basic -Value $true
 
 $cert = New-SelfSignedCertificate -DnsName $env:COMPUTERNAME `
     -CertStoreLocation Cert:\LocalMachine\My `
