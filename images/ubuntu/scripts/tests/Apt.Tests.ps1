@@ -48,6 +48,12 @@ Describe "Apt acquire configuration" {
         (Get-CommandResult "apt-config dump APT::Acquire::Retries").Output | Should -BeNullOrEmpty
     }
 
+    # Prevent Ubuntu 26.04 x64 from silently enabling amd64v3 package selection.
+    # https://github.com/actions/runner-images/issues/15409
+    It "APT architecture variants are empty" -Skip:(-not (Test-IsUbuntu26-X64)) {
+        (Get-CommandResult "apt-config dump APT::Architecture-Variants").Output | Should -Not -Match "amd64v3"
+    }
+
     It "Apt sources resolve through the mirror list" -Skip:$usesPortsArchive {
         $sourcesFile = if (Test-IsUbuntu22) { "/etc/apt/sources.list" } else { "/etc/apt/sources.list.d/ubuntu.sources" }
         Get-Content $sourcesFile -Raw | Should -Match ([regex]::Escape("mirror+file:/etc/apt/apt-mirrors.txt"))
