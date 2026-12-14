@@ -69,7 +69,8 @@
         "default": "17",
         "versions": [ "8", "11", "17", "21", "25"],
         "maven": "3",
-        "install_script": "../scripts/build/install-java-tools.sh"
+        "install_script": "../scripts/build/install-java-tools.sh",
+        "install_order": 4
     },
     "kotlin": {
         "version": "latest"
@@ -95,7 +96,8 @@
                 "27", "29", "30"
             ]
         },
-        "install_script": "../scripts/build/install-android-sdk.sh"
+        "install_script": "../scripts/build/install-android-sdk.sh",
+        "install_order": 5
     },
     "powershellModules": [
         {"name": "Microsoft.Graph"},
@@ -250,7 +252,8 @@
             "18"
         ],
         "default_version": "18",
-        "install_script": "../scripts/build/install-clang.sh"
+        "install_script": "../scripts/build/install-clang.sh",
+        "install_order": 1
     },
     "gcc": {
         "versions": [
@@ -258,7 +261,8 @@
             "g++-13",
             "g++-14"
         ],
-        "install_script": "../scripts/build/install-gcc-compilers.sh"
+        "install_script": "../scripts/build/install-gcc-compilers.sh",
+        "install_order": 2
     },
     "gfortran": {
         "versions": [
@@ -266,13 +270,15 @@
             "gfortran-13",
             "gfortran-14"
         ],
-        "install_script": "../scripts/build/install-gfortran.sh"
+        "install_script": "../scripts/build/install-gfortran.sh",
+        "install_order": 3
     },
     "php": {
         "versions": [
             "8.3"
         ],
-        "install_script": "../scripts/build/install-php.sh"
+        "install_script": "../scripts/build/install-php.sh",
+        "install_order": 10
     },
     "rubygems": [
         {"name": "multi_json"},
@@ -284,19 +290,23 @@
     },
     "node": {
         "default": "22",
-        "install_script": "../scripts/build/install-nodejs.sh"
+        "install_script": "../scripts/build/install-nodejs.sh",
+        "install_order": 9
     },
     "nvm": {
         "install_script": "../scripts/build/install-nvm.sh"
     },
     "python": {
-        "install_script": "../scripts/build/install-python.sh"
+        "install_script": "../scripts/build/install-python.sh",
+        "install_order": 6
     },
     "pypy": {
-        "install_script": "../scripts/build/install-pypy.sh"
+        "install_script": "../scripts/build/install-pypy.sh",
+        "install_order": 7
     },
     "ruby": {
-        "install_script": "../scripts/build/install-ruby.sh"
+        "install_script": "../scripts/build/install-ruby.sh",
+        "install_order": 8
     },
     "swift": {
         "install_script": "../scripts/build/install-swift.sh"
@@ -314,7 +324,8 @@
         "install_script": "../scripts/build/install-bazel.sh"
     },
     "rust": {
-        "install_script": "../scripts/build/install-rust.sh"
+        "install_script": "../scripts/build/install-rust.sh",
+        "install_order": 11
     },
     "google-cloud-cli": {
         "install_script": "../scripts/build/install-google-cloud-cli.sh"
@@ -380,7 +391,8 @@
         "install_script": "../scripts/build/install-zstd.sh"
     },
     "ninja": {
-        "install_script": "../scripts/build/install-ninja.sh"
+        "install_script": "../scripts/build/install-ninja.sh",
+        "install_order": 12
     },
     "codeql-bundle": {
         "install_script": "../scripts/build/install-codeql-bundle.sh"
@@ -444,7 +456,8 @@
             "link": "https://github.com/actions/runner-images/issues/11926",
             "review-at": "2027-03-01"
         }
-        "install_script": "../scripts/build/install-cmake.sh"
+        "install_script": "../scripts/build/install-cmake.sh",
+        "install_order": 0
     },
     "pwsh": {
         "version": "7.6"
