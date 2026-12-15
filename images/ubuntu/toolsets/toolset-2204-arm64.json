@@ -68,6 +68,14 @@
         "versions": [ "8", "11", "17", "21", "25"],
         "maven": "3.9.12"
     },
+    "kotlin": {
+        "version": "2.4.21",
+        "pinnedDetails": {
+            "reason": "Kotlin 2.5.0 and later fail to run on JDK below 17, and the default Java on this image is 11",
+            "link": "https://github.com/actions/runner-images/pull/15451",
+            "review-at": "2027-03-01"
+        }
+    },
     "android": {
         "cmdline-tools": "commandlinetools-linux-9477386_latest.zip",
         "platform_min_version": "34",
