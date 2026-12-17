@@ -4,7 +4,8 @@ function ConvertFrom-JavaFullVersion {
         [string] $Output
     )
 
-    if ($Output -notmatch '^openjdk full version "([0-9][0-9A-Za-z._+-]*)"$') {
+    # Java may print extra lines (e.g. "Picked up JAVA_TOOL_OPTIONS") around the version line
+    if ($Output -notmatch '(?m)^\s*openjdk full version "([0-9][0-9A-Za-z._+-]*)"\s*$') {
         throw "Unable to parse Java full version: $Output"
     }
 
@@ -21,22 +22,23 @@ function Get-InstalledJavaVersion {
         [string] $JavaHome
     )
 
-    $isWindows = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
+    $onWindows = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
     $java = Join-Path $JavaHome "bin/java"
-    if ($isWindows) {
+    if ($onWindows) {
         $java += ".exe"
     }
     if (-not (Test-Path $java -PathType Leaf)) {
         throw "Java executable not found: $java"
     }
 
-    if ($isWindows) {
+    if ($onWindows) {
         $output = & $env:comspec /c "`"$java`" -fullversion 2>&1"
     } else {
         $output = & $java -fullversion 2>&1
     }
+    $outputText = ($output | ForEach-Object { "$_" }) -join "`n"
     if ($LASTEXITCODE -ne 0) {
-        throw "Failed to get Java version from ${java}: $output (exit code $LASTEXITCODE)"
+        throw "Failed to get Java version from ${java}: $outputText (exit code $LASTEXITCODE)"
     }
-    return ConvertFrom-JavaFullVersion -Output "$output"
+    return ConvertFrom-JavaFullVersion -Output $outputText
 }

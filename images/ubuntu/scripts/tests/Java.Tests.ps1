@@ -42,7 +42,7 @@ Describe "Java" {
         $javaHome = [System.Environment]::GetEnvironmentVariable($variable)
         $output = & (Join-Path $javaHome "bin/java") -fullversion 2>&1
         $LASTEXITCODE | Should -Be 0
-        $match = [regex]::Match("$output", '^openjdk full version "([^"]+)"$')
+        $match = [regex]::Match("$output", 'openjdk full version "([^"]+)"')
         $match.Success | Should -BeTrue
         $expected = $match.Groups[1].Value -replace '-LTS$', ''
         if ($expected -match '^1\.8\.0_(\d+)-b(\d+)$') {
