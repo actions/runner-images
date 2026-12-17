@@ -62,6 +62,11 @@ Describe "Rust" {
         It "Cargo outdated" {
             "cargo outdated --version" | Should -ReturnZeroExitCode
         }
+
+        It "cargo tools are registered in cargo" {
+            $installedTools = (cargo install --list) -join "`n"
+            "bindgen-cli", "cbindgen", "cargo-audit", "cargo-outdated" | ForEach-Object { $installedTools | Should -Match "(?m)^$_ v" }
+        }
     }
 }
 
