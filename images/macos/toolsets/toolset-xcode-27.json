@@ -4,14 +4,6 @@
         "arm64": {
             "versions": [
                 {
-                    "link": "27.3_Release_Candidate",
-                    "filename": "Xcode_27.3_Release_Candidate",
-                    "version": "27.3+27C47",
-                    "symlinks": ["27.3"],
-                    "sha256": "7307a3ab8971f034b243b66acec488dfa7d783c64338aed7f85bbd4236ee93b0",
-                    "install_runtimes": "none"
-                },
-                {
                     "link": "27.2",
                     "filename": "Xcode_27.2",
                     "version": "27.2+27B52",
