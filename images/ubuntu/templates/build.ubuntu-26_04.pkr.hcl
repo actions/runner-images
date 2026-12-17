@@ -246,11 +246,6 @@ build {
     inline          = ["sleep 30", "if [ -x /usr/sbin/waagent ] && [ -f /etc/waagent.conf ]; then /usr/sbin/waagent -force -deprovision+user; fi && export HISTSIZE=0 && sync"]
   }
 
-  provisioner "shell" {
-    only   = ["docker.image"]
-    script = "${path.root}/../scripts/build/configure-docker-image.sh"
-  }
-
   post-processor "manifest" {
     only   = ["docker.image"]
     output = "${path.root}/packer-manifest.json"
