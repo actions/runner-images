@@ -3,11 +3,10 @@
 | [[Windows] Visual Studio 2027 are now available; Visual Studio 2026 labels begin deprecation in December](https://github.com/actions/runner-images/issues/15373) |
 | [[Windows] D: drive will use ReFS instead of NTFS on Windows images from November 30, 2026](https://github.com/actions/runner-images/issues/15315) |
 | [[Windows 11 Arm64] Actions workspace will move to D: drive on November 30, 2026](https://github.com/actions/runner-images/issues/15314) |
-| [[Ubuntu, macOS, Windows] Go 1.24 will be removed from the tool-cache and the default Go version will be updated to 1.26 starting November 18, 2026](https://github.com/actions/runner-images/issues/15253) |
 ***
 # Windows 11 Enterprise
-- OS Version: 10.0.26200 Build 9974
-- Image Version: 20261207.238.1
+- OS Version: 10.0.26200 Build 10251
+- Image Version: 20261213.244.1
 
 ## Windows features
 
@@ -15,26 +14,26 @@
 
 ### Language and Runtime
 - Bash 5.3.20(1)-release
-- Go 1.26.11
+- Go 1.26.12
 - Julia 1.12.0
 - Kotlin 2.5.0
 - LLVM 22.1.8
-- Node 24.23.0
+- Node 24.24.0
 - Perl 5.32.1
 - PHP 8.4.28
 - Python 3.13.17
 - Ruby 3.4.13
 
 ### Package Management
-- Chocolatey 2.7.5
-- Composer 2.11.3
+- Chocolatey 2.8.0
+- Composer 2.11.4
 - Helm 4.1.4
 - NPM 11.21.3
-- NuGet 8.0.0.137
-- pip 26.3 (python 3.13)
-- Pipx 1.19.3
+- NuGet 8.0.1.101
+- pip 26.3.1 (python 3.13)
+- Pipx 1.21.3
 - RubyGems 3.6.9
-- Vcpkg (build from commit dc08455850)
+- Vcpkg (build from commit d07e37a8b5)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -63,7 +62,7 @@
 - InnoSetup 6.7.1
 - jq 1.8.2
 - Kind 0.33.0
-- Kubectl 1.37.2
+- Kubectl 1.37.4
 - Mercurial 6.3.1
 - gcc 14.2.0
 - gdb 16.2
@@ -72,7 +71,7 @@
 - NSIS 3.10
 - OpenSSL 3.6.5
 - Packer 1.16.3
-- Pulumi 3.279.0
+- Pulumi 3.280.0
 - R 4.6.2 (x86_64, emulated)
 - Stack 3.11.1
 - Swig 4.4.1
@@ -83,13 +82,13 @@
 - Ninja 1.13.2
 
 ### CLI Tools
-- Alibaba Cloud CLI 3.6.0
-- AWS CLI 2.43.3
-- AWS SAM CLI 1.174.1
+- Alibaba Cloud CLI 3.6.4
+- AWS CLI 2.43.7
+- AWS SAM CLI 1.175.0
 - AWS Session Manager CLI 1.2.896.0
-- Azure CLI 2.94.0
+- Azure CLI 2.94.1
 - Azure DevOps CLI extension 1.0.12
-- GitHub CLI 2.106.1
+- GitHub CLI 2.107.0
 
 ### Rust Tools
 - Cargo 1.100.1
@@ -106,14 +105,14 @@
 - Rustfmt 1.11.0
 
 ### Browsers and Drivers
-- Google Chrome 158.0.8127.108
-- Chrome Driver 158.0.8127.107
-- Microsoft Edge 158.0.4370.61
-- Microsoft Edge Driver 158.0.4370.61
-- Mozilla Firefox 161.0.1
+- Google Chrome 159.0.8154.59
+- Chrome Driver 159.0.8154.59
+- Microsoft Edge 159.0.4402.55
+- Microsoft Edge Driver 159.0.4402.55
+- Mozilla Firefox 162.0
 - Gecko Driver 0.37.1
 - IE Driver 4.14.0.0
-- Selenium server 4.54.0
+- Selenium server 4.55.0
 
 #### Environment variables
 | Name              | Value                              |
@@ -150,18 +149,18 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 
 #### Go
 - 1.25.14
-- 1.26.11
-- 1.27.4
+- 1.26.12
+- 1.27.5
 
 #### Node.js
-- 22.23.5
-- 24.23.0
+- 22.24.0
+- 24.24.0
 
 #### Python
 - 3.12.10
 - 3.13.17
-- 3.14.10
-- 3.15.2
+- 3.14.11
+- 3.15.3
 
 #### Ruby
 - 3.4.13
@@ -177,196 +176,197 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 | Name   | Version | ConfigFile                             | ServiceName | ServiceStatus | ListenPort |
 | ------ | ------- | -------------------------------------- | ----------- | ------------- | ---------- |
 | Apache | 2.4.55  | C:\tools\Apache24\conf\httpd.conf      | Apache      | Stopped       | 80         |
-| Nginx  | 1.31.10 | C:\tools\nginx-1.31.10\conf\nginx.conf | nginx       | Stopped       | 80         |
+| Nginx  | 1.31.11 | C:\tools\nginx-1.31.11\conf\nginx.conf | nginx       | Stopped       | 80         |
 
 ### Visual Studio Enterprise 2026
-| Name                          | Version         | Path                                                   |
-| ----------------------------- | --------------- | ------------------------------------------------------ |
-| Visual Studio Enterprise 2026 | 18.12.12412.261 | C:\Program Files\Microsoft Visual Studio\18\Enterprise |
+| Name                          | Version        | Path                                                   |
+| ----------------------------- | -------------- | ------------------------------------------------------ |
+| Visual Studio Enterprise 2026 | 18.13.12503.80 | C:\Program Files\Microsoft Visual Studio\18\Enterprise |
 
 #### Workloads, components and extensions
 | Package                                                                   | Version         |
 | ------------------------------------------------------------------------- | --------------- |
-| android                                                                   | 37.2.29.0       |
-| Component.Android.NDK.R27C                                                | 18.12.12405.243 |
-| Component.Android.SDK.MAUI                                                | 18.12.12405.243 |
-| Component.Linux.CMake                                                     | 18.12.12405.243 |
-| Component.Linux.RemoteFileExplorer                                        | 18.12.12405.243 |
-| Component.MDD.Linux                                                       | 18.12.12405.243 |
-| Component.Microsoft.NET.AppModernization                                  | 18.12.12405.243 |
-| Component.Microsoft.VisualStudio.RazorExtension                           | 18.12.12405.243 |
+| android                                                                   | 37.2.31.0       |
+| Component.Android.NDK.R27C                                                | 18.13.12501.278 |
+| Component.Android.SDK.MAUI                                                | 18.13.12501.278 |
+| Component.Linux.CMake                                                     | 18.13.12501.278 |
+| Component.Linux.RemoteFileExplorer                                        | 18.13.12501.278 |
+| Component.MDD.Linux                                                       | 18.13.12501.278 |
+| Component.Microsoft.NET.AppModernization                                  | 18.13.12501.278 |
+| Component.Microsoft.VisualStudio.RazorExtension                           | 18.13.12501.278 |
 | Component.Microsoft.VisualStudio.Tools.Applications.amd64                 | 17.1.37110.1    |
-| Component.Microsoft.VisualStudio.Web.AzureFunctions                       | 18.12.12405.243 |
-| Component.Microsoft.Web.LibraryManager                                    | 18.12.12405.243 |
-| Component.Microsoft.Windows.DriverKit                                     | 18.12.12405.243 |
-| Component.OpenJDK                                                         | 18.12.12405.243 |
-| Component.Unreal                                                          | 18.12.12405.243 |
-| Component.Unreal.Android                                                  | 18.12.12405.243 |
-| Component.Unreal.Debugger                                                 | 18.12.12405.243 |
-| Component.Unreal.Ide                                                      | 18.12.12405.243 |
-| Component.VisualStudio.GitHub.Copilot                                     | 18.12.12405.243 |
+| Component.Microsoft.VisualStudio.Web.AzureFunctions                       | 18.13.12501.278 |
+| Component.Microsoft.Web.LibraryManager                                    | 18.13.12501.278 |
+| Component.Microsoft.Windows.DriverKit                                     | 18.13.12501.278 |
+| Component.OpenJDK                                                         | 18.13.12501.278 |
+| Component.Unreal                                                          | 18.13.12501.278 |
+| Component.Unreal.Android                                                  | 18.13.12501.278 |
+| Component.Unreal.Debugger                                                 | 18.13.12501.278 |
+| Component.Unreal.Ide                                                      | 18.13.12501.278 |
+| Component.VisualStudio.GitHub.Copilot                                     | 18.13.12501.278 |
 | Component.VSInstallerProjects2022_arm64                                   | 3.0.0           |
-| ComponentGroup.Copilot.DotNet.Skills                                      | 18.12.12405.243 |
-| ComponentGroup.Microsoft.NET.AppModernization                             | 18.12.12405.243 |
+| ComponentGroup.Copilot.DotNet.Skills                                      | 18.13.12501.278 |
+| ComponentGroup.Copilot.WinForms.Skills                                    | 18.13.12501.278 |
+| ComponentGroup.Microsoft.NET.AppModernization                             | 18.13.12501.278 |
 | ios                                                                       | 27.2.11039      |
 | maccatalyst                                                               | 27.2.11039      |
-| maui.blazor                                                               | 11.0.0.9706     |
-| maui.core                                                                 | 11.0.0.9706     |
-| maui.windows                                                              | 11.0.0.9706     |
-| Microsoft.Component.ClickOnce                                             | 18.12.12405.243 |
-| Microsoft.Component.CodeAnalysis.SDK                                      | 18.12.12405.243 |
-| Microsoft.Component.MSBuild                                               | 18.12.12405.243 |
-| Microsoft.Component.NetFX.Native                                          | 18.12.12405.243 |
-| Microsoft.ComponentGroup.ClickOnce.Publish                                | 18.12.12405.243 |
-| Microsoft.Net.Component.4.6.2.TargetingPack                               | 18.12.12405.243 |
-| Microsoft.Net.Component.4.7.1.TargetingPack                               | 18.12.12405.243 |
-| Microsoft.Net.Component.4.7.2.SDK                                         | 18.12.12405.243 |
-| Microsoft.Net.Component.4.7.2.TargetingPack                               | 18.12.12405.243 |
-| Microsoft.Net.Component.4.7.TargetingPack                                 | 18.12.12405.243 |
-| Microsoft.Net.Component.4.8.1.SDK                                         | 18.12.12405.243 |
-| Microsoft.Net.Component.4.8.1.TargetingPack                               | 18.12.12405.243 |
-| Microsoft.Net.Component.4.8.SDK                                           | 18.12.12405.243 |
-| Microsoft.Net.Component.4.8.TargetingPack                                 | 18.12.12405.243 |
-| Microsoft.Net.ComponentGroup.4.8.1.DeveloperTools                         | 18.12.12405.243 |
-| Microsoft.Net.ComponentGroup.4.8.DeveloperTools                           | 18.12.12405.243 |
-| Microsoft.Net.ComponentGroup.DevelopmentPrerequisites                     | 18.12.12405.243 |
-| Microsoft.Net.ComponentGroup.TargetingPacks.Common                        | 18.12.12405.243 |
-| microsoft.net.runtime.android                                             | 11.1.26.53018   |
-| microsoft.net.runtime.android.aot                                         | 11.1.26.53018   |
-| microsoft.net.runtime.android.aot.net10                                   | 11.1.26.53018   |
-| microsoft.net.runtime.android.net10                                       | 11.1.26.53018   |
-| microsoft.net.runtime.ios                                                 | 11.1.26.53018   |
-| microsoft.net.runtime.ios.net10                                           | 11.1.26.53018   |
-| microsoft.net.runtime.maccatalyst                                         | 11.1.26.53018   |
-| microsoft.net.runtime.maccatalyst.net10                                   | 11.1.26.53018   |
-| microsoft.net.runtime.mono.tooling                                        | 11.1.26.53018   |
-| microsoft.net.runtime.mono.tooling.net10                                  | 11.1.26.53018   |
-| microsoft.net.sdk.emscripten                                              | 11.1.26.53018   |
-| Microsoft.NetCore.Component.DevelopmentTools                              | 18.12.12405.243 |
-| Microsoft.NetCore.Component.Runtime.10.0                                  | 18.12.12405.243 |
-| Microsoft.NetCore.Component.Runtime.11.0                                  | 18.12.12405.243 |
-| Microsoft.NetCore.Component.Runtime.8.0                                   | 18.12.12405.243 |
-| Microsoft.NetCore.Component.SDK                                           | 18.12.12405.243 |
-| Microsoft.NetCore.Component.Web                                           | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.AppInsights.Tools                        | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.AspNet                                   | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.AspNet45                                 | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.CoreEditor                               | 18.11.12301.404 |
-| Microsoft.VisualStudio.Component.CppBuildInsights                         | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Debugger.JustInTime                      | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.DiagnosticTools                          | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.DockerTools                              | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.DotNetModelBuilder                       | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.DslTools                                 | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.EntityFramework                          | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.FSharp                                   | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.FSharp.WebTemplates                      | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Graphics                                 | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.HLSL                                     | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.IISExpress                               | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.IntelliCode                              | 18.11.12301.404 |
-| Microsoft.VisualStudio.Component.IntelliTrace.FrontEnd                    | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.JavaScript.Diagnostics                   | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.JavaScript.TypeScript                    | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.LiveUnitTesting                          | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.ManagedDesktop.Core                      | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.ManagedDesktop.Prerequisites             | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.MSODBC.SQL                               | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.MSSQL.CMDLnUtils                         | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Node.Tools                               | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.NuGet                                    | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.NuGet.BuildTools                         | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.PortableLibrary                          | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Roslyn.Compiler                          | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Roslyn.LanguageServices                  | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.SQL.CLR                                  | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.SQL.DataSources                          | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.SQL.LocalDB.Runtime                      | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.SQL.SSDT                                 | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.TextTemplating                           | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.TypeScript.TSServer                      | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Unity                                    | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.UWP.VC.ARM64                             | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.UWP.VC.ARM64EC                           | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.14.29.16.11.ARM                       | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.14.29.16.11.ARM64                     | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.14.44.17.14.ARM64                     | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.ASAN                                  | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.ATL                                   | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.ATL.ARM64                             | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.ATL.ARM64.Spectre                     | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.ATL.Spectre                           | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.ATLMFC                                | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.ATLMFC.Spectre                        | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.CLI.Support                           | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.CMake.Project                         | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.CoreIde                               | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.DiagnosticTools                       | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.Llvm.Clang                            | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.Llvm.ClangToolset                     | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.MFC.ARM64                             | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.MFC.ARM64.Spectre                     | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.Redist.14.Latest                      | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.Redist.MSM                            | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.Runtimes.ARM64.Spectre                | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.Runtimes.ARM64EC.Spectre              | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre              | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.TestAdapterForBoostTest               | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.TestAdapterForGoogleTest              | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.Tools.ARM64                           | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.Tools.ARM64EC                         | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VC.Tools.x86.x64                         | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Vcpkg                                    | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.VSSDK                                    | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Web                                      | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.WebDeploy                                | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Windows10SDK                             | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Windows11SDK.22621                       | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Windows11SDK.26100                       | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.Windows11Sdk.WindowsPerformanceToolkit   | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.WindowsAppSdkSupport.CSharp              | 18.12.12405.243 |
-| Microsoft.VisualStudio.Component.WslDebugging                             | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.AzureFunctions                      | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.Maui.All                            | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.Maui.Android                        | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.Maui.Blazor                         | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.Maui.iOS                            | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.Maui.MacCatalyst                    | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.Maui.Shared                         | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.Maui.Windows                        | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.MSIX.Packaging                      | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.NativeDesktop.Core                  | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.NativeDesktop.Llvm.Clang            | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.UWP.NetCoreAndStandard              | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.UWP.VC.v142                         | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.VC.Tools.142.x86.x64                | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.VisualStudioExtension.Prerequisites | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.Web                                 | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.Web.CloudTools                      | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.WebToolsExtensions                  | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.WebToolsExtensions.CMake            | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.WebToolsExtensions.TemplateEngine   | 18.12.12405.243 |
-| Microsoft.VisualStudio.ComponentGroup.WindowsAppDevelopment.Prerequisites | 18.12.12405.243 |
-| Microsoft.VisualStudio.Workload.CoreEditor                                | 18.9.11915.232  |
-| Microsoft.VisualStudio.Workload.ManagedDesktop                            | 18.12.12405.243 |
-| Microsoft.VisualStudio.Workload.ManagedGame                               | 18.9.11915.232  |
-| Microsoft.VisualStudio.Workload.NativeCrossPlat                           | 18.9.11915.232  |
-| Microsoft.VisualStudio.Workload.NativeDesktop                             | 18.12.12405.243 |
-| Microsoft.VisualStudio.Workload.NativeGame                                | 18.9.11915.232  |
+| maui.blazor                                                               | 11.0.0.9829     |
+| maui.core                                                                 | 11.0.0.9829     |
+| maui.windows                                                              | 11.0.0.9829     |
+| Microsoft.Component.ClickOnce                                             | 18.13.12501.278 |
+| Microsoft.Component.CodeAnalysis.SDK                                      | 18.13.12501.278 |
+| Microsoft.Component.MSBuild                                               | 18.13.12501.278 |
+| Microsoft.Component.NetFX.Native                                          | 18.13.12501.278 |
+| Microsoft.ComponentGroup.ClickOnce.Publish                                | 18.13.12501.278 |
+| Microsoft.Net.Component.4.6.2.TargetingPack                               | 18.13.12501.278 |
+| Microsoft.Net.Component.4.7.1.TargetingPack                               | 18.13.12501.278 |
+| Microsoft.Net.Component.4.7.2.SDK                                         | 18.13.12501.278 |
+| Microsoft.Net.Component.4.7.2.TargetingPack                               | 18.13.12501.278 |
+| Microsoft.Net.Component.4.7.TargetingPack                                 | 18.13.12501.278 |
+| Microsoft.Net.Component.4.8.1.SDK                                         | 18.13.12501.278 |
+| Microsoft.Net.Component.4.8.1.TargetingPack                               | 18.13.12501.278 |
+| Microsoft.Net.Component.4.8.SDK                                           | 18.13.12501.278 |
+| Microsoft.Net.Component.4.8.TargetingPack                                 | 18.13.12501.278 |
+| Microsoft.Net.ComponentGroup.4.8.1.DeveloperTools                         | 18.13.12501.278 |
+| Microsoft.Net.ComponentGroup.4.8.DeveloperTools                           | 18.13.12501.278 |
+| Microsoft.Net.ComponentGroup.DevelopmentPrerequisites                     | 18.13.12501.278 |
+| Microsoft.Net.ComponentGroup.TargetingPacks.Common                        | 18.13.12501.278 |
+| microsoft.net.runtime.android                                             | 11.1.126.57004  |
+| microsoft.net.runtime.android.aot                                         | 11.1.126.57004  |
+| microsoft.net.runtime.android.aot.net10                                   | 11.1.126.57004  |
+| microsoft.net.runtime.android.net10                                       | 11.1.126.57004  |
+| microsoft.net.runtime.ios                                                 | 11.1.126.57004  |
+| microsoft.net.runtime.ios.net10                                           | 11.1.126.57004  |
+| microsoft.net.runtime.maccatalyst                                         | 11.1.126.57004  |
+| microsoft.net.runtime.maccatalyst.net10                                   | 11.1.126.57004  |
+| microsoft.net.runtime.mono.tooling                                        | 11.1.126.57004  |
+| microsoft.net.runtime.mono.tooling.net10                                  | 11.1.126.57004  |
+| microsoft.net.sdk.emscripten                                              | 11.1.126.57004  |
+| Microsoft.NetCore.Component.DevelopmentTools                              | 18.13.12501.278 |
+| Microsoft.NetCore.Component.Runtime.10.0                                  | 18.13.12501.278 |
+| Microsoft.NetCore.Component.Runtime.11.0                                  | 18.13.12501.278 |
+| Microsoft.NetCore.Component.Runtime.8.0                                   | 18.13.12501.278 |
+| Microsoft.NetCore.Component.SDK                                           | 18.13.12501.278 |
+| Microsoft.NetCore.Component.Web                                           | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.AppInsights.Tools                        | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.AspNet                                   | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.AspNet45                                 | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.CoreEditor                               | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.CppBuildInsights                         | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Debugger.JustInTime                      | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.DiagnosticTools                          | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.DockerTools                              | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.DotNetModelBuilder                       | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.DslTools                                 | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.EntityFramework                          | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.FSharp                                   | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.FSharp.WebTemplates                      | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Graphics                                 | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.HLSL                                     | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.IISExpress                               | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.IntelliCode                              | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.IntelliTrace.FrontEnd                    | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.JavaScript.Diagnostics                   | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.JavaScript.TypeScript                    | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.LiveUnitTesting                          | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.ManagedDesktop.Core                      | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.ManagedDesktop.Prerequisites             | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.MSODBC.SQL                               | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.MSSQL.CMDLnUtils                         | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Node.Tools                               | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.NuGet                                    | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.NuGet.BuildTools                         | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.PortableLibrary                          | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Roslyn.Compiler                          | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Roslyn.LanguageServices                  | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.SQL.CLR                                  | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.SQL.DataSources                          | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.SQL.LocalDB.Runtime                      | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.SQL.SSDT                                 | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.TextTemplating                           | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.TypeScript.TSServer                      | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Unity                                    | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.UWP.VC.ARM64                             | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.UWP.VC.ARM64EC                           | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.14.29.16.11.ARM                       | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.14.29.16.11.ARM64                     | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.14.44.17.14.ARM64                     | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.ASAN                                  | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.ATL                                   | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.ATL.ARM64                             | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.ATL.ARM64.Spectre                     | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.ATL.Spectre                           | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.ATLMFC                                | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.ATLMFC.Spectre                        | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.CLI.Support                           | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.CMake.Project                         | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.CoreIde                               | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.DiagnosticTools                       | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.Llvm.Clang                            | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.Llvm.ClangToolset                     | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.MFC.ARM64                             | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.MFC.ARM64.Spectre                     | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.Redist.14.Latest                      | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.Redist.MSM                            | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.Runtimes.ARM64.Spectre                | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.Runtimes.ARM64EC.Spectre              | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre              | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.TestAdapterForBoostTest               | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.TestAdapterForGoogleTest              | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.Tools.ARM64                           | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.Tools.ARM64EC                         | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VC.Tools.x86.x64                         | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Vcpkg                                    | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.VSSDK                                    | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Web                                      | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.WebDeploy                                | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Windows10SDK                             | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Windows11SDK.22621                       | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Windows11SDK.26100                       | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.Windows11Sdk.WindowsPerformanceToolkit   | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.WindowsAppSdkSupport.CSharp              | 18.13.12501.278 |
+| Microsoft.VisualStudio.Component.WslDebugging                             | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.AzureFunctions                      | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.Maui.All                            | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.Maui.Android                        | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.Maui.Blazor                         | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.Maui.iOS                            | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.Maui.MacCatalyst                    | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.Maui.Shared                         | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.Maui.Windows                        | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.MSIX.Packaging                      | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.NativeDesktop.Core                  | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.NativeDesktop.Llvm.Clang            | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.UWP.NetCoreAndStandard              | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.UWP.VC.v142                         | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.VC.Tools.142.x86.x64                | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.VisualStudioExtension.Prerequisites | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.Web                                 | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.Web.CloudTools                      | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.WebToolsExtensions                  | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.WebToolsExtensions.CMake            | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.WebToolsExtensions.TemplateEngine   | 18.13.12501.278 |
+| Microsoft.VisualStudio.ComponentGroup.WindowsAppDevelopment.Prerequisites | 18.13.12501.278 |
+| Microsoft.VisualStudio.Workload.CoreEditor                                | 18.13.12501.278 |
+| Microsoft.VisualStudio.Workload.ManagedDesktop                            | 18.13.12501.278 |
+| Microsoft.VisualStudio.Workload.ManagedGame                               | 18.13.12501.278 |
+| Microsoft.VisualStudio.Workload.NativeCrossPlat                           | 18.13.12501.278 |
+| Microsoft.VisualStudio.Workload.NativeDesktop                             | 18.13.12501.278 |
+| Microsoft.VisualStudio.Workload.NativeGame                                | 18.13.12501.278 |
 | Microsoft.VisualStudio.Workload.NetCrossPlat                              | 18.9.11915.232  |
-| Microsoft.VisualStudio.Workload.NetWeb                                    | 18.12.12405.243 |
-| Microsoft.VisualStudio.Workload.Node                                      | 18.12.12405.243 |
+| Microsoft.VisualStudio.Workload.NetWeb                                    | 18.13.12501.278 |
+| Microsoft.VisualStudio.Workload.Node                                      | 18.13.12501.278 |
 | Microsoft.VisualStudio.Workload.Universal                                 | 18.9.11915.232  |
 | Microsoft.VisualStudio.Workload.VisualStudioExtension                     | 18.9.11915.232  |
-| runtimes.ios                                                              | 11.1.26.53018   |
-| runtimes.ios.net10                                                        | 11.1.26.53018   |
-| runtimes.maccatalyst                                                      | 11.1.26.53018   |
-| runtimes.maccatalyst.net10                                                | 11.1.26.53018   |
-| wasm.tools                                                                | 11.1.26.53018   |
+| runtimes.ios                                                              | 11.1.126.57004  |
+| runtimes.ios.net10                                                        | 11.1.126.57004  |
+| runtimes.maccatalyst                                                      | 11.1.126.57004  |
+| runtimes.maccatalyst.net10                                                | 11.1.126.57004  |
+| wasm.tools                                                                | 11.1.126.57004  |
 | SSIS.MicrosoftDataToolsIntegrationServices                                | 2.2             |
 | VisualStudioClient.MicrosoftVisualStudio2022InstallerProjectsArm64        | 3.0.0           |
 | Windows Driver Kit                                                        | 10.1.26100.6584 |
-| Windows Driver Kit Visual Studio Extension                                | 10.0.26586.0    |
+| Windows Driver Kit Visual Studio Extension                                | 10.0.28000.2    |
 | Windows Software Development Kit                                          | 10.1.26100.9457 |
 
 #### Microsoft Visual C++
@@ -383,15 +383,15 @@ Note: MSYS2 is pre-installed on image but not added to PATH.
 - 10.0.26100.0
 
 ### .NET Core Tools
-- .NET Core SDK: 8.0.134, 8.0.206, 8.0.319, 8.0.428, 9.0.124, 9.0.205, 9.0.321, 10.0.115, 10.0.204, 10.0.303, 10.0.404, 11.0.100
+- .NET Core SDK: 8.0.134, 8.0.206, 8.0.319, 8.0.428, 9.0.124, 9.0.205, 9.0.321, 10.0.116, 10.0.204, 10.0.303, 10.0.405, 11.0.101
 - .NET Framework: 4.7.2, 4.8, 4.8.1
-- Microsoft.AspNetCore.App: 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.15, 11.0.0
-- Microsoft.NETCore.App: 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.15, 11.0.0
-- Microsoft.WindowsDesktop.App: 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.15, 11.0.0
+- Microsoft.AspNetCore.App: 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.16, 11.0.1
+- Microsoft.NETCore.App: 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.16, 11.0.1
+- Microsoft.WindowsDesktop.App: 8.0.6, 8.0.22, 8.0.34, 9.0.6, 9.0.23, 10.0.8, 10.0.11, 10.0.16, 11.0.1
 - nbgv 3.10.94+dea9a6c17c
 
 ### PowerShell Tools
-- PowerShell 7.6.10
+- PowerShell 7.6.11
 
 #### Powershell Modules
 - Az: 15.6.1
