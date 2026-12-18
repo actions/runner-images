@@ -1,8 +1,15 @@
+locals {
+  ubuntu26_shell_command = var.cloud_provider == "docker" ? "{{ .Vars }} bash ${var.helper_script_folder}/run-docker-provisioner.sh ${var.install_user} bash -e {{ .Path }}" : "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+  ubuntu26_pwsh_command  = var.cloud_provider == "docker" ? "{{ .Vars }} bash ${var.helper_script_folder}/run-docker-provisioner.sh ${var.install_user} pwsh -File {{ .Path }}" : "sudo sh -c '{{ .Vars }} pwsh -f {{ .Path }}'"
+}
+
 build {
-  sources = var.cloud_provider == "aws" ? ["source.amazon-ebs.image"] : ["source.azure-arm.image"]
+  # For Docker, ADC stages this build with the shared variables and its own source.
+  sources = var.cloud_provider == "docker" ? ["source.docker.image"] : var.cloud_provider == "aws" ? ["source.amazon-ebs.image"] : ["source.azure-arm.image"]
   name    = "ubuntu-26_04"
 
   provisioner "shell" {
+    except          = ["docker.image"]
     execute_command = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
     inline          = ["mkdir ${var.image_folder}", "chmod 777 ${var.image_folder}"]
   }
@@ -13,13 +20,14 @@ build {
   }
 
   provisioner "shell" {
+    except          = ["docker.image"]
     execute_command = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
     script          = "${path.root}/../scripts/build/configure-apt-mock.sh"
   }
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}", "DEBIAN_FRONTEND=noninteractive", "APT_SNAPSHOT_TIMESTAMP=${var.apt_snapshot_timestamp}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = local.ubuntu26_shell_command
     scripts = [
       "${path.root}/../scripts/build/install-ms-repos.sh",
       "${path.root}/../scripts/build/configure-apt-sources.sh",
@@ -28,7 +36,7 @@ build {
   }
 
   provisioner "shell" {
-    execute_command = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command = local.ubuntu26_shell_command
     script          = "${path.root}/../scripts/build/configure-limits.sh"
   }
 
@@ -66,37 +74,37 @@ build {
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}", "IMAGE_VERSION=${var.image_version}", "IMAGEDATA_FILE=${var.imagedata_file}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = local.ubuntu26_shell_command
     scripts          = ["${path.root}/../scripts/build/configure-image-data.sh"]
   }
 
   provisioner "shell" {
     environment_vars = ["IMAGE_VERSION=${var.image_version}", "IMAGE_OS=${var.image_os}", "HELPER_SCRIPTS=${var.helper_script_folder}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = local.ubuntu26_shell_command
     scripts          = ["${path.root}/../scripts/build/configure-environment.sh"]
   }
 
   provisioner "shell" {
     environment_vars = ["DEBIAN_FRONTEND=noninteractive", "HELPER_SCRIPTS=${var.helper_script_folder}", "INSTALLER_SCRIPT_FOLDER=${var.installer_script_folder}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = local.ubuntu26_shell_command
     scripts          = ["${path.root}/../scripts/build/install-apt-vital.sh"]
   }
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}", "INSTALLER_SCRIPT_FOLDER=${var.installer_script_folder}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = local.ubuntu26_shell_command
     scripts          = ["${path.root}/../scripts/build/install-powershell.sh"]
   }
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}", "INSTALLER_SCRIPT_FOLDER=${var.installer_script_folder}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} pwsh -f {{ .Path }}'"
+    execute_command  = local.ubuntu26_pwsh_command
     scripts          = ["${path.root}/../scripts/build/Install-PowerShellModules.ps1", "${path.root}/../scripts/build/Install-PowerShellAzModules.ps1"]
   }
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}", "INSTALLER_SCRIPT_FOLDER=${var.installer_script_folder}", "DEBIAN_FRONTEND=noninteractive"]
-    execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = local.ubuntu26_shell_command
     scripts = [
       "${path.root}/../scripts/build/install-actions-cache.sh",
       "${path.root}/../scripts/build/install-apt-common.sh",
@@ -151,46 +159,48 @@ build {
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}", "INSTALLER_SCRIPT_FOLDER=${var.installer_script_folder}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = local.ubuntu26_shell_command
     scripts          = ["${path.root}/../scripts/build/install-docker.sh"]
   }
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}", "INSTALLER_SCRIPT_FOLDER=${var.installer_script_folder}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} pwsh -f {{ .Path }}'"
+    execute_command  = local.ubuntu26_pwsh_command
     scripts          = ["${path.root}/../scripts/build/Install-Toolset.ps1", "${path.root}/../scripts/build/Configure-Toolset.ps1"]
   }
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}", "INSTALLER_SCRIPT_FOLDER=${var.installer_script_folder}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = local.ubuntu26_shell_command
     scripts          = ["${path.root}/../scripts/build/install-pipx-packages.sh"]
   }
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}", "DEBIAN_FRONTEND=noninteractive", "INSTALLER_SCRIPT_FOLDER=${var.installer_script_folder}"]
-    execute_command  = "/bin/sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = var.cloud_provider == "docker" ? "sudo --user ${var.install_user} --set-home sh -c '{{ .Vars }} NONINTERACTIVE=1 bash -e -s' < {{ .Path }}" : "/bin/sh -c '{{ .Vars }} {{ .Path }}'"
     scripts          = ["${path.root}/../scripts/build/install-homebrew.sh"]
   }
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = local.ubuntu26_shell_command
     scripts          = ["${path.root}/../scripts/build/configure-snap.sh"]
   }
 
   provisioner "shell" {
-    execute_command = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command = local.ubuntu26_shell_command
     script          = "${path.root}/../scripts/build/list-dpkg.sh"
   }
 
   provisioner "shell" {
+    except            = ["docker.image"]
     execute_command   = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
     expect_disconnect = true
     inline            = ["echo 'Reboot VM'", "sudo reboot"]
   }
 
   provisioner "shell" {
+    except              = ["docker.image"]
     execute_command     = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
     pause_before        = "5m0s"
     scripts             = ["${path.root}/../scripts/build/cleanup.sh"]
@@ -199,6 +209,7 @@ build {
 
   provisioner "shell" {
     environment_vars = ["IMAGE_VERSION=${var.image_version}", "INSTALLER_SCRIPT_FOLDER=${var.installer_script_folder}"]
+    execute_command  = var.cloud_provider == "docker" ? local.ubuntu26_shell_command : "chmod +x {{ .Path }}; {{ .Vars }} {{ .Path }}"
     inline           = ["pwsh -File ${var.image_folder}/SoftwareReport/Generate-SoftwareReport.ps1 -OutputDirectory ${var.image_folder}", "pwsh -File ${var.image_folder}/tests/RunAll-Tests.ps1 -OutputDirectory ${var.image_folder}"]
   }
 
@@ -216,19 +227,25 @@ build {
 
   provisioner "shell" {
     environment_vars = ["HELPER_SCRIPT_FOLDER=${var.helper_script_folder}", "INSTALLER_SCRIPT_FOLDER=${var.installer_script_folder}", "IMAGE_FOLDER=${var.image_folder}"]
-    execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
+    execute_command  = local.ubuntu26_shell_command
     scripts          = ["${path.root}/../scripts/build/configure-system.sh"]
   }
 
   provisioner "shell" {
+    except           = ["docker.image"]
     environment_vars = ["HELPER_SCRIPTS=${var.helper_script_folder}"]
     execute_command  = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
     scripts          = ["${path.root}/../scripts/build/post-build-validation.sh"]
   }
 
   provisioner "shell" {
+    except          = ["docker.image"]
     execute_command = "sudo sh -c '{{ .Vars }} {{ .Path }}'"
     inline          = ["sleep 30", "if [ -x /usr/sbin/waagent ] && [ -f /etc/waagent.conf ]; then /usr/sbin/waagent -force -deprovision+user; fi && export HISTSIZE=0 && sync"]
   }
 
+  post-processor "manifest" {
+    only   = ["docker.image"]
+    output = "${path.root}/packer-manifest.json"
+  }
 }
