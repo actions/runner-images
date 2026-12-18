@@ -241,6 +241,31 @@ function Get-ToolsetContent {
     ConvertFrom-Json -InputObject $toolsetJson
 }
 
+function Resolve-MySqlVersion {
+    <#
+    .SYNOPSIS
+        Resolves the latest MySQL version from a downloads page.
+    #>
+    param(
+        [string] $Page,
+        [string] $MajorMinor,
+        [string] $Url
+    )
+
+    $versionPattern = "(?<![\d.])$([regex]::Escape($MajorMinor))\.\d+(?:\.\d+)?(?!\d|\.\d)"
+    $version = $Page `
+    | Select-String -Pattern $versionPattern -AllMatches `
+    | ForEach-Object { $_.Matches.Value } `
+    | Sort-Object { [version] $_ } -Descending -ErrorAction Stop `
+    | Select-Object -First 1
+
+    if (-not $version) {
+        throw "Unable to resolve latest MySQL $MajorMinor release from $Url"
+    }
+
+    return $version
+}
+
 function Get-TCToolPath {
     <#
     .SYNOPSIS
