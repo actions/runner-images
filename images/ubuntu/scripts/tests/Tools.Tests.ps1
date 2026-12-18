@@ -62,6 +62,12 @@ Describe "Rust" {
         It "Cargo outdated" {
             "cargo outdated --version" | Should -ReturnZeroExitCode
         }
+
+        It "cargo tools are registered in cargo" {
+            # "cargo install --list" needs write access to .crates.toml, so read the file instead
+            $installedTools = Get-Content "$env:CARGO_HOME/.crates.toml" -Raw
+            "bindgen-cli", "cbindgen", "cargo-audit", "cargo-outdated" | ForEach-Object { $installedTools | Should -Match "`"$_ \d+\.\d+\.\d+ " }
+        }
     }
 }
 
