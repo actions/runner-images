@@ -96,6 +96,12 @@ mkdir -p "$(dirname "$grub_dropin")"
 echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT rootflags=nobarrier,data=writeback,journal_async_commit,commit=30"' | tee "$grub_dropin"
 update-grub
 
+# https://github.com/actions/runner-images/issues/15509
+# The Ubuntu cloud image mounts the root filesystem with discard, which slows down bulk file
+# deletion on Azure disks. The option comes from the root entry in /etc/fstab, which
+# systemd-remount-fs applies at boot. cloud-init only rewrites the fstab entries it manages.
+sed -i -E '/^[^#[:space:]]+[[:space:]]+\/[[:space:]]+ext4[[:space:]]/ s/([[:space:],])discard,/\1/' /etc/fstab
+
 # Create symlink for tests running
 chmod +x $HELPER_SCRIPTS/invoke-tests.sh
 ln -s $HELPER_SCRIPTS/invoke-tests.sh /usr/local/bin/invoke_tests
