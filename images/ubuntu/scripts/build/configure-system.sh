@@ -49,6 +49,8 @@ if [[ "${IMAGE_BUILD_TARGET:-}" == docker ]]; then
     systemctl stop docker.socket docker.service
     systemctl stop containerd.service
     apt-get clean
+    rm -f /etc/apt/apt.conf.d/zz-snapshot
+    rm -rf /tmp/* /root/.cache
     rm /etc/sudoers.d/docker-image-builder
 
     # Docker recreates this device at runtime; ADC imports reject device nodes.

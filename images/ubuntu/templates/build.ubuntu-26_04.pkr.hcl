@@ -4,6 +4,7 @@ locals {
 }
 
 build {
+  # For Docker, ADC stages this build with the shared variables and its own source.
   sources = var.cloud_provider == "docker" ? ["source.docker.image"] : var.cloud_provider == "aws" ? ["source.amazon-ebs.image"] : ["source.azure-arm.image"]
   name    = "ubuntu-26_04"
 
