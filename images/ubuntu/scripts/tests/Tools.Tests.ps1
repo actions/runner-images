@@ -64,8 +64,9 @@ Describe "Rust" {
         }
 
         It "cargo tools are registered in cargo" {
-            $installedTools = (cargo install --list) -join "`n"
-            "bindgen-cli", "cbindgen", "cargo-audit", "cargo-outdated" | ForEach-Object { $installedTools | Should -Match "(?m)^$_ v" }
+            # "cargo install --list" needs write access to .crates.toml, so read the file instead
+            $installedTools = Get-Content "$env:CARGO_HOME/.crates.toml" -Raw
+            "bindgen-cli", "cbindgen", "cargo-audit", "cargo-outdated" | ForEach-Object { $installedTools | Should -Match "`"$_ \d+\.\d+\.\d+ " }
         }
     }
 }
