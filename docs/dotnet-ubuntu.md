@@ -18,6 +18,8 @@ These are the recommended install path and, as-such what is installed on the ima
 
 You can read the [full announcement from .NET team here](https://github.com/dotnet/core/discussions/9258). We'll briefly summarize how this change may impact users of the image.
 
+New Ubuntu 24.04 image builds no longer preinstall .NET 9 on x64 or arm64. If your workflow still needs it, use [`setup-dotnet`](https://github.com/actions/setup-dotnet) with `dotnet-version: '9.0.x'`.
+
 ### [`Feature Bands`](https://learn.microsoft.com/dotnet/core/porting/versioning-sdk-msbuild-vs)
 
 Going forward only the `1xx` feature band will be present in the image as Ubuntu only build and publish this band.
