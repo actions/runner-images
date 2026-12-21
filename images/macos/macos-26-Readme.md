@@ -2,19 +2,18 @@
 |-|
 | [[macOS] The macOS 15 Sequoia based runner images will begin deprecation on August 2 and will be fully unsupported by November 29, 2027](https://github.com/actions/runner-images/issues/15456) |
 | [[macOS] Xcode 27 is now generally available](https://github.com/actions/runner-images/issues/15397) |
-| [[Ubuntu, macOS, Windows] Go 1.24 will be removed from the tool-cache and the default Go version will be updated to 1.26 starting November 18, 2026](https://github.com/actions/runner-images/issues/15253) |
 | [[macOS] Azure DevOps macOS 14 Intel runners extended through November 23, 2026](https://github.com/actions/runner-images/issues/15226) |
 | [[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23](https://github.com/actions/runner-images/issues/13518) |
 ***
 # macOS 26
 - OS Version: macOS 26.7.3 (25G342)
 - Kernel Version: Darwin 25.6.0
-- Image Version: 20261208.0923.1
+- Image Version: 20261215.0952.1
 
 ## Installed Software
 
 ### Language and Runtime
-- .NET Core SDK: 8.0.101, 8.0.204, 8.0.303, 8.0.428, 9.0.102, 9.0.203, 9.0.321, 10.0.103, 10.0.203, 10.0.302, 10.0.404, 11.0.100
+- .NET Core SDK: 8.0.134, 8.0.206, 8.0.319, 8.0.428, 9.0.124, 9.0.205, 9.0.321, 10.0.116, 10.0.204, 10.0.303, 10.0.405, 11.0.101
 - Bash 3.2.57(1)-release
 - Clang/LLVM 21.0.0
 - Clang/LLVM (Homebrew) 20.1.8 - available on `$(brew --prefix llvm@20)/bin/clang`
@@ -32,16 +31,16 @@
 - Ruby 3.4.10
 
 ### Package Management
-- Bundler 4.1.1
+- Bundler 4.1.2
 - Carthage 0.40.0
 - CocoaPods 1.17.0
 - Composer 2.10.3
-- Homebrew 7.0.20
+- Homebrew 7.0.21
 - NPM 11.19.0
 - Pip3 26.2.1 (python 3.14)
 - Pipx 1.17.1
-- RubyGems 4.1.1
-- Vcpkg 2026 (build from commit a06f181f28)
+- RubyGems 4.1.2
+- Vcpkg 2026 (build from commit 40e3fc79b5)
 - Yarn 1.22.22
 
 ### Project Management
@@ -74,15 +73,15 @@
 - Ninja 1.13.2
 
 ### Tools
-- AWS CLI 2.43.4
+- AWS CLI 2.44.0
 - AWS SAM CLI 1.165.0
 - AWS Session Manager CLI 1.2.896.0
 - Azure CLI 2.90.0
 - Azure CLI (azure-devops) 1.0.11
 - Bicep CLI 0.49.2
 - Cmake 4.4.3
-- CodeQL Action Bundle 2.27.6
-- Fastlane 2.242.0
+- CodeQL Action Bundle 2.27.7
+- Fastlane 2.243.0
 - SwiftFormat 0.62.1
 - Xcbeautify 3.2.1
 - Xcode Command Line Tools 26.6.0.0.1781586589
@@ -94,12 +93,12 @@
 ### Browsers
 - Safari 27.2 (21625.2.8.18.4)
 - SafariDriver 27.2 (21625.2.8.18.4)
-- Google Chrome 158.0.8127.108
-- Google Chrome for Testing 158.0.8127.107
-- ChromeDriver 158.0.8127.107
-- Microsoft Edge 158.0.4370.61
-- Microsoft Edge WebDriver 158.0.4370.61
-- Mozilla Firefox 161.0.1
+- Google Chrome 159.0.8154.59
+- Google Chrome for Testing 159.0.8154.59
+- ChromeDriver 159.0.8154.59
+- Microsoft Edge 159.0.4402.55
+- Microsoft Edge WebDriver 159.0.4402.55
+- Mozilla Firefox 162.0
 - geckodriver 0.37.1
 - Selenium server 4.48.0
 
@@ -130,17 +129,17 @@
 - 3.11.9
 - 3.12.10
 - 3.13.17
-- 3.14.10
-- 3.15.2
+- 3.14.11
+- 3.15.3
 
 #### Node.js
-- 22.23.5
+- 22.24.0
 - 24.19.0
 
 #### Go
 - 1.25.14
-- 1.26.11
-- 1.27.4
+- 1.26.12
+- 1.27.5
 
 ### Rust Tools
 - Cargo 1.100.1
@@ -153,7 +152,7 @@
 - Rustfmt 1.11.0-stable
 
 ### PowerShell Tools
-- PowerShell 7.6.10
+- PowerShell 7.6.11
 
 #### PowerShell Modules
 - Az: 15.6.1
@@ -239,19 +238,19 @@
 | watchOS 26.5 | 26.5   | Apple Watch SE 3 (40mm)<br>Apple Watch SE 3 (44mm)<br>Apple Watch Series 11 (42mm)<br>Apple Watch Series 11 (46mm)<br>Apple Watch Ultra 3 (49mm)                                                                     |
 
 ### Android
-| Package Name               | Version                                                                                                                                                                                                                                                                                                                                                                          |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Android Command Line Tools | 16.0                                                                                                                                                                                                                                                                                                                                                                             |
-| Android Emulator           | 37.3.10                                                                                                                                                                                                                                                                                                                                                                          |
-| Android SDK Build-tools    | 37.0.0<br>36.0.0 36.1.0<br>35.0.0 35.0.1                                                                                                                                                                                                                                                                                                                                         |
-| Android SDK Platforms      | android-38.0-beta1 (rev 1)<br>android-37.2-beta3 (rev 3)<br>android-37.2-beta2 (rev 2)<br>android-37.2-beta1 (rev 1)<br>android-37.2 (rev 2)<br>android-37.1 (rev 1)<br>android-37.0 (rev 2)<br>android-36.1 (rev 1)<br>android-36-ext19 (rev 1)<br>android-36-ext18 (rev 1)<br>android-36 (rev 2)<br>android-35-ext15 (rev 1)<br>android-35-ext14 (rev 1)<br>android-35 (rev 2) |
-| Android SDK Platform-Tools | 37.0.3                                                                                                                                                                                                                                                                                                                                                                           |
-| Android SDK Tools          | 26.1.1                                                                                                                                                                                                                                                                                                                                                                           |
-| Android Support Repository | 47.0.0                                                                                                                                                                                                                                                                                                                                                                           |
-| CMake                      | 3.31.5<br>4.1.2                                                                                                                                                                                                                                                                                                                                                                  |
-| Google Play services       | 49                                                                                                                                                                                                                                                                                                                                                                               |
-| Google Repository          | 58                                                                                                                                                                                                                                                                                                                                                                               |
-| NDK                        | 27.3.13750724 (default)<br>28.2.13676358<br>29.0.14206865                                                                                                                                                                                                                                                                                                                        |
+| Package Name               | Version                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android Command Line Tools | 16.0                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Android Emulator           | 37.3.10                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Android SDK Build-tools    | 37.0.0<br>36.0.0 36.1.0<br>35.0.0 35.0.1                                                                                                                                                                                                                                                                                                                                                                       |
+| Android SDK Platforms      | android-38.0-beta1 (rev 1)<br>android-37.2-ext25 (rev 1)<br>android-37.2-beta3 (rev 3)<br>android-37.2-beta2 (rev 2)<br>android-37.2-beta1 (rev 1)<br>android-37.2 (rev 2)<br>android-37.1 (rev 1)<br>android-37.0 (rev 2)<br>android-36.1 (rev 1)<br>android-36-ext19 (rev 1)<br>android-36-ext18 (rev 1)<br>android-36 (rev 2)<br>android-35-ext15 (rev 1)<br>android-35-ext14 (rev 1)<br>android-35 (rev 2) |
+| Android SDK Platform-Tools | 37.0.3                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Android SDK Tools          | 26.1.1                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Android Support Repository | 47.0.0                                                                                                                                                                                                                                                                                                                                                                                                         |
+| CMake                      | 3.31.5<br>4.1.2                                                                                                                                                                                                                                                                                                                                                                                                |
+| Google Play services       | 49                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Google Repository          | 58                                                                                                                                                                                                                                                                                                                                                                                                             |
+| NDK                        | 27.3.13750724 (default)<br>28.2.13676358<br>29.0.14206865                                                                                                                                                                                                                                                                                                                                                      |
 
 #### Environment variables
 | Name                    | Value                                               |
