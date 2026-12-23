@@ -262,7 +262,7 @@ Describe "Homebrew" {
     }
 }
 
-Describe "Julia" -Skip:(-not ((Test-IsUbuntu22-X64) -or (Test-IsUbuntu24-X64))) {
+Describe "Julia" -Skip:(-not ((Test-IsUbuntu22-X64) -or (Test-IsUbuntu24-X64) -or (Test-IsUbuntu26-X64))) {
     It "julia" {
         "julia --version" | Should -ReturnZeroExitCode
     }
