@@ -37,7 +37,6 @@ Export-ModuleMember -Function @(
     'Get-GithubReleasesByVersion'
     'Resolve-GithubReleaseAssetUrl'
     'Get-ChecksumFromGithubRelease'
-    'Get-ChecksumFromGithubAsset'
     'Get-ChecksumFromUrl'
     'Test-FileChecksum'
     'Test-FileSignature'

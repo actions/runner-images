@@ -910,42 +910,6 @@ function Get-ChecksumFromGithubRelease {
     return $hash
 }
 
-function Get-ChecksumFromGithubAsset {
-    <#
-    .SYNOPSIS
-        Retrieves the SHA256 hash that GitHub calculated for a release asset.
-
-    .DESCRIPTION
-        GitHub stores a SHA256 digest for every uploaded release asset. Use this function
-        for projects that do not publish checksums themselves.
-
-    .PARAMETER Repository
-        The name of the GitHub repository in the format "owner/repo".
-
-    .PARAMETER Url
-        The download URL of the asset, as returned by Resolve-GithubReleaseAssetUrl.
-
-    .EXAMPLE
-        Get-ChecksumFromGithubAsset -Repository "MyRepo" -Url $downloadUrl
-    #>
-
-    param (
-        [Parameter(Mandatory = $true)]
-        [Alias("Repo")]
-        [string] $Repository,
-        [Parameter(Mandatory = $true)]
-        [string] $Url
-    )
-
-    $releases = Get-GithubReleasesByVersion -Repository $Repository -WithAssetsOnly
-    $asset = $releases.assets | Where-Object { $_.browser_download_url -eq $Url }
-    if ($asset.digest -notmatch "^sha256:[a-f0-9]{64}$") {
-        throw "GitHub does not provide a SHA256 digest for ${Url}"
-    }
-
-    return $asset.digest -replace "^sha256:"
-}
-
 function Get-ChecksumFromUrl {
     <#
     .SYNOPSIS

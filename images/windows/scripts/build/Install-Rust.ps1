@@ -55,14 +55,13 @@ if ($LASTEXITCODE -ne 0) {
 
 if ((Test-IsWin22-X64) -or (Test-IsWin11-Arm64)) {
     $compiledTools = @("bindgen-cli", "cbindgen")
-    $prebuiltTools = @(
-        @{ Name = "cargo-outdated"; Repository = "kbknapp/cargo-outdated"; Asset = "cargo-outdated-*-${rustArch}-pc-windows-msvc.zip" }
-    )
+    # These tools take the longest to compile, so download the prebuilt binaries
+    $prebuiltTools = @{ "cargo-outdated" = "kbknapp/cargo-outdated" }
     if (Test-IsArm64) {
         # There is no prebuilt cargo-audit for Windows Arm64
         $compiledTools += "cargo-audit"
     } else {
-        $prebuiltTools += @{ Name = "cargo-audit"; Repository = "rustsec/rustsec"; Asset = "cargo-audit-${rustArch}-pc-windows-msvc-*.zip" }
+        $prebuiltTools["cargo-audit"] = "rustsec/rustsec"
     }
 
     cargo install --locked $compiledTools
@@ -70,21 +69,20 @@ if ((Test-IsWin22-X64) -or (Test-IsWin11-Arm64)) {
         throw "Rust tools installation failed with exit code $LASTEXITCODE"
     }
 
-    foreach ($tool in $prebuiltTools) {
-        $downloadUrl = Resolve-GithubReleaseAssetUrl -Repository $tool.Repository -UrlMatchPattern $tool.Asset
-        $archivePath = Invoke-DownloadWithRetry $downloadUrl
-
-        #region Supply chain security
-        Test-FileChecksum $archivePath -ExpectedSHA256Sum (Get-ChecksumFromGithubAsset -Repository $tool.Repository -Url $downloadUrl)
-        #endregion
-
-        $extractPath = Join-Path $env:TEMP_DIR $tool.Name
-        Expand-7ZipArchive -Path $archivePath -DestinationPath $extractPath -ExtractMethod "e"
-        Copy-Item "$extractPath\$($tool.Name).exe" -Destination "$env:CARGO_HOME\bin" -ErrorAction Stop
+    foreach ($tool in $prebuiltTools.Keys) {
+        $asset = (Get-GithubReleasesByVersion -Repository $prebuiltTools[$tool] -WithAssetsOnly).assets |
+            Where-Object { $_.name -like "$tool-*$rustArch-pc-windows-msvc*.zip" } | Select-Object -First 1
+        if (-not $asset.digest) {
+            throw "No prebuilt $tool with a SHA256 digest found"
+        }
+        $archivePath = Invoke-DownloadWithRetry $asset.browser_download_url
+        Test-FileChecksum $archivePath -ExpectedSHA256Sum ($asset.digest -replace "^sha256:")
+        Expand-7ZipArchive -Path $archivePath -DestinationPath "$env:TEMP_DIR\$tool" -ExtractMethod "e"
+        Copy-Item "$env:TEMP_DIR\$tool\$tool.exe" -Destination "$env:CARGO_HOME\bin" -ErrorAction Stop
 
         # Register the tool in cargo, otherwise "cargo install" of the same tool fails because the binary already exists
-        $version = [regex]::Match((Split-Path $downloadUrl -Leaf), "\d+\.\d+\.\d+").Value
-        Add-Content "$env:CARGO_HOME\.crates.toml" "`"$($tool.Name) $version (registry+https://github.com/rust-lang/crates.io-index)`" = [`"$($tool.Name).exe`"]"
+        $version = [regex]::Match($asset.name, "\d+\.\d+\.\d+").Value
+        Add-Content "$env:CARGO_HOME\.crates.toml" "`"$tool $version (registry+https://github.com/rust-lang/crates.io-index)`" = [`"$tool.exe`"]"
     }
 
     # Cleanup Cargo crates cache
