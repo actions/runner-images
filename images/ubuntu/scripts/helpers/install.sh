@@ -214,30 +214,17 @@ get_checksum_from_github_release() {
     echo "$hash"
 }
 
-# Downloads the newest release asset matching the name pattern and verifies it with the SHA256 digest calculated by GitHub.
-# Use it for projects that do not publish checksums themselves.
+# Downloads the newest release asset matching the name pattern and verifies it with the SHA256 digest stored by GitHub
 download_github_release_asset() {
     local repo=$1
     local name_pattern=$2
     local asset
-    local digest
     local asset_path
 
     asset=$(get_github_api_json "repos/${repo}/releases?per_page=100" \
-        | jq -c --arg name "$name_pattern" '[.[] | select(.prerelease == false) | .assets[] | select(.name | test($name))][0] // empty')
-    if [[ -z "$asset" ]]; then
-        echo "Found no assets matching pattern ${name_pattern} in ${repo}" >&2
-        exit 1
-    fi
-
-    digest=$(echo "$asset" | jq -r '.digest')
-    if [[ ! "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]; then
-        echo "GitHub does not provide a SHA256 digest for ${name_pattern} in ${repo}" >&2
-        exit 1
-    fi
-
-    asset_path=$(download_with_retry "$(echo "$asset" | jq -r '.browser_download_url')") || exit 1
-    use_checksum_comparison "$asset_path" "${digest#sha256:}" >&2
+        | jq -er --arg name "$name_pattern" 'first(.[] | select(.prerelease == false) | .assets[] | select(.name | test($name))) | "\(.browser_download_url) \(.digest)"') || exit 1
+    asset_path=$(download_with_retry "${asset% *}") || exit 1
+    use_checksum_comparison "$asset_path" "${asset#* sha256:}" >&2
 
     echo "$asset_path"
 }

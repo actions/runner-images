@@ -21,30 +21,19 @@ source $CARGO_HOME/env
 rustup component add rustfmt clippy
 
 if is_ubuntu22; then
-    cargo install --locked bindgen-cli
+    cargo install --locked bindgen-cli cbindgen
 
+    # These tools take the longest to compile, so download the prebuilt binaries
     arch=$(uname -m)
-    cbindgen_asset="cbindgen-ubuntu22.04"
-    if is_arm64; then
-        cbindgen_asset="cbindgen-ubuntu22.04-aarch64"
-    fi
-
-    cbindgen_path=$(download_github_release_asset "mozilla/cbindgen" "^${cbindgen_asset}$")
-    install "$cbindgen_path" "$CARGO_HOME/bin/cbindgen"
-
-    cargo_audit_path=$(download_github_release_asset "rustsec/rustsec" "^cargo-audit-${arch}-unknown-linux-gnu-.*[.]tgz$")
-    tar -xzf "$cargo_audit_path" -C "$CARGO_HOME/bin" --strip-components=1 --no-same-owner --wildcards '*/cargo-audit'
-
-    cargo_outdated_path=$(download_github_release_asset "kbknapp/cargo-outdated" "^cargo-outdated-.*-${arch}-unknown-linux-musl[.]tar[.]gz$")
-    mkdir -p /tmp/cargo-outdated
-    tar -xzf "$cargo_outdated_path" -C /tmp/cargo-outdated
-    install "$(find /tmp/cargo-outdated -type f -name cargo-outdated)" "$CARGO_HOME/bin/cargo-outdated"
+    cargo_audit_path=$(download_github_release_asset "rustsec/rustsec" "^cargo-audit-${arch}-unknown-linux-gnu-")
+    tar -xzf "$cargo_audit_path" -C "$CARGO_HOME/bin" --no-same-owner --strip-components=1 --wildcards '*/cargo-audit'
+    cargo_outdated_path=$(download_github_release_asset "kbknapp/cargo-outdated" "^cargo-outdated-.*-${arch}-unknown-linux-musl")
+    tar -xzf "$cargo_outdated_path" -C "$CARGO_HOME/bin" --no-same-owner cargo-outdated
 
     # Register the tools in cargo, otherwise "cargo install" of the same tool fails because the binary already exists
-    for tool in cbindgen cargo-audit cargo-outdated; do
-        # cargo-* tools report their version only as cargo subcommands, e.g. "cargo audit --version"
-        version=$(${tool/-/ } --version | grep -m 1 -oP '\d+\.\d+\.\d+')
-        echo "\"$tool $version (registry+https://github.com/rust-lang/crates.io-index)\" = [\"$tool\"]" >> "$CARGO_HOME/.crates.toml"
+    for tool in audit outdated; do
+        version=$(cargo $tool --version | grep -m 1 -oP '\d+\.\d+\.\d+')
+        echo "\"cargo-$tool $version (registry+https://github.com/rust-lang/crates.io-index)\" = [\"cargo-$tool\"]" >> "$CARGO_HOME/.crates.toml"
     done
 fi
 
