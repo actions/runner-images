@@ -4,6 +4,8 @@
 
 This document gives an overview of these change and the impact this has on the `runner-images`.
 
+New Ubuntu runner image builds no longer preinstall .NET 9. If your workflow still needs it, use [`setup-dotnet`](https://github.com/actions/setup-dotnet) with `dotnet-version: '9.0.x'`.
+
 ## .NET Core for Ubuntu 2204
 
 2204 uses the [Microsoft Package repository](https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu-install?tabs=dotnet8&pivots=os-linux-ubuntu-2204) to install .NET deb files built and published by the .NET team.
@@ -17,8 +19,6 @@ These are the recommended install path and, as-such what is installed on the ima
 > The release of Ubuntu 24.04 is just around the corner. Canonical-produced .NET 6, 7, and 8 packages will be available on day one, for "Noble Numbat". Microsoft will not be publishing .NET packages to the 24.04 feed at packages.microsoft.com.
 
 You can read the [full announcement from .NET team here](https://github.com/dotnet/core/discussions/9258). We'll briefly summarize how this change may impact users of the image.
-
-New Ubuntu 24.04 image builds no longer preinstall .NET 9 on x64 or arm64. If your workflow still needs it, use [`setup-dotnet`](https://github.com/actions/setup-dotnet) with `dotnet-version: '9.0.x'`.
 
 ### [`Feature Bands`](https://learn.microsoft.com/dotnet/core/porting/versioning-sdk-msbuild-vs)
 
