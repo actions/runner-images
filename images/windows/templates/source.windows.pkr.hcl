@@ -15,6 +15,7 @@ source "azure-arm" "image" {
   build_key_vault_secret_name            = var.build_key_vault_secret_name
   build_resource_group_name              = var.build_resource_group_name
   communicator                           = "winrm"
+  custom_script                          = var.skip_create_build_key_vault ? local.winrm_custom_script : null
   image_publisher                        = split(":", local.source_image_marketplace_sku)[0]
   image_offer                            = split(":", local.source_image_marketplace_sku)[1]
   image_sku                              = split(":", local.source_image_marketplace_sku)[2]
@@ -26,7 +27,9 @@ source "azure-arm" "image" {
   os_disk_size_gb                        = local.os_disk_size_gb
   os_type                                = var.image_os_type
   private_virtual_network_with_public_ip = var.private_virtual_network_with_public_ip
+  skip_create_build_key_vault            = var.skip_create_build_key_vault
   temp_resource_group_name               = var.temp_resource_group_name
+  user_data_file                         = var.skip_create_build_key_vault ? "${path.root}/../scripts/winrm/Configure-WinRM.ps1" : null
   virtual_network_name                   = var.virtual_network_name
   virtual_network_resource_group_name    = var.virtual_network_resource_group_name
   virtual_network_subnet_name            = var.virtual_network_subnet_name
@@ -37,7 +40,7 @@ source "azure-arm" "image" {
   winrm_username                         = var.winrm_username
 
   shared_image_gallery_destination {
-    subscription                         = var.subscription_id
+    subscription                         = var.gallery_subscription_id != "" ? var.gallery_subscription_id : var.subscription_id
     gallery_name                         = var.gallery_name
     resource_group                       = var.gallery_resource_group_name
     image_name                           = var.gallery_image_name

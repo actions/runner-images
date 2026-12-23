@@ -33,6 +33,10 @@ variable "subscription_id" {
   type    = string
   default = "${env("ARM_SUBSCRIPTION_ID")}"
 }
+variable "gallery_subscription_id" {
+  type    = string
+  default = ""
+}
 variable "tenant_id" {
   type    = string
   default = "${env("ARM_TENANT_ID")}"
@@ -111,6 +115,10 @@ variable "os_disk_size_gb" {
   type    = number
   default = null
 }
+variable "skip_create_build_key_vault" {
+  type    = bool
+  default = true
+}
 variable "source_image_version" {
   type    = string
   default = "latest"
@@ -136,7 +144,7 @@ variable "vm_size" {
   default = "Standard_F8s_v2"
 }
 variable "winrm_expiration_time" {  // A time duration with which to set the WinRM certificate to expire
-  type    = string                  // Also applies to key vault secret expiration time
+  type    = string                  // Only used when the build creates a Key Vault (skip_create_build_key_vault = false)
   default = "1440h"
 }
 variable "winrm_username" {         // The username used to connect to the VM via WinRM
