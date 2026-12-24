@@ -23,17 +23,22 @@ rustup component add rustfmt clippy
 if is_ubuntu22; then
     cargo install --locked bindgen-cli cbindgen
 
-    # These tools take the longest to compile, so download the prebuilt binaries
+    # Download cargo-audit and cargo-outdated, because they take the longest to compile
     arch=$(uname -m)
+    # Make root the owner of the extracted files instead of the user from the archive
+    tar_options="--no-same-owner"
+
     cargo_audit_path=$(download_github_release_asset "rustsec/rustsec" "^cargo-audit-${arch}-unknown-linux-gnu-")
-    tar -xzf "$cargo_audit_path" -C "$CARGO_HOME/bin" --no-same-owner --strip-components=1 --wildcards '*/cargo-audit'
+    tar -xzf "$cargo_audit_path" -C "$CARGO_HOME/bin" $tar_options --strip-components=1 --wildcards '*/cargo-audit'
+
     cargo_outdated_path=$(download_github_release_asset "kbknapp/cargo-outdated" "^cargo-outdated-.*-${arch}-unknown-linux-musl")
-    tar -xzf "$cargo_outdated_path" -C "$CARGO_HOME/bin" --no-same-owner cargo-outdated
+    tar -xzf "$cargo_outdated_path" -C "$CARGO_HOME/bin" $tar_options cargo-outdated
 
     # Register the tools in cargo, otherwise "cargo install" of the same tool fails because the binary already exists
+    crates_io_source="registry+https://github.com/rust-lang/crates.io-index"
     for tool in audit outdated; do
         version=$(cargo $tool --version | grep -m 1 -oP '\d+\.\d+\.\d+')
-        echo "\"cargo-$tool $version (registry+https://github.com/rust-lang/crates.io-index)\" = [\"cargo-$tool\"]" >> "$CARGO_HOME/.crates.toml"
+        echo "\"cargo-$tool $version ($crates_io_source)\" = [\"cargo-$tool\"]" >> "$CARGO_HOME/.crates.toml"
     done
 fi
 
