@@ -103,6 +103,9 @@ run_test "docker buildx is installed" docker buildx version
 run_test "docker engine is installed" dockerd --version
 run_test "containerd is installed" containerd --version
 
+# ImageOS is consumed by actions such as setup-go for cache keys; it must not be empty
+run_test "ImageOS is not empty" bash -c '[ -n "$ImageOS" ]'
+
 # Quick check: ensure the imagedata JSON file was created during image build
 run_test "imagedata JSON file exists" test -f /imagegeneration/imagedata.json
 
