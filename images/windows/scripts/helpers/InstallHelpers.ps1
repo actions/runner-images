@@ -253,6 +253,12 @@ function Resolve-MySqlVersion {
     )
 
     # Match 3 or 4 part versions in the requested major.minor series, avoiding partial numeric matches
+    # Regex explanation:
+    # (?<![\d.]) - prohibits any digits and dots before match (no x.1.1.1 or x1.1.1 matches)
+    # $([regex]::Escape($MajorMinor)) - adds escape characters to $MajorMinor to make it literal search
+    # \.\d+ - patch version, required
+    # (?:\.\d+)? - optional second patch version, for example 1.1.1.1
+    # (?!\d|\.\d) - prevents any additional digits or dots followed by digits after match (no 1.1.1.1.x or 1.1.1.1x.x matches)
     $versionPattern = "(?<![\d.])$([regex]::Escape($MajorMinor))\.\d+(?:\.\d+)?(?!\d|\.\d)"
     $version = $Page `
     | Select-String -Pattern $versionPattern -AllMatches `
