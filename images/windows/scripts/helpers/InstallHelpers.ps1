@@ -252,6 +252,7 @@ function Resolve-MySqlVersion {
         [string] $Url
     )
 
+    # Match 3 or 4 part versions in the requested major.minor series, avoiding partial numeric matches
     $versionPattern = "(?<![\d.])$([regex]::Escape($MajorMinor))\.\d+(?:\.\d+)?(?!\d|\.\d)"
     $version = $Page `
     | Select-String -Pattern $versionPattern -AllMatches `
