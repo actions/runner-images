@@ -37,6 +37,8 @@ Describe "Apt acquire configuration" {
         @{ setting = "Acquire::Retries"; expectedValue = if ($usesPortsArchive) { "3" } else { "1" } }
         @{ setting = "Acquire::http::Timeout"; expectedValue = $expectedTimeout }
         @{ setting = "Acquire::https::Timeout"; expectedValue = $expectedTimeout }
+        @{ setting = "Acquire::http::Max-Age"; expectedValue = "0" }
+        @{ setting = "Acquire::https::Max-Age"; expectedValue = "0" }
         @{ setting = "Acquire::IndexTargets::deb::DEP-11::DefaultEnabled"; expectedValue = "false" }
     )
 
@@ -46,6 +48,11 @@ Describe "Apt acquire configuration" {
 
     It "APT::Acquire::Retries is not set" {
         (Get-CommandResult "apt-config dump APT::Acquire::Retries").Output | Should -BeNullOrEmpty
+    }
+
+    # https://github.com/actions/runner-images/issues/15174
+    It "Acquire No-Cache and BrokenProxy are not set" {
+        (Get-CommandResult "apt-config dump Acquire::http::No-Cache Acquire::https::No-Cache Acquire::BrokenProxy").Output | Should -BeNullOrEmpty
     }
 
     It "Apt sources resolve through the mirror list" -Skip:$usesPortsArchive {
