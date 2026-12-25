@@ -39,3 +39,35 @@ Describe "Certificate cleanup" {
             Should -BeNullOrEmpty
     }
 }
+
+# https://github.com/actions/runner-images/issues/15191
+Describe "Homebrew ca-certificates" {
+    BeforeAll {
+        $homebrewBundlePath = "$(brew --prefix)/etc/ca-certificates/cert.pem"
+        $homebrewBlockedRootNames = @(
+            "emSign ECC Root CA - G3"
+            "AAA Certificate Services"
+        )
+    }
+
+    It "Bundle exists and is not empty" {
+        $homebrewBundlePath | Should -Exist
+        (Get-Item -LiteralPath $homebrewBundlePath).Length | Should -BeGreaterThan 0
+    }
+
+    It "Bundle contains a valid current certificate set" {
+        $certificates = [System.Security.Cryptography.X509Certificates.X509Certificate2Collection]::new()
+        $certificates.ImportFromPem((Get-Content -LiteralPath $homebrewBundlePath -Raw -ErrorAction Stop))
+        $certificates.Count | Should -BeGreaterThanOrEqual 50
+
+        $nameType = [System.Security.Cryptography.X509Certificates.X509NameType]::SimpleName
+        $certificateNames = @($certificates | ForEach-Object { $_.GetNameInfo($nameType, $false) })
+        foreach ($rootName in $homebrewBlockedRootNames) {
+            $certificateNames | Should -Not -Contain $rootName
+        }
+
+        foreach ($certificate in $certificates) {
+            $certificate.Dispose()
+        }
+    }
+}

@@ -46,8 +46,14 @@ echo "Installing jq..."
 brew_smart_install jq
 
 echo "Installing curl..."
-if ! is_Arm64; then
+if is_Arm64; then
     brew_smart_install ca-certificates
+else
+    # Intel uses a pinned homebrew-core snapshot whose ca-certificates formula
+    # predates the excluded-root remediation; pin the remediated formula instead.
+    # https://github.com/actions/runner-images/issues/15191
+    CA_CERTS_COMMIT=d5ec40c59f620944528ddde0306c425f39169589
+    brew_install_pinned_formula "ca-certificates" "c/ca-certificates.rb" "$CA_CERTS_COMMIT"
 
     # For the Intel images curl dependency openssl@3 stopped to work, using pinned commit
     COMMIT=ac0bc95fef0e5aed25b3662f6271020410cfbc3d
@@ -55,6 +61,9 @@ if ! is_Arm64; then
     FORMULA_NAME="openssl@3"
     brew_install_pinned_formula "$FORMULA_NAME" "$FILE_NAME" "$COMMIT"
 fi
+# Regenerate the Homebrew CA bundle from the current macOS System Keychain roots
+# https://github.com/actions/runner-images/issues/15191
+brew postinstall ca-certificates
 brew_smart_install curl
 
 echo "Installing wget..."
