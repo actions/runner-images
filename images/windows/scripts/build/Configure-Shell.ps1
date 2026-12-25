@@ -3,8 +3,8 @@ $shellPath = "C:\shells"
 New-Item -Path $shellPath -ItemType Directory | Out-Null
 
 # add a wrapper for C:\msys64\usr\bin\bash.exe
-# arm64 images use the CLANGARM64 environment, x64 images MINGW64
-$msystem = if (Test-IsArm64) { "CLANGARM64" } else { "MINGW64" }
+# arm64 images use the CLANGARM64 environment, x64 images UCRT64
+$msystem = if (Test-IsArm64) { "CLANGARM64" } else { "UCRT64" }
 @"
 @echo off
 setlocal
