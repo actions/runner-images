@@ -214,6 +214,25 @@ get_checksum_from_github_release() {
     echo "$hash"
 }
 
+# Downloads the newest release asset matching the name pattern and verifies it with the SHA256 digest stored by GitHub
+download_github_release_asset() {
+    local repo=$1
+    local name_pattern=$2
+    # The most releases that GitHub returns in one request
+    local page_size=100
+    local asset
+    local asset_path
+
+    # Get "<download url> sha256:<hash>" of the first matching asset, releases are sorted from newest to oldest
+    asset=$(get_github_api_json "repos/${repo}/releases?per_page=${page_size}" | jq -er --arg name "$name_pattern" '
+        first(.[] | select(.prerelease == false) | .assets[] | select(.name | test($name)))
+        | "\(.browser_download_url) \(.digest)"') || exit 1
+    asset_path=$(download_with_retry "${asset% *}") || exit 1
+    use_checksum_comparison "$asset_path" "${asset#* sha256:}" >&2
+
+    echo "$asset_path"
+}
+
 get_checksum_from_url() {
     local url=$1
     local file_name=$2
