@@ -30,6 +30,16 @@ $xcodeVersions | ForEach-Object {
     Approve-XcodeLicense -Version $_.link
 }
 
+# Install the newest CoreSimulator before downloading any runtime, so that it is the one that personalizes them.
+# With Xcode 27.3's CoreSimulator, the iOS and visionOS 27.0 runtimes that Xcode 27.0's older one downloaded can't be
+# mounted as a cryptex after a reboot, and simulators on the disk-image fallback hang.
+# https://github.com/actions/runner-images/issues/15374
+if ($os.IsGoldenGate) {
+    $xcodeVersions | ForEach-Object {
+        Invoke-XcodeRunFirstLaunch -Version $_.link
+    }
+}
+
 Write-Host "Configuring Xcode versions..."
 $xcodeVersions | ForEach-Object {
     Write-Host "Configuring Xcode $($_.link) ..."
