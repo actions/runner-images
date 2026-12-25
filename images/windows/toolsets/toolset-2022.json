@@ -346,7 +346,7 @@
         "version": "8.5"
     },
     "postgresql": {
-        "version": "14"
+        "version": "17"
     },
     "kotlin": {
         "version": "2.4.21",
