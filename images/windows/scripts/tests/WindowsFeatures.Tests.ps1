@@ -62,6 +62,14 @@ Describe "Test Signed Drivers" {
     }
 }
 
+Describe "PrivacyExperience" -Skip:(-not (Test-IsWin11-Arm64)) {
+    It "The privacy settings experience is disabled for all users" {
+        $regPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE"
+        Get-ItemPropertyValue -Path $regPath -Name DisablePrivacyExperience | Should -BeExactly 1
+        (Get-Item -Path $regPath).GetValueKind("DisablePrivacyExperience") | Should -Be "DWord"
+    }
+}
+
 Describe "Windows Updates" {
     It "WindowsUpdateDone.txt should exist" {
         "$env:windir\WindowsUpdateDone.txt" | Should -Exist
@@ -93,6 +101,20 @@ Describe "Windows Updates" {
         }
 
         $State | Should -BeIn $expect
+    }
+}
+
+Describe "WSL package" -Skip:(Test-IsWin22-X64) {
+    It "WSL reports an installed package version" {
+        $previousEncoding = $env:WSL_UTF8
+        try {
+            $env:WSL_UTF8 = "1"
+            $output = wsl.exe --version | Out-String
+            $LASTEXITCODE | Should -Be 0
+            $output | Should -Match "WSL version:\s+\d+\.\d+\.\d+"
+        } finally {
+            $env:WSL_UTF8 = $previousEncoding
+        }
     }
 }
 

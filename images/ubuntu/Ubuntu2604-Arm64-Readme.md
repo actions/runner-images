@@ -1,13 +1,12 @@
 | Announcements |
 |-|
-| [[Ubuntu, macOS, Windows] Go 1.24 will be removed from the tool-cache and the default Go version will be updated to 1.26 starting November 18, 2026](https://github.com/actions/runner-images/issues/15253) |
 | [[Ubuntu] `ubuntu-latest` label will use Ubuntu 26.04 in November 2026](https://github.com/actions/runner-images/issues/14748) |
 | [[Ubuntu] The Ubuntu 22 based runner images will begin deprecation on September 17th and will be fully unsupported by April 17th for GitHub Actions and Azure DevOps](https://github.com/actions/runner-images/issues/14254) |
 ***
 # Ubuntu 26.04
 - OS Version: 26.04.1 LTS
 - Kernel Version: 7.0.0-1024-azure
-- Image Version: 20261207.209.1
+- Image Version: 20261213.214.1
 - Systemd version: 259.9-0ubuntu0.1
 
 ## Installed Software
@@ -21,7 +20,7 @@
 - GNU C++: 13.4.0, 14.3.0, 15.2.0
 - GNU Fortran: 13.4.0, 14.3.0, 15.2.0
 - Kotlin 2.5.0
-- Node.js 24.23.0
+- Node.js 24.24.0
 - Perl 5.40.1
 - Python 3.14.4
 - Ruby 3.3.8
@@ -30,13 +29,13 @@
 ### Package Management
 - cpan 1.64
 - Helm 4.3.3
-- Homebrew 7.0.20
+- Homebrew 7.0.21
 - Npm 11.21.3
 - Pip 25.1.1
 - Pip3 25.1.1
 - Pipx 1.17.10
 - RubyGems 3.6.7
-- Vcpkg (build from commit b108317a91)
+- Vcpkg (build from commit d07e37a8b5)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -55,7 +54,7 @@ to accomplish this.
 
 ### Project Management
 - Ant 1.10.15
-- Gradle 9.9.3
+- Gradle 9.9.4
 - Maven 3.9.15
 
 ### Tools
@@ -75,28 +74,28 @@ to accomplish this.
 - Git-ftp 1.6.0
 - jq 1.8.1
 - Kind 0.33.0
-- Kubectl 1.37.3
+- Kubectl 1.37.4
 - Kustomize 5.8.3
 - Minikube 1.39.0
 - n 12.0.0
-- nvm 0.41.0
+- nvm 0.42.0
 - OpenSSL 3.5.5-1ubuntu3.8
 - Packer 1.16.3
 - Podman 5.7.0
 - Skopeo 1.21.0-dev
 - yamllint 1.38.0
-- yq 4.54.3
+- yq 4.55.1
 - zstd 1.6.0
 - Ninja 1.13.2
 
 ### CLI Tools
-- AWS CLI 2.43.4
+- AWS CLI 2.43.7
 - AWS CLI Session Manager Plugin 1.2.896.0
-- AWS SAM CLI 1.174.1
-- Azure CLI 2.94.0
+- AWS SAM CLI 1.175.0
+- Azure CLI 2.94.1
 - Azure CLI (azure-devops) 1.0.12
-- GitHub CLI 2.106.1
-- Google Cloud CLI 594.0.1
+- GitHub CLI 2.107.0
+- Google Cloud CLI 595.0.0
 
 ### Java
 | Version            | Environment Variable |
@@ -108,7 +107,7 @@ to accomplish this.
 
 ### PHP Tools
 - PHP: 8.5.4
-- Composer 2.11.3
+- Composer 2.11.4
 - PHPUnit 8.5.57
 ```
 Both Xdebug and PCOV extensions are installed, but only Xdebug is enabled.
@@ -124,7 +123,7 @@ Both Xdebug and PCOV extensions are installed, but only Xdebug is enabled.
 - Rustfmt 1.11.0
 
 ### Browsers and Drivers
-- Selenium server 4.54.0
+- Selenium server 4.55.0
 - Mozilla Firefox 162.0
 - Geckodriver 0.37.1
 
@@ -137,7 +136,7 @@ Both Xdebug and PCOV extensions are installed, but only Xdebug is enabled.
 | SELENIUM_JAR_PATH | /usr/share/java/selenium-server.jar |
 
 ### .NET Tools
-- .NET Core SDK: 8.0.134, 8.0.206, 8.0.319, 8.0.428, 9.0.124, 9.0.205, 9.0.321, 10.0.115, 10.0.204, 10.0.303, 10.0.404, 11.0.100
+- .NET Core SDK: 8.0.134, 8.0.206, 8.0.319, 8.0.428, 9.0.124, 9.0.205, 9.0.321, 10.0.116, 10.0.204, 10.0.303, 10.0.405, 11.0.101
 - nbgv 3.10.94+dea9a6c17c
 
 ### Databases
@@ -164,20 +163,20 @@ Use the following command as a part of your job to start the service: 'sudo syst
 
 #### Go
 - 1.25.14
-- 1.26.11
-- 1.27.4
+- 1.26.12
+- 1.27.5
 
 #### Node.js
-- 22.23.5
-- 24.23.0
-- 26.14.0
+- 22.24.0
+- 24.24.0
+- 26.15.0
 
 #### Python
 - 3.11.18
 - 3.12.16
 - 3.13.18
-- 3.14.10
-- 3.15.2
+- 3.14.11
+- 3.15.3
 
 #### Ruby
 - 3.2.11
@@ -186,7 +185,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 - 4.0.10
 
 ### PowerShell Tools
-- PowerShell 7.6.10
+- PowerShell 7.6.11
 
 #### PowerShell Modules
 - Az: 15.6.1
@@ -216,7 +215,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | bzip2                  | 1.0.8-6ubuntu0.1              |
 | coreutils              | 9.5-1ubuntu2+0.0.0\~ubuntu25  |
 | curl                   | 8.18.0-1ubuntu2.8             |
-| dbus                   | 1.16.2-2ubuntu4               |
+| dbus                   | 1.16.2-2ubuntu4.1             |
 | dpkg                   | 1.23.7ubuntu1                 |
 | dpkg-dev               | 1.23.7ubuntu1                 |
 | fakeroot               | 1.37.2-1                      |
@@ -227,10 +226,10 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | ftp                    | 20260211-1                    |
 | g++                    | 4:15.2.0-5ubuntu1             |
 | gcc                    | 4:15.2.0-5ubuntu1             |
-| gnupg2                 | 2.4.8-4ubuntu3.1              |
+| gnupg2                 | 2.4.8-4ubuntu3.2              |
 | iproute2               | 6.19.0-1ubuntu1.1             |
 | iputils-ping           | 3:20250605-1ubuntu1           |
-| jq                     | 1.8.1-4ubuntu2.1              |
+| jq                     | 1.8.1-4ubuntu2.2              |
 | libcrypt-dev           | 1:4.5.1-1                     |
 | libgbm-dev             | 26.2.4-1ubuntu1\~26.04.1      |
 | libicu-dev             | 78.2-2ubuntu1.1               |
@@ -240,7 +239,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | libssl-dev             | 3.5.5-1ubuntu3.8              |
 | libtool                | 2.5.4-9                       |
 | libyaml-dev            | 0.2.5-2build3                 |
-| locales                | 2.43-2ubuntu2.7               |
+| locales                | 2.43-2ubuntu2.8               |
 | lz4                    | 1.10.0-8                      |
 | m4                     | 1.4.21-1                      |
 | make                   | 4.4.1-3                       |
@@ -262,7 +261,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | sudo                   | 1.9.17p2-1ubuntu3.2           |
 | swig                   | 4.4.0-1                       |
 | systemd-coredump       | 259.9-0ubuntu0.1              |
-| tar                    | 1.35+dfsg-4ubuntu0.4          |
+| tar                    | 1.35+dfsg-4ubuntu0.5          |
 | telnet                 | 0.17+2.7-2ubuntu1.1           |
 | texinfo                | 7.2-5ubuntu2                  |
 | time                   | 1.9-0.4                       |

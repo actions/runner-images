@@ -1,12 +1,11 @@
 | Announcements |
 |-|
-| [[Ubuntu, macOS, Windows] Go 1.24 will be removed from the tool-cache and the default Go version will be updated to 1.26 starting November 18, 2026](https://github.com/actions/runner-images/issues/15253) |
 | [[Ubuntu] `ubuntu-latest` label will use Ubuntu 26.04 in November 2026](https://github.com/actions/runner-images/issues/14748) |
 | [[Ubuntu] The Ubuntu 22 based runner images will begin deprecation on September 17th and will be fully unsupported by April 17th for GitHub Actions and Azure DevOps](https://github.com/actions/runner-images/issues/14254) |
 ***
 # Ubuntu-Slim
 - OS Version: 24.04.5 LTS
-- Image Version: 20261208.78.1
+- Image Version: 20261213.83.1
 - Systemd version: 255.4-1ubuntu8.19
 
 ## Installed Software
@@ -14,7 +13,7 @@
 ### Language and Runtime
 - Bash 5.2.21(1)-release
 - Dash 0.5.12-6ubuntu5
-- Node.js 24.23.0
+- Node.js 24.24.0
 - Perl 5.38.2
 - Python 3.12.3
 
@@ -22,31 +21,32 @@
 - Npm 11.21.3
 - Pip 24.0
 - Pip3 24.0
-- Pipx 1.19.3
+- Pipx 1.21.3
 
 ### Tools
 - AzCopy 10.34.2 - available by `azcopy` and `azcopy10` aliases
 - Bicep 0.49.2
 - Docker Compose 5.8.1
 - Docker-Buildx 0.39.1
-- Docker Client 29.10.1
+- Docker Client 29.10.2
+- Docker Server 29.10.2
 - Git 2.56.1
 - Git LFS 3.8.1
 - Git-ftp 1.6.0
 - jq 1.7
-- nvm 0.41.0
+- nvm 0.42.0
 - OpenSSL 3.0.13-0ubuntu3.18
-- yq 4.54.3
+- yq 4.55.1
 - zstd 1.6.0
 
 ### CLI Tools
-- AWS CLI 2.43.4
+- AWS CLI 2.43.7
 - AWS CLI Session Manager Plugin 1.2.896.0
-- AWS SAM CLI 1.174.1
+- AWS SAM CLI 1.175.0
 - Azure CLI 2.94.1
 - Azure CLI (azure-devops) 1.0.12
-- GitHub CLI 2.106.1
-- Google Cloud CLI 594.0.1
+- GitHub CLI 2.107.0
+- Google Cloud CLI 595.0.0
 
 ### PowerShell Tools
 - PowerShell 7.6.10
@@ -64,7 +64,7 @@
 | ca-certificates        | 20261130ubuntu0.24.04.1      |
 | coreutils              | 9.4-3ubuntu6.3               |
 | curl                   | 8.5.0-2ubuntu10.16           |
-| dbus                   | 1.14.10-4ubuntu4.1           |
+| dbus                   | 1.14.10-4ubuntu4.2           |
 | dnsutils               | 1:9.18.39-0ubuntu0.24.04.9   |
 | dpkg                   | 1.22.6ubuntu6.6              |
 | dpkg-dev               | 1.22.6ubuntu6.6              |
@@ -76,7 +76,7 @@
 | ftp                    | 20230507-2build3             |
 | g++                    | 4:13.2.0-7ubuntu1            |
 | gcc                    | 4:13.2.0-7ubuntu1            |
-| gnupg2                 | 2.4.4-2ubuntu17.6            |
+| gnupg2                 | 2.4.4-2ubuntu17.7            |
 | haveged                | 1.9.14-1ubuntu2              |
 | iproute2               | 6.1.0-1ubuntu6.4             |
 | iputils-ping           | 3:20240117-1ubuntu0.1        |
@@ -86,7 +86,7 @@
 | libssl-dev             | 3.0.13-0ubuntu3.18           |
 | libtool                | 2.4.7-7build1                |
 | libyaml-dev            | 0.2.5-1build1                |
-| locales                | 2.39-0ubuntu8.12             |
+| locales                | 2.39-0ubuntu8.13             |
 | lz4                    | 1.9.4-1build1.1              |
 | lzma                   | 9.22-2.2                     |
 | make                   | 4.3-4.1build2                |
@@ -110,7 +110,7 @@
 | sshpass                | 1.09-1                       |
 | sudo                   | 1.9.15p5-3ubuntu5.24.04.4    |
 | systemd-coredump       | 255.4-1ubuntu8.19            |
-| tar                    | 1.35+dfsg-3ubuntu0.4         |
+| tar                    | 1.35+dfsg-3ubuntu0.5         |
 | telnet                 | 0.17+2.5-3ubuntu4.2          |
 | texinfo                | 7.1-3build2                  |
 | time                   | 1.9-0.2build1                |
