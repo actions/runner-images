@@ -39,6 +39,11 @@ Describe "Rust" {
         "C:\Users\Default\.rustup", "C:\Users\Default\.cargo" | Should -Exist
     }
 
+    It "cargo tools are registered in cargo" -Skip:(Test-IsWin25-X64) {
+        $installedTools = (cargo install --list) -join "`n"
+        "bindgen-cli", "cbindgen", "cargo-audit", "cargo-outdated" | ForEach-Object { $installedTools | Should -Match "(?m)^$_ v" }
+    }
+
     It "<envVar> environment variable does not exist" -TestCases $rustEnvNotExists {
         [Environment]::GetEnvironmentVariables("Machine").ContainsKey($envVar) | Should -BeFalse
     }
