@@ -104,6 +104,15 @@ Describe "Windows Updates" {
     }
 }
 
+Describe "AppExecutionAliases" -Skip:(-not (Test-IsWin25-X64)) {
+    It "The task that removes the Python aliases waits for the current App Installer" {
+        $package = Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq "Microsoft.DesktopAppInstaller"
+        $task = Get-ScheduledTask -TaskPath "\RunnerImages\" -TaskName "Remove Python aliases"
+        $task.State | Should -Be "Ready"
+        $task.Triggers.Subscription | Should -BeLike "*`"$($package.PackageName)`"*"
+    }
+}
+
 Describe "WSL package" -Skip:(Test-IsWin22-X64) {
     It "WSL reports an installed package version" {
         $previousEncoding = $env:WSL_UTF8
