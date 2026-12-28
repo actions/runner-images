@@ -115,6 +115,9 @@ get_github_releases_by_version() {
         json=$(echo $json | jq -r '. | select(.prerelease==false)')
     fi
 
+    # Remove the tool name from tags like "cargo-audit/v0.23.0", otherwise the next filter takes "-a" for a pre-release
+    json=$(echo $json | jq '.tag_name |= sub(".*/"; "")')
+
     # Filter out rc/beta/etc releases, convert to numeric version and sort
     json=$(echo $json | jq '. | select(.tag_name | test(".*-[a-z]|beta") | not)' | jq '.tag_name |= gsub("[^\\d.]"; "")' | jq -s 'sort_by(.tag_name | split(".") | map(tonumber))')
 
@@ -218,15 +221,17 @@ get_checksum_from_github_release() {
 download_github_release_asset() {
     local repo=$1
     local name_pattern=$2
-    # The most releases that GitHub returns in one request
-    local page_size=100
+    local version=".+"
+    local allow_pre_release="false"
+    local with_assets_only="true"
+    local releases
     local asset
     local asset_path
 
-    # Get "<download url> sha256:<hash>" of the first matching asset, releases are sorted from newest to oldest
-    asset=$(get_github_api_json "repos/${repo}/releases?per_page=${page_size}" | jq -er --arg name "$name_pattern" '
-        first(.[] | select(.prerelease == false) | .assets[] | select(.name | test($name)))
-        | "\(.browser_download_url) \(.digest)"') || exit 1
+    releases=$(get_github_releases_by_version "$repo" "$version" "$allow_pre_release" "$with_assets_only") || exit 1
+    # Get "<download url> sha256:<hash>" of the last matching asset, releases are sorted from oldest to newest
+    asset=$(echo "$releases" | jq -ser --arg name "$name_pattern" '
+        last(.[].assets[] | select(.name | test($name))) | "\(.browser_download_url) \(.digest)"') || exit 1
     asset_path=$(download_with_retry "${asset% *}") || exit 1
     use_checksum_comparison "$asset_path" "${asset#* sha256:}" >&2
 
