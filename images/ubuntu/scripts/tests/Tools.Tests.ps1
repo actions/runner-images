@@ -84,6 +84,10 @@ Describe "Docker" {
         }
     }
 
+    It "docker uses the classic image store" -Skip:(-not (Test-IsUbuntu26)) {
+        $(sudo docker info --format '{{.Driver}}') | Should -Be "overlay2"
+    }
+
     It "docker client/server versions match" {
         $clientVersion = $(sudo docker version --format '{{.Client.Version}}')
         $serverVersion = $(sudo docker version --format '{{.Server.Version}}')

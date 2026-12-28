@@ -27,6 +27,14 @@ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o $GPG_
 echo "deb [arch=$docker_arch signed-by=$GPG_KEY] $REPO_URL ${os_codename} stable" > $REPO_PATH
 apt-get update
 
+# Docker 29 uses the containerd image store by default, which keeps both compressed and unpacked layers.
+# Use the classic image store on Ubuntu 26.04, as on Ubuntu 24.04 (Docker 28), to reduce disk usage: https://github.com/actions/runner-images/issues/15233
+# The configuration must exist before the daemon first starts, so that the preloaded images below use the same image store.
+if is_ubuntu26; then
+    mkdir -p /etc/docker
+    echo '{"features": {"containerd-snapshotter": false}}' > /etc/docker/daemon.json
+fi
+
 # Install docker components which available via apt-get
 # Using toolsets keep installation order to install dependencies before the package in order to control versions
 
