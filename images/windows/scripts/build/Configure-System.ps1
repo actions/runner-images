@@ -103,7 +103,7 @@ $servicesToDisable = @(
     'DiagTrack'
     'InventorySvc'
     'dmwappushservice'
-    $(if(-not (Test-IsWin25-X64)){'PcaSvc'})
+    'PcaSvc'
     'SysMain'
     'gupdate'
     'gupdatem'
