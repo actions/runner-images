@@ -49,7 +49,8 @@ if ($LASTEXITCODE -ne 0) {
     throw "Failed to clean npm cache"
 }
 
-if (Test-IsWin25-X64) {
+# SKIP_COMPACTION is set on the last cleanup run, after the first run has already compressed the directories
+if ((Test-IsWin25-X64) -and ($env:SKIP_COMPACTION -ne "true")) {
     $directoriesToCompact = @(
         "C:\Program Files (x86)\Android",
         "$env:SystemRoot\assembly",
@@ -59,19 +60,7 @@ if (Test-IsWin25-X64) {
     $start = get-date
     $ErrorActionPreviousValue = $ErrorActionPreference
     $ErrorActionPreference = 'SilentlyContinue'
-    # compact.exe compresses one file at a time, so compress the directories in parallel
-    $compactJobs = foreach ($directory in $directoriesToCompact) {
-        Write-Host "Compressing '$directory' directory"
-        $logFile = Join-Path $env:TEMP_DIR "compact-$(Split-Path $directory -Leaf).log"
-        $process = Start-Process -FilePath "compact.exe" -ArgumentList "/s:`"$directory`"", "/c", "/a", "/i", "/EXE:LZX", "*" `
-            -NoNewWindow -PassThru -RedirectStandardOutput $logFile
-        @{ Directory = $directory; Process = $process; LogFile = $logFile }
-    }
-    foreach ($job in $compactJobs) {
-        $job.Process | Wait-Process
-        Write-Host "Compressed '$($job.Directory)' directory"
-        Get-Content -Path $job.LogFile -Tail 3
-    }
+    Invoke-ParallelCompaction -Path $directoriesToCompact
     $ErrorActionPreference = $ErrorActionPreviousValue
     $finish = get-date
     $time = "$(($finish - $start).Minutes):$(($finish - $start).Seconds)"

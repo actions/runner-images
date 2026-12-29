@@ -449,6 +449,36 @@ function Test-IsWin25-X64 {
     (Test-IsWin25) -and (Test-IsX64)
 }
 
+function Invoke-ParallelCompaction {
+    <#
+    .SYNOPSIS
+        Compresses directories like "compact /c /s:<directory> /a /i /EXE:LZX *", using one process per CPU core.
+    #>
+    param (
+        [Parameter(Mandatory = $true)]
+        [string[]] $Path
+    )
+
+    # 100 paths of up to 260 characters fit in the Windows command line limit of 32767 characters
+    $directoriesPerProcess = 100
+    $directories = @($Path) + @(Get-ChildItem -LiteralPath $Path -Directory -Recurse -Force -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+
+    Write-Host "Compressing $($directories.Count) directories"
+    $running = @()
+    for ($i = 0; $i -lt $directories.Count; $i += $directoriesPerProcess) {
+        # Wait until a CPU core is free
+        while ($running.Count -ge [Environment]::ProcessorCount) {
+            Start-Sleep -Milliseconds 200
+            $running = @($running | Where-Object { -not $_.HasExited })
+        }
+        $files = $directories[$i..($i + $directoriesPerProcess - 1)] | ForEach-Object { "`"$_\*`"" }
+        $running += Start-Process -FilePath "compact.exe" -ArgumentList (@("/c", "/a", "/i", "/EXE:LZX") + $files) `
+            -NoNewWindow -PassThru -RedirectStandardOutput "NUL"
+    }
+    # compact.exe returns non-zero when some files cannot be compressed, so exit codes are not checked
+    $running | Wait-Process
+}
+
 function Test-IsWin22-X64 {
     <#
     .SYNOPSIS
