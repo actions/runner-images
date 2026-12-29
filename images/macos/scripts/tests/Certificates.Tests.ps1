@@ -5,10 +5,9 @@ Describe "Certificate cleanup" {
             $bundlePath = $env:CERTIFICATE_BUNDLE_PATH
         }
 
-        $blockedRootNames = @(
-            "emSign ECC Root CA - G3"
-            "AAA Certificate Services"
-        )
+        # Every eMudhra `emSign` root and `AAA Certificate Services`, the roots that
+        # macOS 27.2.1, 26.7.3 and 15.8.3 remove, and that the VMs remove again at startup
+        $blockedRootPattern = "^(emSign |AAA Certificate Services$)"
         $nameType = [System.Security.Cryptography.X509Certificates.X509NameType]::SimpleName
         $certificates = [System.Security.Cryptography.X509Certificates.X509Certificate2Collection]::new()
         $certificates.ImportFromPem((Get-Content -LiteralPath $bundlePath -Raw -ErrorAction Stop))
@@ -17,7 +16,7 @@ Describe "Certificate cleanup" {
         $originalCertificates = [System.Security.Cryptography.X509Certificates.X509Certificate2Collection]::new()
         $originalCertificates.ImportFromPem((Get-Content -LiteralPath "$bundlePath.orig" -Raw -ErrorAction Stop))
         $expectedThumbprints = @($originalCertificates | Where-Object {
-            $_.GetNameInfo($nameType, $false) -notin $blockedRootNames
+            $_.GetNameInfo($nameType, $false) -notmatch $blockedRootPattern
         } | ForEach-Object { $_.Thumbprint })
     }
 
@@ -31,9 +30,7 @@ Describe "Certificate cleanup" {
     }
 
     It "Blocked root CA certificates are removed" {
-        foreach ($rootName in $blockedRootNames) {
-            $certificateNames | Should -Not -Contain $rootName
-        }
+        $certificateNames -match $blockedRootPattern | Should -BeNullOrEmpty
     }
 
     It "All other certificates are preserved" {

@@ -10,6 +10,10 @@ source $HELPER_SCRIPTS/etc-environment.sh
 
 whoami
 
+# IMAGE_OS is not set for the Docker build; derive it (e.g. ubuntu24) as on ubuntu-24.04 runners.
+# An empty ImageOS breaks cache keys in actions such as setup-go.
+IMAGE_OS="ubuntu$(lsb_release -rs | cut -d. -f1)"
+
 # Set ImageVersion and ImageOS env variables
 set_etc_environment_variable "ImageVersion" "${IMAGE_VERSION}"
 set_etc_environment_variable "ImageOS" "${IMAGE_OS}"

@@ -20,9 +20,8 @@ if ($mysqlVersion.Build -lt 0) {
     } else {
         $downloadsPageUrl = "https://dev.mysql.com/downloads/mysql/${mysqlVersionMajorMinor}.html"
     }
-    $mysqlVersion = Invoke-RestMethod -Uri $downloadsPageUrl -Headers @{ 'User-Agent' = 'curl/8.4.0' } `
-    | Select-String -Pattern "${mysqlVersionMajorMinor}\.\d+" `
-    | ForEach-Object { $_.Matches.Value }
+    $downloadsPage = Invoke-RestMethod -Uri $downloadsPageUrl -Headers @{ 'User-Agent' = 'curl/8.4.0' }
+    $mysqlVersion = Resolve-MySqlVersion -Page $downloadsPage -MajorMinor $mysqlVersionMajorMinor -Url $downloadsPageUrl
 }
 
 $mysqlVersionFull = $mysqlVersion.ToString()

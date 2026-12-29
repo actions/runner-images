@@ -11,16 +11,16 @@ bundle=${1:-/etc/ssl/cert.pem}
 temporary=$(mktemp)
 trap 'rm -f "$temporary"' EXIT
 
-# Remove both `emSign ECC Root CA - G3` and `AAA Certificate Services`.
+# Remove every eMudhra `emSign` root and `AAA Certificate Services`, the same roots that
+# macOS 27.2.1, 26.7.3 and 15.8.3 remove, and that the VMs remove again at startup.
 # Each === or ### heading starts a section - skip a section until the next heading.
 awk \
-  -v emsign='=== /C=IN/OU=emSign PKI/O=eMudhra Technologies Limited/CN=emSign ECC Root CA - G3' \
   -v aaa='=== /C=GB/ST=Greater Manchester/L=Salford/O=Comodo CA Limited/CN=AAA Certificate Services' \
-  '/^(===|###) /{skip=0} $0==emsign || $0==aaa{skip=1} !skip' \
+  '/^(===|###) /{skip=0} /^=== .*\/CN=emSign / || $0==aaa{skip=1} !skip' \
   "$bundle" >"$temporary"
 
 # Check the replacement before changing the original: it must contain parseable
-# certificates, and neither targeted root should remain.
+# certificates, and no targeted root should remain.
 if [ ! -s "$temporary" ]; then
   echo "Replacement certificate bundle is empty" >&2
   exit 1
@@ -34,7 +34,7 @@ if [ -z "$subjects" ]; then
   exit 1
 fi
 case "$subjects" in
-  *'emSign ECC Root CA - G3'* | *'AAA Certificate Services'*)
+  *'emSign'* | *'AAA Certificate Services'*)
     echo "Target root certificates remain in the replacement bundle" >&2
     exit 1
     ;;

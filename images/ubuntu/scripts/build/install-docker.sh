@@ -89,7 +89,9 @@ systemctl is-enabled --quiet docker.service || systemctl enable docker.service
 sleep 10
 docker info
 
-if ! is_ubuntu22; then
+if [[ "${IMAGE_BUILD_TARGET:-}" == docker ]]; then
+    echo "Skipping VM image preloads for the Docker build target."
+elif ! is_ubuntu22; then
     # Pull Dependabot docker image
     # The image is published for amd64 only, so pin the platform to keep ARM64 pulls working: https://github.com/dependabot/dependabot-core/issues/15874
     docker pull --platform linux/amd64 ghcr.io/dependabot/dependabot-updater-core:latest

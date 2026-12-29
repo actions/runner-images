@@ -1,13 +1,12 @@
 | Announcements |
 |-|
-| [[Ubuntu, macOS, Windows] Go 1.24 will be removed from the tool-cache and the default Go version will be updated to 1.26 starting November 18, 2026](https://github.com/actions/runner-images/issues/15253) |
 | [[Ubuntu] `ubuntu-latest` label will use Ubuntu 26.04 in November 2026](https://github.com/actions/runner-images/issues/14748) |
 | [[Ubuntu] The Ubuntu 22 based runner images will begin deprecation on September 17th and will be fully unsupported by April 17th for GitHub Actions and Azure DevOps](https://github.com/actions/runner-images/issues/14254) |
 ***
 # Ubuntu 24.04
 - OS Version: 24.04.5 LTS
 - Kernel Version: 7.0.0-1020-azure
-- Image Version: 20261129.199.1
+- Image Version: 20261213.212.1
 - Systemd version: 255.4-1ubuntu8.19
 
 ## Installed Software
@@ -20,8 +19,8 @@
 - Dash 0.5.12-6ubuntu5
 - GNU C++: 12.4.0, 13.3.0, 14.2.0
 - GNU Fortran: 12.4.0, 13.3.0, 14.2.0
-- Kotlin 2.4.21
-- Node.js 22.23.5
+- Kotlin 2.5.0
+- Node.js 22.24.0
 - Perl 5.38.2
 - Python 3.12.3
 - Ruby 3.2.3
@@ -29,14 +28,14 @@
 
 ### Package Management
 - cpan 1.64
-- Helm 3.22.1
-- Homebrew 7.0.17
+- Helm 3.22.2
+- Homebrew 7.0.21
 - Npm 10.9.9
 - Pip 24.0
 - Pip3 24.0
 - Pipx 1.16.7
 - RubyGems 3.4.20
-- Vcpkg (build from commit 827a2e1203)
+- Vcpkg (build from commit d07e37a8b5)
 - Yarn 1.22.22
 
 #### Environment variables
@@ -55,12 +54,12 @@ to accomplish this.
 
 ### Project Management
 - Ant 1.10.14
-- Gradle 9.9.3
+- Gradle 9.9.4
 - Lerna 10.1.3
 - Maven 3.9.12
 
 ### Tools
-- Ansible 2.21.6
+- Ansible 2.21.7
 - AzCopy 10.34.2 - available by `azcopy` and `azcopy10` aliases
 - Bazel 9.3.3
 - Bazelisk 1.28.1
@@ -78,34 +77,34 @@ to accomplish this.
 - Haveged 1.9.14
 - jq 1.7
 - Kind 0.33.0
-- Kubectl 1.37.3
+- Kubectl 1.37.4
 - Kustomize 5.8.3
 - MediaInfo 24.01
 - Mercurial 6.7.2
 - Minikube 1.39.0
 - n 12.0.0
 - Newman 6.2.3
-- nvm 0.41.0
-- OpenSSL 3.0.13-0ubuntu3.16
+- nvm 0.42.0
+- OpenSSL 3.0.13-0ubuntu3.18
 - Packer 1.16.3
 - Parcel 2.16.4
 - Podman 4.9.3
-- Pulumi 3.278.0
+- Pulumi 3.280.0
 - Skopeo 1.13.3
 - Sphinx Open Source Search Server 2.2.11
 - yamllint 1.38.0
-- yq 4.54.3
+- yq 4.55.1
 - zstd 1.6.0
 - Ninja 1.13.2
 
 ### CLI Tools
-- AWS CLI 2.42.5
+- AWS CLI 2.43.7
 - AWS CLI Session Manager Plugin 1.2.896.0
-- AWS SAM CLI 1.174.1
-- Azure CLI 2.93.0
+- AWS SAM CLI 1.175.0
+- Azure CLI 2.94.1
 - Azure CLI (azure-devops) 1.0.12
-- GitHub CLI 2.106.0
-- Google Cloud CLI 594.0.1
+- GitHub CLI 2.107.0
+- Google Cloud CLI 595.0.0
 
 ### Java
 | Version             | Environment Variable |
@@ -118,7 +117,7 @@ to accomplish this.
 
 ### PHP Tools
 - PHP: 8.3.6
-- Composer 2.11.3
+- Composer 2.11.4
 - PHPUnit 8.5.57
 ```
 Both Xdebug and PCOV extensions are installed, but only Xdebug is enabled.
@@ -134,8 +133,8 @@ Both Xdebug and PCOV extensions are installed, but only Xdebug is enabled.
 - Rustfmt 1.11.0
 
 ### Browsers and Drivers
-- Selenium server 4.54.0
-- Mozilla Firefox 161.0
+- Selenium server 4.55.0
+- Mozilla Firefox 162.0
 - Geckodriver 0.37.1
 
 #### Environment variables
@@ -147,7 +146,7 @@ Both Xdebug and PCOV extensions are installed, but only Xdebug is enabled.
 | SELENIUM_JAR_PATH | /usr/share/java/selenium-server.jar |
 
 ### .NET Tools
-- .NET Core SDK: 8.0.134, 8.0.206, 8.0.319, 8.0.428, 9.0.124, 9.0.205, 9.0.321, 10.0.115, 10.0.204, 10.0.303, 10.0.404, 11.0.100
+- .NET Core SDK: 8.0.134, 8.0.206, 8.0.319, 8.0.428, 9.0.124, 9.0.205, 9.0.321, 10.0.116, 10.0.204, 10.0.303, 10.0.405, 11.0.101
 - nbgv 3.10.94+dea9a6c17c
 
 ### Databases
@@ -162,7 +161,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 ```
 
 #### MySQL
-- MySQL 8.0.46-0ubuntu0.24.04.5
+- MySQL 8.0.46-0ubuntu0.24.04.6
 ```
 User: root
 Password: root
@@ -174,33 +173,32 @@ Use the following command as a part of your job to start the service: 'sudo syst
 
 #### Go
 - 1.25.14
-- 1.26.11
-- 1.27.4
+- 1.26.12
+- 1.27.5
 
 #### Node.js
-- 22.23.5
-- 24.22.3
-- 26.13.1
+- 22.24.0
+- 24.24.0
+- 26.15.0
 
 #### Python
 - 3.11.18
 - 3.12.16
 - 3.13.18
-- 3.14.10
-- 3.15.2
+- 3.14.11
+- 3.15.3
 
 #### Ruby
-- 3.2.11
 - 3.3.14
 - 3.4.13
 - 4.0.10
 
 ### PowerShell Tools
-- PowerShell 7.6.10
+- PowerShell 7.6.11
 
 #### PowerShell Modules
 - Az: 15.6.1
-- Microsoft.Graph: 2.41.2
+- Microsoft.Graph: 2.42.0
 - Pester: 5.9.0
 - PSScriptAnalyzer: 1.25.0
 
@@ -223,7 +221,7 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | bzip2                  | 1.0.8-5.1ubuntu0.1            |
 | coreutils              | 9.4-3ubuntu6.3                |
 | curl                   | 8.5.0-2ubuntu10.16            |
-| dbus                   | 1.14.10-4ubuntu4.1            |
+| dbus                   | 1.14.10-4ubuntu4.2            |
 | dnsutils               | 1:9.18.39-0ubuntu0.24.04.9    |
 | dpkg                   | 1.22.6ubuntu6.6               |
 | dpkg-dev               | 1.22.6ubuntu6.6               |
@@ -235,19 +233,19 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | ftp                    | 20230507-2build3              |
 | g++                    | 4:13.2.0-7ubuntu1             |
 | gcc                    | 4:13.2.0-7ubuntu1             |
-| gnupg2                 | 2.4.4-2ubuntu17.6             |
+| gnupg2                 | 2.4.4-2ubuntu17.7             |
 | haveged                | 1.9.14-1ubuntu2               |
 | iproute2               | 6.1.0-1ubuntu6.4              |
 | iputils-ping           | 3:20240117-1ubuntu0.1         |
-| jq                     | 1.7.1-3ubuntu0.24.04.2        |
+| jq                     | 1.7.1-3ubuntu0.24.04.3        |
 | libgbm-dev             | 25.2.8-0ubuntu0.24.04.5       |
-| libicu-dev             | 74.2-1ubuntu3.1               |
+| libicu-dev             | 74.2-1ubuntu3.3               |
 | libnss3-tools          | 2:3.98-1ubuntu0.3             |
-| libsqlite3-dev         | 3.45.1-1ubuntu2.11            |
-| libssl-dev             | 3.0.13-0ubuntu3.16            |
+| libsqlite3-dev         | 3.45.1-1ubuntu2.12            |
+| libssl-dev             | 3.0.13-0ubuntu3.18            |
 | libtool                | 2.4.7-7build1                 |
 | libyaml-dev            | 0.2.5-1build1                 |
-| locales                | 2.39-0ubuntu8.12              |
+| locales                | 2.39-0ubuntu8.13              |
 | lz4                    | 1.9.4-1build1.1               |
 | m4                     | 1.4.19-4build1                |
 | make                   | 4.3-4.1build2                 |
@@ -265,16 +263,16 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | pollinate              | 4.33-3.1ubuntu1.3             |
 | python-is-python3      | 3.11.4-1                      |
 | rpm                    | 4.18.2+dfsg-2.1build2         |
-| rsync                  | 3.2.7-1ubuntu1.5              |
+| rsync                  | 3.2.8-0ubuntu0.24.04.1        |
 | shellcheck             | 0.9.0-1                       |
 | sphinxsearch           | 2.2.11-8build1                |
-| sqlite3                | 3.45.1-1ubuntu2.11            |
+| sqlite3                | 3.45.1-1ubuntu2.12            |
 | ssh                    | 1:9.6p1-3ubuntu13.20          |
 | sshpass                | 1.09-1                        |
 | sudo                   | 1.9.15p5-3ubuntu5.24.04.4     |
 | swig                   | 4.2.0-2ubuntu1                |
 | systemd-coredump       | 255.4-1ubuntu8.19             |
-| tar                    | 1.35+dfsg-3ubuntu0.4          |
+| tar                    | 1.35+dfsg-3ubuntu0.5          |
 | telnet                 | 0.17+2.5-3ubuntu4.2           |
 | texinfo                | 7.1-3build2                   |
 | time                   | 1.9-0.2build1                 |
@@ -286,6 +284,6 @@ Use the following command as a part of your job to start the service: 'sudo syst
 | wget                   | 1.21.4-1ubuntu4.5             |
 | xvfb                   | 2:21.1.12-1ubuntu1.9          |
 | xz-utils               | 5.6.1+really5.4.5-1ubuntu0.4  |
-| zip                    | 3.0-13ubuntu0.2               |
+| zip                    | 3.0-13ubuntu0.3               |
 | zsync                  | 0.6.2-5build1                 |
 

@@ -43,7 +43,7 @@ $languageAndRuntime.AddToolVersionsListInline("Clang-tidy", $(Get-ClangTidyVersi
 $languageAndRuntime.AddToolVersion("Dash", $(Get-DashVersion))
 $languageAndRuntime.AddToolVersionsListInline("GNU C++", $(Get-CPPVersions), "^\d+")
 $languageAndRuntime.AddToolVersionsListInline("GNU Fortran", $(Get-FortranVersions), "^\d+")
-if ((Test-IsUbuntu22-X64) -or (Test-IsUbuntu24-X64)) {
+if ((Test-IsUbuntu22-X64) -or (Test-IsUbuntu24-X64) -or (Test-IsUbuntu26-X64)) {
     $languageAndRuntime.AddToolVersion("Julia", $(Get-JuliaVersion))
 }
 $languageAndRuntime.AddToolVersion("Kotlin", $(Get-KotlinVersion))

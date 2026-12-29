@@ -124,6 +124,10 @@ function Get-HomebrewVersion {
 }
 
 function Get-CpanVersion {
+    if ($env:IMAGE_BUILD_TARGET -eq "docker") {
+        # The CLI can prompt for initial CPAN configuration even for --version.
+        return (Get-CommandResult 'perl -MApp::Cpan -e ''print "$App::Cpan::VERSION\n"''').Output.Trim()
+    }
     $result = Get-CommandResult "cpan --version" -ExpectedExitCode @(25, 255)
     $result.Output -match "version (?<version>\d+\.\d+) " | Out-Null
     return $Matches.version

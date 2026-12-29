@@ -36,7 +36,9 @@ mounts:
 EOF
 
 # Add localhost alias to ::1 IPv6
-sed -i 's/::1 ip6-localhost ip6-loopback/::1     localhost ip6-localhost ip6-loopback/g' /etc/hosts
+if [[ "${IMAGE_BUILD_TARGET:-}" != docker ]]; then
+    sed -i 's/::1 ip6-localhost ip6-loopback/::1     localhost ip6-localhost ip6-loopback/g' /etc/hosts
+fi
 
 # Prepare directory and env variable for toolcache
 AGENT_TOOLSDIRECTORY=/opt/hostedtoolcache
@@ -45,16 +47,23 @@ set_etc_environment_variable "AGENT_TOOLSDIRECTORY" "${AGENT_TOOLSDIRECTORY}"
 set_etc_environment_variable "RUNNER_TOOL_CACHE" "${AGENT_TOOLSDIRECTORY}"
 chmod -R 777 $AGENT_TOOLSDIRECTORY
 
+# https://github.com/actions/runner-images/issues/15108
+# Ubuntu 26.04 no longer reads /etc/sysctl.conf, so kernel parameters go to a sysctl.d drop-in
+sysctl_conf='/etc/sysctl.d/99-runner-images.conf'
+
 # https://www.elastic.co/guide/en/elasticsearch/reference/current/vm-max-map-count.html
 # https://www.suse.com/support/kb/doc/?id=000016692
-echo 'vm.max_map_count=262144' | tee -a /etc/sysctl.conf
+# Ubuntu 24.04 and later already set vm.max_map_count=1048576
+if is_ubuntu22; then
+    echo 'vm.max_map_count=262144' | tee -a $sysctl_conf
+fi
 
 # https://kind.sigs.k8s.io/docs/user/known-issues/#pod-errors-due-to-too-many-open-files
-echo 'fs.inotify.max_user_watches=655360' | tee -a /etc/sysctl.conf
-echo 'fs.inotify.max_user_instances=1280' | tee -a /etc/sysctl.conf
+echo 'fs.inotify.max_user_watches=655360' | tee -a $sysctl_conf
+echo 'fs.inotify.max_user_instances=1280' | tee -a $sysctl_conf
 
 # https://github.com/actions/runner-images/issues/9491
-echo 'vm.mmap_rnd_bits=28' | tee -a /etc/sysctl.conf
+echo 'vm.mmap_rnd_bits=28' | tee -a $sysctl_conf
 
 # https://github.com/actions/runner-images/pull/7860
 netfilter_rule='/etc/udev/rules.d/50-netfilter.rules'
@@ -78,23 +87,27 @@ fi
 # ephemeral, so losing recent writes on an unclean shutdown is acceptable.
 # data= and journal_async_commit can only be set on the initial mount performed by the initramfs,
 # so they have to be passed through rootflags on the kernel command line rather than through fstab.
-root_fs_type=$(findmnt --noheadings --first-only --output FSTYPE --target /)
-if [[ "$root_fs_type" != "ext4" ]]; then
-    echo "Expected an ext4 root filesystem but found '${root_fs_type}', refusing to set ext4 rootflags"
-    exit 1
-fi
+if [[ "${IMAGE_BUILD_TARGET:-}" != docker ]]; then
+    root_fs_type=$(findmnt --noheadings --first-only --output FSTYPE --target /)
+    if [[ "$root_fs_type" != "ext4" ]]; then
+        echo "Expected an ext4 root filesystem but found '${root_fs_type}', refusing to set ext4 rootflags"
+        exit 1
+    fi
 
-grub_dropin='/etc/default/grub.d/99-runner-performance.cfg'
-mkdir -p "$(dirname "$grub_dropin")"
-echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT rootflags=nobarrier,data=writeback,journal_async_commit,commit=30"' | tee "$grub_dropin"
-update-grub
+    grub_dropin='/etc/default/grub.d/99-runner-performance.cfg'
+    mkdir -p "$(dirname "$grub_dropin")"
+    echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT rootflags=nobarrier,data=writeback,journal_async_commit,commit=30"' | tee "$grub_dropin"
+    update-grub
+fi
 
 # Create symlink for tests running
 chmod +x $HELPER_SCRIPTS/invoke-tests.sh
 ln -s $HELPER_SCRIPTS/invoke-tests.sh /usr/local/bin/invoke_tests
 
 # Disable motd updates metadata
-sed -i 's/ENABLED=1/ENABLED=0/g' /etc/default/motd-news
+if [[ "${IMAGE_BUILD_TARGET:-}" != docker ]]; then
+    sed -i 's/ENABLED=1/ENABLED=0/g' /etc/default/motd-news
+fi
 
 # Remove fwupd if installed. We're running on VMs in Azure and the fwupd package is not needed.
 # Leaving it enabled means periodic refreshes show in network traffic and firewall logs
