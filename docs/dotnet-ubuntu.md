@@ -4,6 +4,8 @@
 
 This document gives an overview of these change and the impact this has on the `runner-images`.
 
+New Ubuntu runner image builds no longer preinstall .NET 9. If your workflow still needs it, use [`setup-dotnet`](https://github.com/actions/setup-dotnet) with `dotnet-version: '9.0.x'`.
+
 ## .NET Core for Ubuntu 2204
 
 2204 uses the [Microsoft Package repository](https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu-install?tabs=dotnet8&pivots=os-linux-ubuntu-2204) to install .NET deb files built and published by the .NET team.

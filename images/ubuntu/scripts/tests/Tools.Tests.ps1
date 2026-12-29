@@ -262,7 +262,7 @@ Describe "Homebrew" {
     }
 }
 
-Describe "Julia" -Skip:(-not ((Test-IsUbuntu22-X64) -or (Test-IsUbuntu24-X64))) {
+Describe "Julia" -Skip:(-not ((Test-IsUbuntu22-X64) -or (Test-IsUbuntu24-X64) -or (Test-IsUbuntu26-X64))) {
     It "julia" {
         "julia --version" | Should -ReturnZeroExitCode
     }
@@ -326,6 +326,11 @@ Describe "Containers" {
         "podman network create -d bridge test-net" | Should -ReturnZeroExitCode
         "podman network ls" | Should -Not -OutputTextMatchingRegex "Error"
         "podman network rm test-net" | Should -ReturnZeroExitCode
+    }
+
+    # https://github.com/actions/runner-images/issues/15182
+    It "pasta AppArmor profile lets podman stop pasta" -Skip:(-not (Test-IsUbuntu26)) {
+        "grep -q 'peer=podman' /etc/apparmor.d/usr.bin.pasta" | Should -ReturnZeroExitCode
     }
 
     # https://github.com/actions/runner-images/issues/14611

@@ -42,3 +42,22 @@ if is_ubuntu24; then
 # as configuration is too different between Ubuntu versions.
     sed -i '/^\s*};/i \    qr(^runner-provisioner) => 0,' /etc/needrestart/needrestart.conf
 fi
+
+if [[ "${IMAGE_BUILD_TARGET:-}" == docker ]]; then
+    set -euo pipefail
+
+    systemctl stop docker.socket docker.service
+    systemctl stop containerd.service
+    apt-get clean
+    rm -f /etc/apt/apt.conf.d/zz-snapshot
+    rm -rf /tmp/* /root/.cache
+    rm /etc/sudoers.d/docker-image-builder
+
+    # Docker recreates this device at runtime; ADC imports reject device nodes.
+    rm -f -- /var/lib/docker/volumes/backingFsBlockDev
+    device_nodes=$(find / -xdev \( -type b -o -type c \) -print)
+    if [[ -n "$device_nodes" ]]; then
+        printf 'Unsupported device nodes remain in the image filesystem:\n%s\n' "$device_nodes" >&2
+        exit 1
+    fi
+fi
