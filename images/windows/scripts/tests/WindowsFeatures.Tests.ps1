@@ -101,6 +101,34 @@ Describe "Windows Updates" {
     }
 }
 
+Describe "PythonAliases" -Skip:(-not (Test-IsWin25-X64)) {
+    BeforeAll {
+        $task = Get-ScheduledTask -TaskPath "\RunnerImages\" -TaskName "Delete Python aliases"
+        $testProfile = "C:\Users\PythonAliasesTest"
+        $aliasFolder = "$testProfile\AppData\Local\Microsoft\WindowsApps"
+    }
+
+    AfterAll {
+        Remove-Item -Path $testProfile -Recurse -Force
+    }
+
+    It "The task waits for the installed App Installer version" {
+        $appInstaller = Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq "Microsoft.DesktopAppInstaller"
+        $task.Triggers.Subscription | Should -BeLike "*`"$($appInstaller.PackageName)`"*"
+    }
+
+    It "The task deletes only the Python aliases" {
+        "python.exe", "python3.exe", "winget.exe" | ForEach-Object { New-Item -Path "$aliasFolder\$_" -Force }
+        $task | Start-ScheduledTask
+
+        $deadline = (Get-Date).AddMinutes(1)
+        while ((Get-ChildItem -Path $aliasFolder -Filter "python*") -and (Get-Date) -lt $deadline) {
+            Start-Sleep -Seconds 1
+        }
+        (Get-ChildItem -Path $aliasFolder).Name | Should -Be "winget.exe"
+    }
+}
+
 Describe "WSL package" -Skip:(Test-IsWin22-X64) {
     It "WSL reports an installed package version" {
         $previousEncoding = $env:WSL_UTF8
