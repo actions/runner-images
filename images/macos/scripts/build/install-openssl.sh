@@ -36,7 +36,9 @@ if is_SequoiaArm64; then
   cp "$(brew --prefix ca-certificates)/.brew/ca-certificates.rb" "$CA_FORMULA_PATH"
 fi
 
-HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_FROM_API=1 brew install openssl@1.1
+# The pinned openssl@1.1 bottle is published without an attestation, which Homebrew 7.0.23+ requires on Arm64.
+# The bottle is still checked against the SHA-256 in the pinned formula.
+HOMEBREW_NO_VERIFY_ATTESTATIONS=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_FROM_API=1 brew install openssl@1.1
 
 if brew list --versions openssl@4 > /dev/null 2>&1; then
   echo "Unlink openssl@1.1 and relink openssl@4"
