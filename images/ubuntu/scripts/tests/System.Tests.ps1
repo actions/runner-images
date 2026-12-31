@@ -115,6 +115,12 @@ Describe "Root filesystem performance options" -Skip:($env:IMAGE_BUILD_TARGET -e
         $mountOptions | Should -Contain "data=writeback"
         $mountOptions | Should -Contain "commit=30"
     }
+
+    # https://github.com/actions/runner-images/issues/15509
+    It "Root filesystem is mounted without discard" {
+        $mountOptions = (findmnt --noheadings --first-only --output OPTIONS --target /) -split ","
+        $mountOptions | Should -Not -Contain "discard"
+    }
 }
 
 Describe "Dpkg options" {
