@@ -39,3 +39,14 @@ Describe "Certificate cleanup" {
             Should -BeNullOrEmpty
     }
 }
+
+Describe "Homebrew ca-certificates" {
+    It "Bundle does not mention eMudhra or emSign" {
+        $bundlePath = "$(brew --prefix ca-certificates)/share/ca-certificates/cacert.pem"
+        $bundlePath | Should -Exist
+
+        # Text search, like grep: it matches the bundle's text labels, not the certificates themselves
+        Select-String -LiteralPath $bundlePath -Pattern "eMudhra|emSign" | ForEach-Object Line |
+            Should -BeNullOrEmpty -Because "$(brew list --versions ca-certificates) must not contain eMudhra roots"
+    }
+}
