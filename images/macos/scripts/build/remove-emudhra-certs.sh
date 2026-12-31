@@ -6,6 +6,8 @@
 
 source ~/utils/utils.sh
 
+# Installing updated ca-certificates on Intel
+# Certs can't be installed earlier because installation of other Homebrew formulas would fall back to older version of the certs
 if ! is_Arm64; then
     echo "Update ca-certificates on Intel."
     
