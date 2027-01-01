@@ -33,6 +33,10 @@ variable "subscription_id" {
   type    = string
   default = "${env("ARM_SUBSCRIPTION_ID")}"
 }
+variable "gallery_subscription_id" {
+  type    = string
+  default = ""
+}
 variable "tenant_id" {
   type    = string
   default = "${env("ARM_TENANT_ID")}"
@@ -131,9 +135,13 @@ variable "vm_size" {
   type    = string
   default = "Standard_D4s_v4"
 }
-variable "winrm_username" { // The username used to connect to the VM via WinRM
-  type    = string          // Also applies to the username used to create the VM
-  default = "packer"
+variable "skip_create_build_key_vault" {  // Windows only; declared so the shared pipeline packer build -var is accepted
+  type    = bool
+  default = true
+}
+variable "winrm_username" {         // The username used to connect to the VM via WinRM
+    type    = string                // Also applies to the username used to create the VM
+    default = "packer"
 }
 
 // Image related variables
