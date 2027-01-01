@@ -22,8 +22,9 @@ variable "object_id" {
   default = "${env("ARM_OBJECT_ID")}"
 }
 variable "oidc_request_token" {
-  type    = string
-  default = ""
+  type      = string
+  default   = ""
+  sensitive = true
 }
 variable "oidc_request_url" {
   type    = string
