@@ -6,7 +6,7 @@
             "platform" : "linux",
             "arch": "x64",
             "versions": [
-                "22.*",
+                "22.23.5",
                 "24.*"
             ]
         },
